@@ -33,6 +33,8 @@ Samtliga scenarier använder samma tidsbanor för partnerbildning, separation, t
 
 Källorna nedan beskriver vilka observationer som kan informera respektive övergång. Fas 1 använder syntetiska indata. För kalibrering behöver modellens åldersdefinitioner och riskpopulationer harmoniseras med varje källa.
 
+Kompletterande nationella källor från HMD, HFD och SCB samt föreslagna roller för indata och oberoende utfall finns i [forskningsinventeringen](forskningssparbarhet.md#källor-för-en-modell-av-hela-sveriges-befolkning).
+
 | Modellkomponent | Observerat mått och avgränsning | Källa |
 | --- | --- | --- |
 | Latent motivation och barnönskan | Önskat antal barn och långsiktig barnönskan som indirekta mått. Motivationsfördelningen kräver en mätmodell. | [GGS 2012](https://www.ggp-i.org/dataset/ggs1-se-wave1/), [GGS 2021](https://www.ggp-i.org/dataset/ggs2-se-wave1/) |

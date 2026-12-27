@@ -18,6 +18,8 @@ The individual model MUST separate partner formation and dissolution from reprod
 
 [README §7](../README.md) describes matching plus couple-level decisions. [Phase 1](../nativity/fertility.py) represents partnership and joint willingness with separate expected counts and a fixed proxy for agreement.
 
+The [research inventory](../docs/forskningssparbarhet.md#prioriterad-hypotes--upplevt-överflöd-av-möjliga-partner) records a priority hypothesis about perceived partner alternatives and a competing hypothesis about better matches. Both are proposals for testing.
+
 [ADR-003#DEC-003](../adrs/ADR-003.md#dec-003-separate-matching-from-reproductive-agreement)
 
 Question: Approve the eligible partner population and matching variables, the negotiated agreement rule, and which observed partnership outcomes will constrain it.
