@@ -1,6 +1,8 @@
 import importlib
 import importlib.util
 import json
+import runpy
+import sys
 import unittest
 from fractions import Fraction
 from io import StringIO
@@ -27,7 +29,7 @@ def weighted_total(cohort: tuple[Any, ...], **expected: object) -> Fraction:
 
 
 class DatingNullFixtureTests(unittest.TestCase):
-    # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001 @adr ADR-000#DEC-001
+    # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
     def test_fixture_enumerates_baseline_and_both_selection_stages_exactly(self) -> None:
         diagnostic = load_diagnostic(self)
         cohort = diagnostic.build_fixture()
@@ -107,7 +109,7 @@ class DatingNullFixtureTests(unittest.TestCase):
                     expected,
                 )
 
-    # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001 @adr ADR-000#DEC-001
+    # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
     def test_null_outcomes_follow_declared_probabilities_in_every_stratum(self) -> None:
         diagnostic = load_diagnostic(self)
         cohort = diagnostic.build_fixture()
@@ -153,7 +155,7 @@ class DatingNullFixtureTests(unittest.TestCase):
                 self.assertGreater(changed, 0)
 
     # @spec SPEC-030#REQ-001 @spec SPEC-030#REQ-003
-    # @adr ADR-008#DEC-001 @adr ADR-000#DEC-001
+    # @adr ADR-008#DEC-001
     def test_positive_control_shifts_only_app_user_followup_desire(self) -> None:
         diagnostic = load_diagnostic(self)
         null = diagnostic.build_fixture()
@@ -210,7 +212,7 @@ class DatingNullFixtureTests(unittest.TestCase):
 
 
 class DatingNullAnalysisTests(unittest.TestCase):
-    # @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002 @adr ADR-000#DEC-001
+    # @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002
     def test_analysis_reports_exact_counts_and_three_contrasts(self) -> None:
         diagnostic = load_diagnostic(self)
         comparisons = {
@@ -233,7 +235,7 @@ class DatingNullAnalysisTests(unittest.TestCase):
                 self.assertEqual(row.desire_adjusted_gap, desire_adjusted)
                 self.assertEqual(row.joint_adjusted_gap, joint_adjusted)
 
-    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-001 @adr ADR-000#DEC-001
+    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-001
     def test_positive_control_returns_one_sixteenth_in_every_population(self) -> None:
         diagnostic = load_diagnostic(self)
         comparisons = diagnostic.analyze(
@@ -247,7 +249,22 @@ class DatingNullAnalysisTests(unittest.TestCase):
 
 
 class DatingNullCommandTests(unittest.TestCase):
-    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003 @adr ADR-000#DEC-001
+    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
+    def test_module_dispatch_writes_the_null_report_and_exits_successfully(self) -> None:
+        module_name = "nativity.dating_null"
+        stdout = StringIO()
+        # Match a fresh interpreter even if another test already imported the diagnostic.
+        with patch.dict(sys.modules), patch.object(sys, "stdout", stdout):
+            sys.modules.pop(module_name, None)
+            with self.assertRaises(SystemExit) as exited:
+                runpy.run_module(module_name, run_name="__main__", alter_sys=True)
+
+        self.assertEqual(exited.exception.code, 0)
+        report = json.loads(stdout.getvalue())
+        self.assertIs(report["null_recovered"], True)
+        self.assertEqual(len(report["comparisons"]), 3)
+
+    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
     def test_main_writes_the_null_report_as_percentage_points(self) -> None:
         diagnostic = load_diagnostic(self)
         stdout = StringIO()
@@ -274,7 +291,7 @@ class DatingNullCommandTests(unittest.TestCase):
                 self.assertAlmostEqual(row["desire_adjusted_gap_pp"], desire_adjusted)
                 self.assertAlmostEqual(row["joint_adjusted_gap_pp"], joint_adjusted)
 
-    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003 @adr ADR-000#DEC-001
+    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
     def test_main_returns_failure_when_a_joint_standardized_gap_is_nonzero(self) -> None:
         diagnostic = load_diagnostic(self)
         positive = diagnostic.analyze(
