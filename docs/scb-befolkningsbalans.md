@@ -62,7 +62,11 @@ print(f"Adjusted replay closing stock: {adjusted}")
 
 Den öppna källkontrollen kan även göras för 2024 med den observerade 2023-stocken efter ålder och kön. Räkna upp föregående stock ett år, lägg födslar efter barnets kön i ålder noll och använd döds- och migrationsflöden klassade efter den ålder som uppnås under året enligt födelseår. Öppna gruppen 100+ innehåller 99-åringarna och samtliga i föregående års 100+-grupp. [SCB:s åldersdefinitioner för dödsfall](https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BE__BE0101__BE0101I/DodaFodelsearK/) · [SCB:s definitioner för flyttningar](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101J/Flyttningar97/).
 
-I [de frysta 202 cellerna](scb-riket-2024-age-sex.csv) återfinns rikstotalerna för öppningsstock, födslar, dödsfall, invandring, utvandring och stängningsstock. Utan justering stämmer 19 av 202 celler exakt. Medelabsolut residual är **5,47 personer per cell**, och residualerna summerar till **−928 personer**, som i den nationella balanskontrollen. Den största absoluta cellresidualen är **−27** för kvinnor som når 23 år under 2024. SCB:s publicerade riksjustering tilldelades inga åldrar eller kön i detta prov. För en justerad historik efter ålder och kön behöver vi en redovisad fördelning av justeringshändelserna eller ett uttryckligt val att redovisa residualerna.
+I [de frysta 202 cellerna](scb-riket-2024-age-sex.csv) återfinns rikstotalerna för öppningsstock, födslar, dödsfall, invandring, utvandring och stängningsstock. Utan justering stämmer 19 av 202 celler exakt. Medelabsolut residual är **5,47 personer per cell**, och residualerna summerar till **−928 personer**, som i den nationella balanskontrollen. Den största absoluta cellresidualen är **−27** för kvinnor som når 23 år under 2024. Summan är **−503 för män** och **−425 för kvinnor**. SCB publicerar dessa två justeringsposter i TAB4869 under månadskod `90` (okänt). Tabellen har ingen åldersdimension. För en justerad historik efter ålder behövs åldersuppgifter för justeringshändelserna eller ett uttryckligt val att redovisa residualerna. [SCB:s slutliga befolkningsstatistik efter kön](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/ManadBefStat/).
+
+Samma återspelning för 2000–2024 gav **50 av 50** exakta avstämningar per år och kön mot publicerade justeringsposter. Varje års bruttoflöden och stängningsstock summerade till den nationella serien. Ålderscellernas medelabsoluta residual före justering varierade mellan 3,25 och 45,42 personer per kön och år. För att återskapa ålderscellerna från API:t använder du årskoderna 2000–2024 i flödestabellerna nedan och 1999–2024 i stocktabellen. [Fryst kontrolltabell](scb-riket-2000-2024-adjustment-by-sex.csv) · [TAB4869, justeringspost 2000–2024](https://statistikdatabasen.scb.se/api/v2/tables/TAB4869/data?lang=sv&valueCodes%5BKon%5D=1%2C2&valueCodes%5BManad%5D=90&valueCodes%5BContentsCode%5D=000001SB&valueCodes%5BTid%5D=2000%2C2001%2C2002%2C2003%2C2004%2C2005%2C2006%2C2007%2C2008%2C2009%2C2010%2C2011%2C2012%2C2013%2C2014%2C2015%2C2016%2C2017%2C2018%2C2019%2C2020%2C2021%2C2022%2C2023%2C2024).
+
+En provkörning för 1997–1999 visar var metoden behöver annat underlag. TAB4869 börjar 2000, så de tidigare könsbalanserna kan inte stämmas av på samma sätt. För 1997 redovisar ålderstabellen 44 872 invandringar och 39 074 utvandringar, jämfört med 44 818 och 38 543 i riksserien. Källornas täckning och skillnaden mellan uttagen behöver utredas innan serierna kombineras. [SCB:s åldersuppdelade migrationsserie](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101J/Flyttningar97/) · [SCB:s riksserie](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101G/BefUtvKon1749/).
 
 Alla fyra uttag nedan anger källversionen `2025-02-21T07:00:00Z`. Inrikes migration ingår inte i rikets bruttomigration i detta prov.
 
@@ -85,6 +89,18 @@ with open("docs/scb-riket-2024-age-sex.csv", newline="", encoding="utf-8") as fi
 
 with open("docs/scb-riket-2012-2024.csv", newline="", encoding="utf-8") as file:
     national = {int(row["year"]): row for row in csv.DictReader(file)}
+
+with open("docs/scb-riket-2000-2024-adjustment-by-sex.csv", newline="", encoding="utf-8") as file:
+    by_sex = {(int(row["year"]), row["sex"]): row for row in csv.DictReader(file)}
+
+assert len(by_sex) == 50
+for year in range(2000, 2025):
+    pair = [by_sex[year, sex] for sex in ("1", "2")]
+    if year >= 2013:
+        assert sum(int(row["published_adjustment"]) for row in pair) == int(national[year]["scb_adjustment"])
+    for row in pair:
+        assert int(row["replay_residual"]) == int(row["published_adjustment"])
+        assert int(row["remaining_residual"]) == 0
 
 expected_totals = {
     "previous_cohort_stock": national[2023]["population"],
@@ -112,7 +128,12 @@ for row in rows:
     residuals.append(residual)
 
 assert len(residuals) == 202 and sum(residuals) == -928
+for sex in ("1", "2"):
+    assert sum(int(row["residual"]) for row in rows if row["sex"] == sex) == int(
+        by_sex[2024, sex]["published_adjustment"]
+    )
 print(f"{len(residuals)} cells, {sum(x == 0 for x in residuals)} exact without adjustment")
 print(f"MAE {mean(map(abs, residuals)):.2f}, residual sum {sum(residuals)}")
+print(f"{len(by_sex)}/{len(by_sex)} exact year-sex balances")
 '@ | python -
 ```

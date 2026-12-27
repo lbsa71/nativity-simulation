@@ -6,6 +6,7 @@
 - [README draft review and decisions requiring approval](specks-draft-review.md)
 - [Spårbarhet för forskningsunderlag, partnerhypotes och svenska datakällor](forskningssparbarhet.md)
 - [Forskningsplan för Nativity](forskningsplan.md)
+- [Kört syntetiskt nollprov för dejtingappar och barnönskan](dejtingapp-nollprov.md)
 - [Svensk befolkningsbalans · körd källkontroll](scb-befolkningsbalans.md)
 
 Use one Markdown record per ID. Keep capabilities in flat SPEC-NNN.md files or numbered folders with specks.md. Keep independent PLAN-NNN.md records under plans/. Link requirement and decision sections in both directions.
