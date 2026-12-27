@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: done
+Status: blocked
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -23,3 +23,5 @@ Changed files: ["nativity/dating_null.py","tests/test_dating_null.py"]
 Question: FAIL: tests FAIL SPEC-030#REQ-003 is not meaningfully demonstrated for the required `python -m nativity.dating_null` entry point: tests/test_dating_null.py::DatingNullCommandTests calls `diagnostic.main()` directly, so an implementation with a correct `main` but no `if __name__ == "__main__": ...` invocation passes every supplied test while `python -m nativity.dating_null` emits no JSON report. Additionally, every cited test method includes `@adr ADR-000#DEC-001` (for example tests/test_dating_null.py::DatingNullFixtureTests.test_fixture_enumerates_baseline_and_both_selection_stages_exactly), but ADR-000 is neither supplied nor a From-mapped authority for SPEC-030#REQ-001, SPEC-030#REQ-002, or SPEC-030#REQ-003; this is an unrelated, unverifiable authority citation.
 
 Decision: Fixed both test-review findings. The unit test executes the installed module as __main__ with in-memory stdout and checks JSON plus the exit status. Removing module dispatch in an isolated copy fails exactly that test while the direct-call tests pass. Each scoped method cites its applicable ADR-008 decision. All 14 unit tests and static checks pass on the delivered module.
+
+Question: FAIL: tests FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 requires both follow-up-desire outcomes in every supported relationship stratum, but tests/test_dating_null.py::DatingNullFixtureTests.test_null_outcomes_follow_declared_probabilities_in_every_stratum checks only each baseline/exposure marginal, while test_fixture_enumerates_baseline_and_both_selection_stages_exactly checks only relationship marginals. Counterexample: allocate all follow-up-desire=True weight within each formed/stayed relationship stratum and compensate with follow-up-desire=False weight among never-formed people within the same baseline/exposure stratum; all asserted baseline outcome probabilities and relationship totals can still pass, despite violating the required independent allocation and missing desire outcomes in supported relationship strata.
