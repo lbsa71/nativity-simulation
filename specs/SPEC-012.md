@@ -6,8 +6,18 @@ Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels.
 
 ## REQ-001 Partner matching market
 
-Partner formation and reproductive agreement MUST be modeled separately, including comparison of veto-based and negotiated joint-willingness behavior.
+The individual model MUST separate partner formation and dissolution from reproductive agreement and compare a veto rule with a negotiated rule on the same eligibility and matching inputs.
 
-Proposed decision: Use a matching kernel for partner formation followed by a couple-level decision component with interchangeable veto and negotiation strategies.
+### Acceptance criteria
 
-Question: Confirm acceptance criteria and link a reciprocal ADR before resolving.
+- A matching fixture records which candidates are eligible and demonstrates formation and dissolution independently of their reproductive agreement.
+- For a couple with strongly asymmetric attempts probabilities, the veto variant follows the approved minimum rule. The negotiated variant exposes its separate rule and receives the same couple states and pairing history.
+- Report partnership, joint willingness and attempts separately so that changes caused by candidate access can be distinguished from changes caused by agreement.
+
+### Evidence
+
+[README §7](../README.md) describes matching plus couple-level decisions. [Phase 1](../nativity/fertility.py) represents partnership and joint willingness with separate expected counts and a fixed proxy for agreement.
+
+[ADR-003#DEC-003](../adrs/ADR-003.md#dec-003-separate-matching-from-reproductive-agreement)
+
+Question: Approve the eligible partner population and matching variables, the negotiated agreement rule, and which observed partnership outcomes will constrain it.

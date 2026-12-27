@@ -6,8 +6,18 @@ Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels.
 
 ## REQ-001 Heterogeneous economic uncertainty
 
-Economic uncertainty effects MUST support variation by sex, migrant status and economic vulnerability, and their conditional marginal effects MUST be validated against the cited regression evidence.
+The intention model MUST allow the effect of economic uncertainty to vary by sex, migrant status and economic vulnerability. It MUST compare conditional marginal effects with the economic-uncertainty evidence cited in the README.
 
-Proposed decision: Use interaction terms in the intention transition model and a dedicated benchmark report for conditional marginal effects.
+### Acceptance criteria
 
-Question: Confirm acceptance criteria and link a reciprocal ADR before resolving.
+- Run the same economic-uncertainty contrast on matched synthetic states and report the marginal effect by the supported subgroup dimensions. Hold the other covariates fixed for each contrast.
+- In the benchmark, document the definition of economic resilience or uncertainty, sample eligibility, covariates and uncertainty intervals. Report unestimated or unsupported contrasts explicitly.
+- Show the reported and simulated contrasts side by side. Avoid treating the source's subgroup associations as universal or established causal effects.
+
+### Evidence
+
+[README §10](../README.md) proposes heterogeneous effects and validation against Lindström. The [Phase 1 state](../nativity/population.py) and [period conditions](../nativity/inputs.py) still need socioeconomic groups and uncertainty covariates for this benchmark.
+
+[ADR-006#DEC-004](../adrs/ADR-006.md#dec-004-allow-economic-uncertainty-effects-to-vary)
+
+Question: Approve the uncertainty variable, subgroup definitions, and the benchmark estimand and tolerance for the available sample.

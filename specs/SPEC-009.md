@@ -6,8 +6,18 @@ Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels.
 
 ## REQ-001 Latent parental motivation
 
-Latent parental motivation MUST remain distinct from observed desire, intention and behavior, and the model MUST support both stable-motivation and cohort-or-period-varying hypotheses.
+The research model MUST compare stable latent motivation with a varying-motivation alternative while keeping motivation, desire, intention and reproductive behavior distinct.
 
-Proposed decision: Model motivation as an individual stochastic latent variable with optional cohort and period effects.
+### Acceptance criteria
 
-Question: Confirm acceptance criteria and link a reciprocal ADR before resolving.
+- Using identical period conditions, the stable variant preserves the motivation distribution across entry cohorts. A cohort-varying variant can change that distribution while preserving an assigned trait within each cohort.
+- If a period-varying trait is enabled, report its effect on the same living cohort separately from cohort composition and from period effects on desire or timing.
+- Survey intention is recorded as evidence for the relevant observed transition. The report states what additional evidence supports any inference about latent motivation.
+
+### Evidence
+
+[README §4](../README.md) sketches cohort and period terms. [Phase 1](../nativity/inputs.py) uses two persistent motivation groups and changes their entry distribution only in D.
+
+[ADR-004#DEC-001](../adrs/ADR-004.md#dec-001-keep-motivation-separate-from-observed-choices)
+
+Question: Should the calibrated alternative vary motivation by cohort only, or estimate an additional within-cohort period effect? Approve the identifying assumptions for any period effect.

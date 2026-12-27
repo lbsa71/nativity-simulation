@@ -1,3 +1,12 @@
 # Architecture decisions
 
 Record decisions in ADR-NNN.md and link the requirements they govern.
+
+- [ADR-000 Unit test isolation](ADR-000.md)
+- [ADR-001 Age-specific birth totals](ADR-001.md)
+- [ADR-002 Phase 1 CLI and runtime](ADR-002.md)
+- [ADR-003 State transitions and reproductive events](ADR-003.md)
+- [ADR-004 Motivation, values and fertility pathways](ADR-004.md)
+- [ADR-005 Population projection and outcome reporting](ADR-005.md)
+- [ADR-006 Observation sources and empirical evidence](ADR-006.md)
+- [ADR-007 Reproducible research experiments and calibration](ADR-007.md)

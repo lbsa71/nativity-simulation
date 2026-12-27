@@ -6,8 +6,18 @@ Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels.
 
 ## REQ-001 Monte Carlo ensembles
 
-The stochastic model MUST support a configurable 1,000–10,000 Monte Carlo replications per parameter set.
+The stochastic model MUST support ensembles of 1,000 through 10,000 independent Monte Carlo replications per parameter set and report the uncertainty attributable to sampling.
 
-Proposed decision: Use deterministic seed derivation, isolated replicate execution and streaming aggregation so ensembles can be reproduced and parallelized.
+### Acceptance criteria
 
-Question: Confirm acceptance criteria and link a reciprocal ADR before resolving.
+- Run ensembles at both stated endpoints with the same reported parameter set. The requested number of valid replicates is accounted for, with any failed attempts logged.
+- Replaying an ensemble with the same version, configuration and seed policy reproduces its results. Replaying a replicate by its identifier gives the same result regardless of job ordering.
+- For a stochastic fixture, report between-replicate variation and Monte Carlo uncertainty. Keep Phase 1 deterministic expected flows clearly identified.
+
+### Evidence
+
+[README §15](../README.md) proposes the replicate range for the stochastic model. [Phase 1](../docs/phase-1.md) has neither individual draws nor seed inputs.
+
+[ADR-007#DEC-001](../adrs/ADR-007.md#dec-001-make-stochastic-ensembles-reproducible)
+
+Question: Approve the replication budget and required Monte Carlo precision for the agent-model runs.

@@ -6,8 +6,18 @@ Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels.
 
 ## REQ-001 Bayesian likelihood-free calibration
 
-When an explicit simulator likelihood is unavailable, calibration SHOULD support ABC-SMC using fertility, intention, partnership, childlessness and migration summary statistics with an explicit acceptance threshold.
+When a tractable explicit likelihood is unavailable, the first likelihood-free calibration strategy SHOULD be Approximate Bayesian Computation with Sequential Monte Carlo (ABC-SMC).
 
-Proposed decision: Implement calibration behind a strategy interface, with ABC-SMC as the initial likelihood-free strategy.
+### Acceptance criteria
 
-Question: Confirm acceptance criteria and link a reciprocal ADR before resolving.
+- Version the priors, summary-statistic definitions, distance and scaling, threshold schedule, seeds and observation targets. Use period, age and completed-cohort fertility, cohort childlessness, intention and partnership summaries at minimum where data permit, and document the role of migration.
+- With a known synthetic case, demonstrate that each accepted simulation satisfies the threshold for its round and report accepted particles, weights and rejected counts.
+- Report sensitivity to distance weights, thresholds and priors. Show predictive checks for each outcome family and make data gaps visible.
+
+### Evidence
+
+[README §16](../README.md) recommends ABC-SMC conditionally. [Phase 1](../README.md#kör-fas-1) has synthetic inputs and no fitting strategy.
+
+[ADR-007#DEC-002](../adrs/ADR-007.md#dec-002-use-abc-smc-when-the-likelihood-is-intractable)
+
+Question: Approve the first summary statistics, distance and weights, tolerance schedule, priors and stopping criteria once the observation set is fixed.
