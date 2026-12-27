@@ -6,6 +6,7 @@ import sys
 import unittest
 from fractions import Fraction
 from io import StringIO
+from itertools import product
 from types import ModuleType
 from typing import Any
 from unittest.mock import patch
@@ -28,6 +29,9 @@ def weighted_total(cohort: tuple[Any, ...], **expected: object) -> Fraction:
     )
 
 
+RELATIONSHIP_OUTCOMES = ("never_formed", "separated", "stayed_together")
+
+
 class DatingNullFixtureTests(unittest.TestCase):
     # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
     def test_fixture_enumerates_baseline_and_both_selection_stages_exactly(self) -> None:
@@ -35,79 +39,26 @@ class DatingNullFixtureTests(unittest.TestCase):
         cohort = diagnostic.build_fixture()
 
         self.assertEqual(weighted_total(cohort), 2048)
-        for pre_app_desire in (False, True):
-            for support in ("low", "high"):
-                with self.subTest(pre_app_desire=pre_app_desire, support=support):
-                    self.assertEqual(
-                        weighted_total(cohort, pre_app_desire=pre_app_desire, support=support),
-                        512,
-                    )
-
-        exposure_counts = {
-            (False, False): 768,
-            (False, True): 256,
-            (True, False): 256,
-            (True, True): 768,
+        relationship_eighths = {
+            (False, "low"): (6, 1, 1),
+            (False, "high"): (4, 1, 3),
+            (True, "low"): (4, 2, 2),
+            (True, "high"): (2, 3, 3),
         }
-        for (pre_app_desire, app_user), expected in exposure_counts.items():
-            with self.subTest(pre_app_desire=pre_app_desire, app_user=app_user):
-                self.assertEqual(
-                    weighted_total(cohort, pre_app_desire=pre_app_desire, app_user=app_user),
-                    expected,
-                )
-
-        formed_counts = {
-            (False, "low"): 128,
-            (False, "high"): 256,
-            (True, "low"): 256,
-            (True, "high"): 384,
-        }
-        stayed_counts = {
-            (False, "low"): 64,
-            (False, "high"): 192,
-            (True, "low"): 128,
-            (True, "high"): 192,
-        }
-        for (app_user, support), expected in formed_counts.items():
-            with self.subTest(stage="formed", app_user=app_user, support=support):
-                formed = weighted_total(
-                    cohort,
-                    app_user=app_user,
-                    support=support,
-                    relationship="separated",
-                ) + weighted_total(
-                    cohort,
-                    app_user=app_user,
-                    support=support,
-                    relationship="stayed_together",
-                )
-                self.assertEqual(formed, expected)
-        for (app_user, support), expected in stayed_counts.items():
-            with self.subTest(stage="stayed", app_user=app_user, support=support):
-                self.assertEqual(
-                    weighted_total(
-                        cohort,
-                        app_user=app_user,
-                        support=support,
-                        relationship="stayed_together",
-                    ),
-                    expected,
-                )
-
-        relationship_counts = {
-            (False, "never_formed"): 640,
-            (False, "separated"): 128,
-            (False, "stayed_together"): 256,
-            (True, "never_formed"): 384,
-            (True, "separated"): 320,
-            (True, "stayed_together"): 320,
-        }
-        for (app_user, relationship), expected in relationship_counts.items():
-            with self.subTest(app_user=app_user, relationship=relationship):
-                self.assertEqual(
-                    weighted_total(cohort, app_user=app_user, relationship=relationship),
-                    expected,
-                )
+        for pre_app_desire, support, app_user in product(
+            (False, True), ("low", "high"), (False, True)
+        ):
+            filters = {"pre_app_desire": pre_app_desire, "support": support, "app_user": app_user}
+            with self.subTest(**filters):
+                exposure_weight = 384 if app_user == pre_app_desire else 128
+                self.assertEqual(weighted_total(cohort, **filters), exposure_weight)
+                eighths = relationship_eighths[app_user, support]
+                for relationship, numerator in zip(RELATIONSHIP_OUTCOMES, eighths, strict=True):
+                    with self.subTest(relationship=relationship):
+                        self.assertEqual(
+                            weighted_total(cohort, **filters, relationship=relationship),
+                            exposure_weight * Fraction(numerator, 8),
+                        )
 
     # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
     def test_null_outcomes_follow_declared_probabilities_in_every_stratum(self) -> None:
@@ -121,38 +72,24 @@ class DatingNullFixtureTests(unittest.TestCase):
         }
 
         for (pre_app_desire, support), probability in probabilities.items():
-            for app_user in (False, True):
-                with self.subTest(
-                    pre_app_desire=pre_app_desire,
-                    support=support,
-                    app_user=app_user,
-                ):
-                    population = weighted_total(
-                        cohort,
-                        pre_app_desire=pre_app_desire,
-                        support=support,
-                        app_user=app_user,
+            for app_user, relationship in product((False, True), RELATIONSHIP_OUTCOMES):
+                filters = {
+                    "pre_app_desire": pre_app_desire,
+                    "support": support,
+                    "app_user": app_user,
+                    "relationship": relationship,
+                }
+                with self.subTest(**filters):
+                    population = weighted_total(cohort, **filters)
+                    self.assertGreater(population, 0)
+                    self.assertEqual(
+                        weighted_total(cohort, **filters, followup_desire=True),
+                        population * probability,
                     )
-                    followup_desire = weighted_total(
-                        cohort,
-                        pre_app_desire=pre_app_desire,
-                        support=support,
-                        app_user=app_user,
-                        followup_desire=True,
+                    self.assertEqual(
+                        weighted_total(cohort, **filters, followup_desire=False),
+                        population * (1 - probability),
                     )
-                    self.assertEqual(followup_desire / population, probability)
-
-        for app_user in (False, True):
-            with self.subTest(app_user=app_user):
-                changed = sum(
-                    (
-                        cell.weight
-                        for cell in cohort
-                        if cell.app_user == app_user and cell.pre_app_desire != cell.followup_desire
-                    ),
-                    start=Fraction(),
-                )
-                self.assertGreater(changed, 0)
 
     # @spec SPEC-030#REQ-001 @spec SPEC-030#REQ-003
     # @adr ADR-008#DEC-001
@@ -161,54 +98,28 @@ class DatingNullFixtureTests(unittest.TestCase):
         null = diagnostic.build_fixture()
         positive = diagnostic.build_fixture(app_user_followup_shift=Fraction(1, 16))
 
-        for pre_app_desire in (False, True):
-            for support in ("low", "high"):
-                for app_user in (False, True):
-                    with self.subTest(
-                        pre_app_desire=pre_app_desire,
-                        support=support,
-                        app_user=app_user,
-                    ):
-                        filters = {
-                            "pre_app_desire": pre_app_desire,
-                            "support": support,
-                            "app_user": app_user,
-                        }
-                        null_population = weighted_total(null, **filters)
-                        positive_population = weighted_total(positive, **filters)
-                        self.assertEqual(positive_population, null_population)
-                        null_desire = (
-                            weighted_total(null, **filters, followup_desire=True) / null_population
-                        )
-                        positive_desire = (
-                            weighted_total(positive, **filters, followup_desire=True)
-                            / positive_population
-                        )
-                        expected_shift = Fraction(1, 16) if app_user else Fraction()
-                        self.assertEqual(positive_desire - null_desire, expected_shift)
-
-        for app_user in (False, True):
-            for support in ("low", "high"):
-                for relationship in ("never_formed", "separated", "stayed_together"):
-                    with self.subTest(
-                        app_user=app_user,
-                        support=support,
-                        relationship=relationship,
-                    ):
-                        self.assertEqual(
-                            weighted_total(
-                                positive,
-                                app_user=app_user,
-                                support=support,
-                                relationship=relationship,
-                            ),
-                            weighted_total(
-                                null,
-                                app_user=app_user,
-                                support=support,
-                                relationship=relationship,
-                            ),
-                        )
+        self.assertEqual(weighted_total(positive), weighted_total(null))
+        strata = product((False, True), ("low", "high"), (False, True), RELATIONSHIP_OUTCOMES)
+        for pre_app_desire, support, app_user, relationship in strata:
+            filters = {
+                "pre_app_desire": pre_app_desire,
+                "support": support,
+                "app_user": app_user,
+                "relationship": relationship,
+            }
+            with self.subTest(**filters):
+                population = weighted_total(null, **filters)
+                self.assertGreater(population, 0)
+                self.assertEqual(weighted_total(positive, **filters), population)
+                moved_weight = population * Fraction(1, 16) if app_user else Fraction()
+                self.assertEqual(
+                    weighted_total(positive, **filters, followup_desire=True),
+                    weighted_total(null, **filters, followup_desire=True) + moved_weight,
+                )
+                self.assertEqual(
+                    weighted_total(positive, **filters, followup_desire=False),
+                    weighted_total(null, **filters, followup_desire=False) - moved_weight,
+                )
 
 
 class DatingNullAnalysisTests(unittest.TestCase):
