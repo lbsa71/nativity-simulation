@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: active
+Status: blocked
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -11,3 +11,5 @@ The outcome is a runnable synthetic diagnostic that recovers a known zero desire
 Question: No usable Python interpreter is available; `python.exe -m unittest discover -s tests -v` fails with “The file cannot be accessed by the system,” preventing the required baseline and red-failure verification for TASK-030-01.
 
 Decision: The same Python 3.12 build is available on PATH from a temporary worker-readable directory. A workspace-write Codex probe used it successfully to execute a Python command. Keep the existing test command and phase permissions.
+
+Question: TASK-030-01 implementation passes all 13 unit tests and the CLI exits 0, but required Ruff/mypy verification cannot run: `requirements-dev.txt` pins `ruff==0.17.8` and `mypy==2.5.0`; neither is installed or cached, and installation fails because network access is denied (`WinError 10013`). Can the controller provide these pinned tools and rerun both checks?
