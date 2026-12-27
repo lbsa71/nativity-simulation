@@ -14,4 +14,6 @@ Previous question: Error: The command runtime could not be provisioned on two at
 
 Decision: Retry in the independently launched Windows user shell. A Codex 0.180.0 read-only worker in this launch context successfully read the diagnostic fixture; the nested desktop worker reproduced the provisioning error before Specks was involved.
 
-Question: Error: Required specification skill is unreadable: `C:\Users\lbsa7\AppData\Local\npm-cache\_npx\2d20708d32c1a765\node_modules\@lbsa71\specks\dist\plugins\specification\specks\skills\specification\SKILL.md`. Two read-only attempts returned `Access is denied`; please grant read access and retry.
+Previous question: Error: Required specification skill is unreadable: `C:\Users\lbsa7\AppData\Local\npm-cache\_npx\2d20708d32c1a765\node_modules\@lbsa71\specks\dist\plugins\specification\specks\skills\specification\SKILL.md`. Two read-only attempts returned `Access is denied`; please grant read access and retry.
+
+Decision: Retry from the independently launched Windows shell using a temporary npm cache. The specification skill there is byte-identical to the pinned 0.11.0 package; the worker reported access denied for the previous default npm cache path.
