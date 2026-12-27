@@ -5,7 +5,7 @@ sha256: 22b16d8e3f67e243bbc1f58d6b11b3438d98b3f3a98c54022088c8260f36059d
 ---
 # SPEC-030 Synthetic dating-app selection null test
 
-Status: ready
+Status: active
 
 ## REQ-001 Build the controlled cohort
 
