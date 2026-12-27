@@ -201,10 +201,16 @@ class DatingNullCommandTests(unittest.TestCase):
         positive = diagnostic.build_fixture(app_user_followup_shift=Fraction(1, 16))
         stdout = StringIO()
 
-        with patch.object(diagnostic, "build_fixture", return_value=positive):
-            with patch.object(sys, "stdout", stdout), self.assertRaises(SystemExit) as exited:
-                runpy.run_module("nativity.dating_null", run_name="__main__", alter_sys=True)
+        with (
+            patch.object(diagnostic, "main", wraps=diagnostic.main) as package_main,
+            patch.object(diagnostic, "build_fixture", return_value=positive) as build_fixture,
+            patch.object(sys, "stdout", stdout),
+            self.assertRaises(SystemExit) as exited,
+        ):
+            runpy.run_module("nativity.dating_null", run_name="__main__", alter_sys=True)
 
+        package_main.assert_called_once_with()
+        build_fixture.assert_called_once_with()
         self.assertEqual(exited.exception.code, 1)
         self.assert_report(stdout.getvalue(), gap_shift_pp=6.25)
 
@@ -217,15 +223,16 @@ class DatingNullCommandTests(unittest.TestCase):
                 shifted = replace(row, joint_adjusted_gap=Fraction(1, 10**18))
                 faulty = (*comparisons[:index], shifted, *comparisons[index + 1 :])
                 stdout = StringIO()
-                with patch.object(diagnostic, "analyze", return_value=faulty):
-                    with (
-                        patch.object(sys, "stdout", stdout),
-                        self.assertRaises(SystemExit) as exited,
-                    ):
-                        runpy.run_module(
-                            "nativity.dating_null", run_name="__main__", alter_sys=True
-                        )
+                with (
+                    patch.object(diagnostic, "main", wraps=diagnostic.main) as package_main,
+                    patch.object(diagnostic, "analyze", return_value=faulty) as analyze,
+                    patch.object(sys, "stdout", stdout),
+                    self.assertRaises(SystemExit) as exited,
+                ):
+                    runpy.run_module("nativity.dating_null", run_name="__main__", alter_sys=True)
 
+                package_main.assert_called_once_with()
+                analyze.assert_called_once()
                 self.assertEqual(exited.exception.code, 1)
                 self.assertIs(json.loads(stdout.getvalue())["null_recovered"], False)
 
