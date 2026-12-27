@@ -10,7 +10,7 @@ Den syntetiska startgruppen består av 2 048 singlar. Barnönskan och praktiskt 
 
 Skillnaderna är procentenheter för appanvändare minus icke-användare. Varje justerad jämförelse standardiseras till samma fördelning av egenskaper före appstart i hela startgruppen. I startgruppen räcker justering för tidigare barnönskan för att återge noll. I parurvalen återstår en skillnad eftersom urvalet påverkas av stöd. När även stöd ingår återger metoden **exakt noll** i alla tre grupper. Ett separat positivt kontrollfall lägger in en skillnad på **+6,25 procentenheter** i barnönskan för appanvändare, med samma urvalsregler. Metoden återger hela den skillnaden i alla tre grupper.
 
-Resultatet verifierades med implementationen i Git-commit `8efa0b2`. Kör från repo-roten med Python 3.12.
+Resultatet verifierades med implementationen i Git-commit `2ea0f61`. Kör från repo-roten med Python 3.12.
 
 ```powershell
 python -m nativity.dating_null
@@ -18,3 +18,5 @@ python -m unittest discover -s tests -p test_dating_null.py -v
 ```
 
 Kommandot skriver en JSON-rapport och använder rationella tal för den interna nollkontrollen. Metoden förlitar sig i försöket på att båda egenskaperna mäts före exponeringen, att det finns båda appgrupperna i varje relevant grupp och att urvalsreglerna och barnönskan har den koppling som försöket anger. Förmätningen behövs för att skilja självselektion från en eventuell förändring i önskan. Provet omfattar appanvändning, parbildning, kvarvarande par och barnönskan vid uppföljning. Möteskanal, försök och födslar behöver egna mätningar och riskpopulationer. [Forskningshypotes och urval](forskningssparbarhet.md#urval-och-negativ-kontroll).
+
+Regressionsproven upptäcker ett saknat startanrop, ett borttappat felutfall och en omfördelning av barnönskan mellan singlar och separerade som döljs i totalerna. Ett separat prov lägger effekten i en enda grupp vid start och kontrollerar att samtliga analyser fortfarande viktas mot hela startgruppen. [Testkod](../tests/test_dating_null.py).

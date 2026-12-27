@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Forskningsplan och aktuella milstolpar](docs/forskningsplan.md)
+
 ## Kör fas 1
 
 Den körbara prototypen jämför fyra fertilitetsscenarier för 1920–2050 från en syntetisk startbefolkning på 100 000. Modellen räknar förväntade årsflöden mellan tillstånd och använder bara Pythons standardbibliotek. Empirisk kalibrering mot svenska data återstår.
