@@ -16,6 +16,8 @@ Verify dispatch of both exit statuses. Move the diagnostic implementation to the
 
 Check the full JSON contract through the runnable module in both dispatch cases. Check that one nonzero joint gap is sufficient to signal failure. Test the common weighting target using an effect injected into a single baseline stratum and verify the check rejects reuse of each selected sample's own target weights.
 
+Assert calls to the package-level entry and substituted dependencies after the module command runs. This records that the failure cases use the intended injection point.
+
 Question: No usable Python interpreter is available; `python.exe -m unittest discover -s tests -v` fails with “The file cannot be accessed by the system,” preventing the required baseline and red-failure verification for TASK-030-01.
 
 Decision: The same Python 3.12 build is available on PATH from a temporary worker-readable directory. A workspace-write Codex probe used it successfully to execute a Python command. Keep the existing test command and phase permissions.
