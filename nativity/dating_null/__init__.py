@@ -9,19 +9,23 @@ from fractions import Fraction
 from itertools import product
 from typing import Literal, TextIO
 
+# @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
 type Support = Literal["low", "high"]
+
+# @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
 type Relationship = Literal["never_formed", "separated", "stayed_together"]
+
+# @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002
 type StratumField = Literal["pre_app_desire", "support"]
+
+# @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002
 type Stratum = tuple[bool | Support, ...]
 
+# @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
 SUPPORT_LEVELS: tuple[Support, ...] = ("low", "high")
-RELATIONSHIPS: tuple[Relationship, ...] = (
-    "never_formed",
-    "separated",
-    "stayed_together",
-)
 
 
+# @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
 @dataclass(frozen=True, slots=True)
 class CohortCell:
     """One exactly weighted branch of the synthetic cohort."""
@@ -34,6 +38,7 @@ class CohortCell:
     weight: Fraction
 
 
+# @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002
 @dataclass(frozen=True, slots=True)
 class Comparison:
     """Exact exposure comparison for one relationship population."""
@@ -59,6 +64,7 @@ def _relationship_probabilities(app_user: bool, support: Support) -> tuple[Fract
         (True, "low"): Fraction(1, 2),
         (True, "high"): Fraction(3, 4),
     }[(app_user, support)]
+    # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
     stay_probability = {
         (False, "low"): Fraction(1, 2),
         (False, "high"): Fraction(3, 4),
@@ -81,6 +87,7 @@ def _followup_probability(
         (True, "low"): Fraction(5, 8),
         (True, "high"): Fraction(7, 8),
     }[(pre_app_desire, support)]
+    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-001
     return probability + (app_user_followup_shift if app_user else Fraction())
 
 
@@ -96,6 +103,7 @@ def build_fixture(
         app_probability = _app_probability(pre_app_desire)
         exposure_weight = baseline_weight * (app_probability if app_user else 1 - app_probability)
         form_probability, stay_probability = _relationship_probabilities(app_user, support)
+        # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
         relationship_probabilities: tuple[tuple[Relationship, Fraction], ...] = (
             ("never_formed", 1 - form_probability),
             ("separated", form_probability * (1 - stay_probability)),
@@ -107,6 +115,7 @@ def build_fixture(
             app_user,
             app_user_followup_shift,
         )
+        # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
         for (relationship, relationship_probability), followup_desire in product(
             relationship_probabilities, (False, True)
         ):
@@ -130,8 +139,10 @@ def build_fixture(
 def _population_cells(cohort: tuple[CohortCell, ...], population: str) -> tuple[CohortCell, ...]:
     if population == "start_cohort":
         return cohort
+    # @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002
     if population == "formed_couple":
         return tuple(cell for cell in cohort if cell.relationship != "never_formed")
+    # @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002
     if population == "stayed_together":
         return tuple(cell for cell in cohort if cell.relationship == "stayed_together")
     raise ValueError(f"unknown population: {population}")
@@ -174,6 +185,7 @@ def _standardized_gap(
     for stratum in strata:
         target_cells = tuple(cell for cell in target if _stratum(cell, fields) == stratum)
         selected_cells = tuple(cell for cell in selected if _stratum(cell, fields) == stratum)
+        # @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002
         target_share = _total(target_cells) / target_total
         gap += target_share * (
             _mean(selected_cells, app_user=True) - _mean(selected_cells, app_user=False)
@@ -208,6 +220,7 @@ def _report(comparisons: tuple[Comparison, ...]) -> dict[str, object]:
     null_recovered = all(row.joint_adjusted_gap == 0 for row in comparisons)
     rows: list[dict[str, object]] = []
     for comparison in comparisons:
+        # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
         row = asdict(comparison)
         row["app_users"] = int(comparison.app_users)
         row["nonusers"] = int(comparison.nonusers)
@@ -229,4 +242,5 @@ def main(*, stdout: TextIO | None = None) -> int:
     json.dump(report, sys.stdout if stdout is None else stdout)
     if stdout is None:
         sys.stdout.write("\n")
+    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
     return 0 if report["null_recovered"] else 1
