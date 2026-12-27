@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: done
+Status: blocked
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -29,3 +29,5 @@ Decision: Fixed both test-review findings. The unit test executes the installed 
 Question: FAIL: tests FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 requires both follow-up-desire outcomes in every supported relationship stratum, but tests/test_dating_null.py::DatingNullFixtureTests.test_null_outcomes_follow_declared_probabilities_in_every_stratum checks only each baseline/exposure marginal, while test_fixture_enumerates_baseline_and_both_selection_stages_exactly checks only relationship marginals. Counterexample: allocate all follow-up-desire=True weight within each formed/stayed relationship stratum and compensate with follow-up-desire=False weight among never-formed people within the same baseline/exposure stratum; all asserted baseline outcome probabilities and relationship totals can still pass, despite violating the required independent allocation and missing desire outcomes in supported relationship strata.
 
 Decision: The fixture tests now check exposure and each relationship weight at each baseline combination and both follow-up desire weights in every joint stratum. The positive control checks the same joint strata. A mutation redistributing desire between never formed and separated preserves all three previous fixture tests and fails the new joint-stratum check in both affected strata. All 14 unit tests and static checks pass on the delivered module.
+
+Question: FAIL: tests FAIL SPEC-030#REQ-003 (FR-003) requires a nonzero process exit on null-check failure. tests/test_dating_null.py::DatingNullCommandTests.test_main_returns_failure_when_a_joint_standardized_gap_is_nonzero verifies only main() returning 1; test_module_dispatch_writes_the_null_report_and_exits_successfully verifies __main__ only for the successful null. Counterexample: a module dispatch branch that always raises SystemExit(0) after calling main() would pass every supplied test while a positive-control/nonzero-gap invocation exits 0, violating the required process behavior.
