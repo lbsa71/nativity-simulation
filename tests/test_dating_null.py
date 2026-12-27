@@ -4,6 +4,7 @@ import json
 import runpy
 import sys
 import unittest
+from dataclasses import replace
 from fractions import Fraction
 from io import StringIO
 from itertools import product
@@ -146,6 +147,31 @@ class DatingNullAnalysisTests(unittest.TestCase):
                 self.assertEqual(row.desire_adjusted_gap, desire_adjusted)
                 self.assertEqual(row.joint_adjusted_gap, joint_adjusted)
 
+    # @spec SPEC-030#REQ-002 @adr ADR-008#DEC-002
+    def test_standardization_uses_the_starting_cohort_for_a_varying_effect(self) -> None:
+        diagnostic = load_diagnostic(self)
+        null = diagnostic.build_fixture()
+        positive = diagnostic.build_fixture(app_user_followup_shift=Fraction(1, 16))
+
+        def receives_shift(cell: Any) -> bool:
+            return bool(cell.pre_app_desire and cell.support == "high" and cell.app_user)
+
+        varying = tuple(cell for cell in null if not receives_shift(cell)) + tuple(
+            cell for cell in positive if receives_shift(cell)
+        )
+        comparisons = {row.population: row for row in diagnostic.analyze(varying)}
+        expected_desire_adjusted = {
+            "start_cohort": Fraction(1, 64),
+            "formed_couple": Fraction(1, 480),
+            "stayed_together": Fraction(-3, 160),
+        }
+        self.assertEqual(set(comparisons), set(expected_desire_adjusted))
+        for population, expected in expected_desire_adjusted.items():
+            with self.subTest(population=population):
+                row = comparisons[population]
+                self.assertEqual(row.desire_adjusted_gap, expected)
+                self.assertEqual(row.joint_adjusted_gap, Fraction(1, 64))
+
     # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-001
     def test_positive_control_returns_one_sixteenth_in_every_population(self) -> None:
         diagnostic = load_diagnostic(self)
@@ -161,45 +187,16 @@ class DatingNullAnalysisTests(unittest.TestCase):
 
 class DatingNullCommandTests(unittest.TestCase):
     # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
-    def test_module_dispatch_writes_the_null_report_and_exits_successfully(self) -> None:
+    def test_module_dispatch_writes_the_full_null_report_and_exits_successfully(self) -> None:
         stdout = StringIO()
         with patch.object(sys, "stdout", stdout), self.assertRaises(SystemExit) as exited:
             runpy.run_module("nativity.dating_null", run_name="__main__", alter_sys=True)
 
         self.assertEqual(exited.exception.code, 0)
-        report = json.loads(stdout.getvalue())
-        self.assertIs(report["null_recovered"], True)
-        self.assertEqual(len(report["comparisons"]), 3)
+        self.assert_report(stdout.getvalue(), gap_shift_pp=0.0)
 
     # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
-    def test_main_writes_the_null_report_as_percentage_points(self) -> None:
-        diagnostic = load_diagnostic(self)
-        stdout = StringIO()
-
-        status = diagnostic.main(stdout=stdout)
-
-        self.assertEqual(status, 0)
-        report = json.loads(stdout.getvalue())
-        self.assertIs(report["null_recovered"], True)
-        rows = {row["population"]: row for row in report["comparisons"]}
-        self.assertEqual(set(rows), {"start_cohort", "formed_couple", "stayed_together"})
-        expected = {
-            "start_cohort": (1024, 1024, 25.0, 0.0, 0.0),
-            "formed_couple": (640, 384, 70 / 3, -5 / 3, 0.0),
-            "stayed_together": (320, 256, 21.25, -3.75, 0.0),
-        }
-        for population, values in expected.items():
-            app_users, nonusers, raw, desire_adjusted, joint_adjusted = values
-            with self.subTest(population=population):
-                row = rows[population]
-                self.assertEqual(row["app_users"], app_users)
-                self.assertEqual(row["nonusers"], nonusers)
-                self.assertAlmostEqual(row["raw_gap_pp"], raw)
-                self.assertAlmostEqual(row["desire_adjusted_gap_pp"], desire_adjusted)
-                self.assertAlmostEqual(row["joint_adjusted_gap_pp"], joint_adjusted)
-
-    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
-    def test_module_dispatch_exits_with_failure_for_a_nonzero_gap(self) -> None:
+    def test_module_dispatch_reports_the_nonzero_gap_and_exits_with_failure(self) -> None:
         diagnostic = load_diagnostic(self)
         positive = diagnostic.build_fixture(app_user_followup_shift=Fraction(1, 16))
         stdout = StringIO()
@@ -209,8 +206,52 @@ class DatingNullCommandTests(unittest.TestCase):
                 runpy.run_module("nativity.dating_null", run_name="__main__", alter_sys=True)
 
         self.assertEqual(exited.exception.code, 1)
-        report = json.loads(stdout.getvalue())
-        self.assertIs(report["null_recovered"], False)
+        self.assert_report(stdout.getvalue(), gap_shift_pp=6.25)
+
+    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
+    def test_module_dispatch_fails_for_a_small_gap_in_any_one_population(self) -> None:
+        diagnostic = load_diagnostic(self)
+        comparisons = diagnostic.analyze(diagnostic.build_fixture())
+        for index, row in enumerate(comparisons):
+            with self.subTest(population=row.population):
+                shifted = replace(row, joint_adjusted_gap=Fraction(1, 10**18))
+                faulty = (*comparisons[:index], shifted, *comparisons[index + 1 :])
+                stdout = StringIO()
+                with patch.object(diagnostic, "analyze", return_value=faulty):
+                    with (
+                        patch.object(sys, "stdout", stdout),
+                        self.assertRaises(SystemExit) as exited,
+                    ):
+                        runpy.run_module(
+                            "nativity.dating_null", run_name="__main__", alter_sys=True
+                        )
+
+                self.assertEqual(exited.exception.code, 1)
+                self.assertIs(json.loads(stdout.getvalue())["null_recovered"], False)
+
+    # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
+    def assert_report(self, serialized: str, *, gap_shift_pp: float) -> None:
+        report = json.loads(serialized)
+        self.assertIs(report["null_recovered"], gap_shift_pp == 0.0)
+        self.assertEqual(len(report["comparisons"]), 3)
+        rows = {row["population"]: row for row in report["comparisons"]}
+        self.assertEqual(set(rows), {"start_cohort", "formed_couple", "stayed_together"})
+        expected = {
+            "start_cohort": (1024, 1024, 25.0, 0.0),
+            "formed_couple": (640, 384, 70 / 3, -5 / 3),
+            "stayed_together": (320, 256, 21.25, -3.75),
+        }
+        for population, values in expected.items():
+            app_users, nonusers, raw, desire_adjusted = values
+            with self.subTest(population=population):
+                row = rows[population]
+                self.assertEqual(row["app_users"], app_users)
+                self.assertEqual(row["nonusers"], nonusers)
+                self.assertAlmostEqual(row["raw_gap_pp"], raw + gap_shift_pp)
+                self.assertAlmostEqual(
+                    row["desire_adjusted_gap_pp"], desire_adjusted + gap_shift_pp
+                )
+                self.assertEqual(row["joint_adjusted_gap_pp"], gap_shift_pp)
 
 
 if __name__ == "__main__":
