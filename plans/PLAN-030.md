@@ -14,6 +14,8 @@ Verify joint fixture weights across baseline desire, practical support, app use 
 
 Verify dispatch of both exit statuses. Move the diagnostic implementation to the same-name package and leave the module command and imported API in place. Add the package dispatcher and use it in the failure test with the positive fixture substituted in memory. Confirm the failure case detects exit status zero forced by an isolated mutation.
 
+Check the full JSON contract through the runnable module in both dispatch cases. Check that one nonzero joint gap is sufficient to signal failure. Test the common weighting target using an effect injected into a single baseline stratum and verify the check rejects reuse of each selected sample's own target weights.
+
 Question: No usable Python interpreter is available; `python.exe -m unittest discover -s tests -v` fails with “The file cannot be accessed by the system,” preventing the required baseline and red-failure verification for TASK-030-01.
 
 Decision: The same Python 3.12 build is available on PATH from a temporary worker-readable directory. A workspace-write Codex probe used it successfully to execute a Python command. Keep the existing test command and phase permissions.
