@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: done
+Status: blocked
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -47,3 +47,5 @@ Decision: Both __main__ dispatch tests now verify the complete JSON report and e
 Question: FAIL: tests FAIL SPEC-030#REQ-003 / ADR-008#DEC-003: `tests/test_dating_null.py::DatingNullCommandTests.test_module_dispatch_reports_the_nonzero_gap_and_exits_with_failure` and `test_module_dispatch_fails_for_a_small_gap_in_any_one_population` patch functions on the already imported `nativity.dating_null`, then execute a separate `__main__` module via `runpy.run_module`. A normal dispatcher calling its locally defined `build_fixture`/`analyze` receives neither patch, so it emits the null report and exits 0; thus these tests do not demonstrate the required injected-nonzero dispatch behavior or that one nonzero joint gap fails the command.
 
 Decision: ADR-008 now states that the separate __main__ dispatcher imports main from the same package whose dependencies the tests patch. The tests assert calls to that main and each injected dependency before checking the report and status. A scratch dispatcher importing a detached copy instead fails the explicit call assertions, while all fifteen unit tests and static checks pass on the delivered dispatcher.
+
+Question: FAIL: contract FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 governs distinct cohort variables and the three-state relationship outcome, but nativity/dating_null/__init__.py:CohortCell and RELATIONSHIPS lack local @spec/@adr authority; the module header is insufficient. SPEC-030#REQ-002 / ADR-008#DEC-002 governs every reported denominator and gap, but __init__.py:Comparison likewise lacks local authority. Concrete counterexample: changing CohortCell.relationship to a boolean or omitting Comparison.desire_adjusted_gap would alter governed behavior while leaving every cited function unchanged.
