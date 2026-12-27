@@ -10,4 +10,6 @@ Run `npx @lbsa71/specks check` to validate the catalogues or `npx @lbsa71/specks
 
 Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels. Only uppercase keywords carry their BCP 14 meanings. Use MUST for obligations, SHOULD for recommendations and MAY for options.
 
-Question: Error: The command runtime could not be provisioned on two attempts, so I cannot read the required specification skill, README.md, or specs/README.md. Please restore the repository command runtime and retry this worker.
+Previous question: Error: The command runtime could not be provisioned on two attempts, so I cannot read the required specification skill, README.md, or specs/README.md. Please restore the repository command runtime and retry this worker.
+
+Decision: Retry in the independently launched Windows user shell. A Codex 0.180.0 read-only worker in this launch context successfully read the diagnostic fixture; the nested desktop worker reproduced the provisioning error before Specks was involved.
