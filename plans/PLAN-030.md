@@ -10,6 +10,8 @@ The outcome is a runnable synthetic diagnostic that recovers a known zero desire
 
 Review follow-up for TASK-030-01. The controller will verify the module dispatch in-process and rerun the CLI smoke. In an isolated checkout, remove the dispatch and confirm the new test fails while the existing direct-call tests pass. Restore delivery of the original implementation by leaving the tracked module unchanged. Cite the applicable diagnostic decisions in the tests.
 
+Verify joint fixture weights across baseline desire, practical support, app use and each of the three relationship outcomes. Use a test-only perturbation that preserves the previous marginal checks but changes how desire is allocated between relationship outcomes. Check the positive-control shift within each joint stratum.
+
 Question: No usable Python interpreter is available; `python.exe -m unittest discover -s tests -v` fails with “The file cannot be accessed by the system,” preventing the required baseline and red-failure verification for TASK-030-01.
 
 Decision: The same Python 3.12 build is available on PATH from a temporary worker-readable directory. A workspace-write Codex probe used it successfully to execute a Python command. Keep the existing test command and phase permissions.
