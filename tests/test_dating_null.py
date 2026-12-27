@@ -162,13 +162,9 @@ class DatingNullAnalysisTests(unittest.TestCase):
 class DatingNullCommandTests(unittest.TestCase):
     # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
     def test_module_dispatch_writes_the_null_report_and_exits_successfully(self) -> None:
-        module_name = "nativity.dating_null"
         stdout = StringIO()
-        # Match a fresh interpreter even if another test already imported the diagnostic.
-        with patch.dict(sys.modules), patch.object(sys, "stdout", stdout):
-            sys.modules.pop(module_name, None)
-            with self.assertRaises(SystemExit) as exited:
-                runpy.run_module(module_name, run_name="__main__", alter_sys=True)
+        with patch.object(sys, "stdout", stdout), self.assertRaises(SystemExit) as exited:
+            runpy.run_module("nativity.dating_null", run_name="__main__", alter_sys=True)
 
         self.assertEqual(exited.exception.code, 0)
         report = json.loads(stdout.getvalue())
@@ -203,17 +199,16 @@ class DatingNullCommandTests(unittest.TestCase):
                 self.assertAlmostEqual(row["joint_adjusted_gap_pp"], joint_adjusted)
 
     # @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
-    def test_main_returns_failure_when_a_joint_standardized_gap_is_nonzero(self) -> None:
+    def test_module_dispatch_exits_with_failure_for_a_nonzero_gap(self) -> None:
         diagnostic = load_diagnostic(self)
-        positive = diagnostic.analyze(
-            diagnostic.build_fixture(app_user_followup_shift=Fraction(1, 16))
-        )
+        positive = diagnostic.build_fixture(app_user_followup_shift=Fraction(1, 16))
         stdout = StringIO()
 
-        with patch.object(diagnostic, "analyze", return_value=positive):
-            status = diagnostic.main(stdout=stdout)
+        with patch.object(diagnostic, "build_fixture", return_value=positive):
+            with patch.object(sys, "stdout", stdout), self.assertRaises(SystemExit) as exited:
+                runpy.run_module("nativity.dating_null", run_name="__main__", alter_sys=True)
 
-        self.assertEqual(status, 1)
+        self.assertEqual(exited.exception.code, 1)
         report = json.loads(stdout.getvalue())
         self.assertIs(report["null_recovered"], False)
 

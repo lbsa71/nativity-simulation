@@ -230,8 +230,3 @@ def main(*, stdout: TextIO | None = None) -> int:
     if stdout is None:
         sys.stdout.write("\n")
     return 0 if report["null_recovered"] else 1
-
-
-# @spec SPEC-030#REQ-003 @adr ADR-008#DEC-003
-if __name__ == "__main__":
-    raise SystemExit(main())
