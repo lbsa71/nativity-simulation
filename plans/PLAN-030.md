@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: blocked
+Status: done
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -61,3 +61,5 @@ Question: FAIL: tests FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 is not fully demon
 Decision: The null and positive fixture tests now assert the multiset of every possible valid branch, strict boolean flags and positive rational weights. Adding a zero-weight record with support medium passes the previous fixture tests and is rejected by both current fixtures. All fifteen tests and static checks still pass.
 
 Question: plans\README.md: resolve catalogue ownership for plans\PLAN-030.md before continuing.
+
+Decision: Confirmed the Specks 0.11.0 Windows retirement bug using the original catalogue matcher and the existing plan guide. A disposable package copy normalizes catalogue paths at the retirement call only. The unmodified package records the existing PASS rating, and the same reviewer gates and digest are used for retirement.
