@@ -1,5 +1,28 @@
 # nativity-simulation
 
+## Kör fas 1
+
+Den körbara prototypen jämför fyra fertilitetsscenarier för 1920–2050 från en syntetisk startbefolkning på 100 000. Modellen räknar förväntade årsflöden mellan tillstånd och använder bara Pythons standardbibliotek. Empirisk kalibrering mot svenska data återstår.
+
+Kör från projektroten i PowerShell med Python 3.12.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m nativity --output-dir outputs
+```
+
+Standardkörningen omfattar A–D. Lägg till exempelvis `--scenario A --scenario D --end-year 2025` för att begränsa körningen. [Modellbeskrivningen och datakatalogen](docs/phase-1.md) beskriver scenarioantaganden, CSV-filer och potentiella observationskällor.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m ruff check nativity tests
+.\.venv\Scripts\python.exe -m ruff format --check nativity tests
+.\.venv\Scripts\python.exe -m mypy nativity tests
+```
+
+## Forskningsförslag
+
 Ja. Jag skulle ge analytikerna något i den här formen. Jag ändrar medvetet ordet **”korrelera” till ”kalibrera och validera mot”** på några ställen: rena korrelationer kommer annars lätt att blanda ihop exempelvis senareläggning, minskad barnönskan och partnerbrist.
 
 ## Analysförslag: generativ modell för fertilitet, reproduktiva val och populationsutfall
