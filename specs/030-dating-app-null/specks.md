@@ -11,11 +11,15 @@ Status: active
 
 From: FR-001
 
+The fixture's cell fields, support levels and relationship outcome values belong to this requirement.
+
 [ADR-008#DEC-001](../../adrs/ADR-008.md#dec-001-enumerate-the-synthetic-cohort-exactly)
 
 ## REQ-002 Measure both stages of selection
 
 From: FR-002
+
+The exact comparison record and its exposure denominators and gaps belong to this requirement.
 
 [ADR-008#DEC-002](../../adrs/ADR-008.md#dec-002-standardize-each-comparison-to-the-initial-cohort)
 
