@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: blocked
+Status: done
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -51,3 +51,5 @@ Question: FAIL: tests FAIL SPEC-030#REQ-003 / ADR-008#DEC-003: `tests/test_datin
 Decision: ADR-008 now states that the separate __main__ dispatcher imports main from the same package whose dependencies the tests patch. The tests assert calls to that main and each injected dependency before checking the report and status. A scratch dispatcher importing a detached copy instead fails the explicit call assertions, while all fifteen unit tests and static checks pass on the delivered dispatcher.
 
 Question: FAIL: contract FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 governs distinct cohort variables and the three-state relationship outcome, but nativity/dating_null/__init__.py:CohortCell and RELATIONSHIPS lack local @spec/@adr authority; the module header is insufficient. SPEC-030#REQ-002 / ADR-008#DEC-002 governs every reported denominator and gap, but __init__.py:Comparison likewise lacks local authority. Concrete counterexample: changing CohortCell.relationship to a boolean or omitting Comparison.desire_adjusted_gap would alter governed behavior while leaving every cited function unchanged.
+
+Decision: Added local SPEC-030 and ADR-008 citations to CohortCell, Comparison, support and relationship types, and the distinct selection, target and reporting decisions. Removed the unused duplicate RELATIONSHIPS list after confirming no callers. The unit suite, Specks check, static checks and unchanged CLI result were verified.
