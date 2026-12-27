@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "revision": "06b1466f31bf145071eecf92083a64f12b6f930d",
+  "files": [
+    {
+      "path": ".gitignore",
+      "rules": [],
+      "exception": null
+    },
+    {
+      "path": "README.md",
+      "rules": [],
+      "exception": null
+    },
+    {
+      "path": "docs/README.md",
+      "rules": [
+        "guide"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "docs/phase-1.md",
+      "rules": [],
+      "exception": null
+    },
+    {
+      "path": "docs/specks-adoption.md",
+      "rules": [],
+      "exception": null
+    },
+    {
+      "path": "nativity/README.md",
+      "rules": [
+        "guide"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "nativity/__init__.py",
+      "rules": [
+        "spec",
+        "adr"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "nativity/__main__.py",
+      "rules": [
+        "spec",
+        "adr"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "nativity/fertility.py",
+      "rules": [
+        "spec",
+        "adr"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "nativity/inputs.py",
+      "rules": [
+        "spec",
+        "adr"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "nativity/population.py",
+      "rules": [
+        "spec",
+        "adr"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "nativity/simulation.py",
+      "rules": [
+        "spec",
+        "adr"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "pyproject.toml",
+      "rules": [],
+      "exception": null
+    },
+    {
+      "path": "requirements-dev.txt",
+      "rules": [],
+      "exception": null
+    },
+    {
+      "path": "specks-policy.json",
+      "rules": [],
+      "exception": null
+    },
+    {
+      "path": "tests/README.md",
+      "rules": [
+        "guide"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "tests/integration/README.md",
+      "rules": [
+        "guide"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "tests/integration/test_cli.py",
+      "rules": [
+        "spec",
+        "adr"
+      ],
+      "exception": "UNREVIEWED"
+    },
+    {
+      "path": "tests/test_simulation.py",
+      "rules": [
+        "spec",
+        "adr"
+      ],
+      "exception": "UNREVIEWED"
+    }
+  ]
+}
