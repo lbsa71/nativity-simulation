@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: done
+Status: blocked
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -41,3 +41,5 @@ Decision: The same-name package dispatcher is exercised as __main__ with both th
 Question: FAIL: tests FAIL Scope frozen to SPEC-030#REQ-001–003. REQ-003 is not meaningfully demonstrated for the runnable module’s required report content: tests/test_dating_null.py::DatingNullCommandTests.test_module_dispatch_writes_the_null_report_and_exits_successfully only asserts null_recovered and three comparison entries, while test_main_writes_the_null_report_as_percentage_points validates denominators and gaps only through direct main() invocation. This leaves FR-003 under SPEC-030#REQ-003 and ADR-008#DEC-003 uncovered at the python -m nativity.dating_null boundary. Counterexample: __main__.py can invoke main(stdout=StringIO()), then emit {"null_recovered": true, "comparisons": [{}, {}, {}]} and exit using main’s status; every supplied dispatch assertion passes, but the command omits required app-user/non-user denominators and percentage-point gaps.
 
 Decision: Both __main__ dispatch tests now verify the complete JSON report and each population denominator and gap, including the injected failure. A dispatcher producing three empty comparison rows passed the previous command tests and fails the current tests. Single nonzero-gap cases detect failure regardless of which row differs. A one-stratum effect verifies the common target and rejects selected-sample weighting. Fifteen unit tests and static checks pass.
+
+Question: FAIL: tests FAIL SPEC-030#REQ-003 / ADR-008#DEC-003: `tests/test_dating_null.py::DatingNullCommandTests.test_module_dispatch_reports_the_nonzero_gap_and_exits_with_failure` and `test_module_dispatch_fails_for_a_small_gap_in_any_one_population` patch functions on the already imported `nativity.dating_null`, then execute a separate `__main__` module via `runpy.run_module`. A normal dispatcher calling its locally defined `build_fixture`/`analyze` receives neither patch, so it emits the null report and exits 0; thus these tests do not demonstrate the required injected-nonzero dispatch behavior or that one nonzero joint gap fails the command.
