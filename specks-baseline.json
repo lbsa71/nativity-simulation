@@ -14,10 +14,8 @@
     },
     {
       "path": "docs/README.md",
-      "rules": [
-        "guide"
-      ],
-      "exception": "UNREVIEWED"
+      "rules": [],
+      "exception": null
     },
     {
       "path": "docs/phase-1.md",
@@ -31,10 +29,8 @@
     },
     {
       "path": "nativity/README.md",
-      "rules": [
-        "guide"
-      ],
-      "exception": "UNREVIEWED"
+      "rules": [],
+      "exception": null
     },
     {
       "path": "nativity/__init__.py",
@@ -101,17 +97,13 @@
     },
     {
       "path": "tests/README.md",
-      "rules": [
-        "guide"
-      ],
-      "exception": "UNREVIEWED"
+      "rules": [],
+      "exception": null
     },
     {
       "path": "tests/integration/README.md",
-      "rules": [
-        "guide"
-      ],
-      "exception": "UNREVIEWED"
+      "rules": [],
+      "exception": null
     },
     {
       "path": "tests/integration/test_cli.py",

@@ -21,6 +21,8 @@ Standardkörningen omfattar A–D. Lägg till exempelvis `--scenario A --scenari
 .\.venv\Scripts\python.exe -m mypy nativity tests
 ```
 
+CLI-testet körs separat via `npx @lbsa71/specks@0.11.0 test-non-unit`. Se [Specks-loggen](docs/specks-adoption.md) för införandet.
+
 ## Forskningsförslag
 
 Ja. Jag skulle ge analytikerna något i den här formen. Jag ändrar medvetet ordet **”korrelera” till ”kalibrera och validera mot”** på några ställen: rena korrelationer kommer annars lätt att blanda ihop exempelvis senareläggning, minskad barnönskan och partnerbrist.

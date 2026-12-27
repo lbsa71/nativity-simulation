@@ -1,0 +1,42 @@
+{
+  "default": {
+    "provider": "codex",
+    "model": "gpt-6.2-sol"
+  },
+  "parallel": 2,
+  "setup": null,
+  "test": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "testNonUnit": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/integration"
+  ],
+  "routes": {
+    "rate-tests": {
+      "provider": "codex",
+      "model": "gpt-6-luna"
+    },
+    "rate-tests-retry": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol"
+    },
+    "rate-metadata": {
+      "provider": "codex",
+      "model": "gpt-6-luna"
+    },
+    "rate-metadata-retry": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol"
+    }
+  }
+}

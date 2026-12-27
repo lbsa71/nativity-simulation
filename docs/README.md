@@ -1,0 +1,8 @@
+# Operator documentation
+
+- [Phase 1 model and data catalogue](phase-1.md)
+- [Specks adoption log](specks-adoption.md)
+
+Use one Markdown record per ID. Keep capabilities in flat SPEC-NNN.md files or numbered folders with specks.md. Keep independent PLAN-NNN.md records under plans/. Link requirement and decision sections in both directions.
+Use @spec and @adr with section identifiers in source and tests, or adjacent PATH.specks.json mappings with spec and adr arrays. Only numeric SPEC-NNN#REQ-NNN and ADR-NNN#DEC-NNN identifiers resolve. Map older names to numbered sections and preserve the original source. Review roles in specks-policy.json. Only supervisors may grant permanent file or directory exemptions with reason and provenance.
+Run `npx @lbsa71/specks check` to validate the catalogues or `npx @lbsa71/specks index --fix` to repair entries and add missing guides.
