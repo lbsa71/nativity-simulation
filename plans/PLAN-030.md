@@ -20,6 +20,8 @@ Assert calls to the package-level entry and substituted dependencies after the m
 
 Attach local requirement and decision citations to the fixture and comparison representations and their distinct selection and reporting steps. Drop the unused duplicate list of relationship outcomes after checking for callers.
 
+Check that every fixture record represents an allowed, positive branch, so an invalid record with zero weight cannot be concealed by correct stratum totals.
+
 Question: No usable Python interpreter is available; `python.exe -m unittest discover -s tests -v` fails with “The file cannot be accessed by the system,” preventing the required baseline and red-failure verification for TASK-030-01.
 
 Decision: The same Python 3.12 build is available on PATH from a temporary worker-readable directory. A workspace-write Codex probe used it successfully to execute a Python command. Keep the existing test command and phase permissions.
