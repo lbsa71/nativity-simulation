@@ -2,6 +2,34 @@
 
 <!-- specks:index -->
 - [SPEC-001 Total live births by age](001-live-births/specks.md)
+- [SPEC-002 Phase 1 default scenario comparison](SPEC-002.md)
+- [SPEC-003 Phase 1 run filtering](SPEC-003.md)
+- [SPEC-004 Expected annual state flows](SPEC-004.md)
+- [SPEC-005 Standard-library runtime](SPEC-005.md)
+- [SPEC-006 Separated life-course mechanisms](SPEC-006.md)
+- [SPEC-007 Conditional state transitions](SPEC-007.md)
+- [SPEC-008 Reproductive event chain](SPEC-008.md)
+- [SPEC-009 Latent parental motivation](SPEC-009.md)
+- [SPEC-010 Parenthood and childfree values](SPEC-010.md)
+- [SPEC-011 Default-path reproduction](SPEC-011.md)
+- [SPEC-012 Partner matching market](SPEC-012.md)
+- [SPEC-013 Event-history timing](SPEC-013.md)
+- [SPEC-014 Swedish intention calibration](SPEC-014.md)
+- [SPEC-015 Heterogeneous economic uncertainty](SPEC-015.md)
+- [SPEC-016 Period and cohort fertility benchmark](SPEC-016.md)
+- [SPEC-017 SCB observation layer](SPEC-017.md)
+- [SPEC-018 Separate population projection](SPEC-018.md)
+- [SPEC-019 Separate normative evaluation](SPEC-019.md)
+- [SPEC-020 Simulation outcome ledger](SPEC-020.md)
+- [SPEC-021 Monte Carlo ensembles](SPEC-021.md)
+- [SPEC-022 Bayesian likelihood-free calibration](SPEC-022.md)
+- [SPEC-023 Competing explanatory models](SPEC-023.md)
+- [SPEC-024 Measurement map](SPEC-024.md)
+- [SPEC-025 Observable-node data catalogue](SPEC-025.md)
+- [SPEC-026 Empirical transition hazards](SPEC-026.md)
+- [SPEC-027 Priors and identification analysis](SPEC-027.md)
+- [SPEC-028 Historical counterfactual experiments](SPEC-028.md)
+- [SPEC-029 Constant-motivation falsification milestone](SPEC-029.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.
@@ -17,3 +45,5 @@ Decision: Retry in the independently launched Windows user shell. A Codex 0.180.
 Previous question: Error: Required specification skill is unreadable: `C:\Users\lbsa7\AppData\Local\npm-cache\_npx\2d20708d32c1a765\node_modules\@lbsa71\specks\dist\plugins\specification\specks\skills\specification\SKILL.md`. Two read-only attempts returned `Access is denied`; please grant read access and retry.
 
 Decision: Retry from the independently launched Windows shell using a temporary npm cache. The specification skill there is byte-identical to the pinned 0.11.0 package; the worker reported access denied for the previous default npm cache path.
+
+Intent: 6d4619738fdd6451b67c07ad6f386b85f9f3698ec3c2e94882489419e81f82d9
