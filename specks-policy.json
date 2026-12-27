@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "path": "requirements-dev.txt",
+      "role": "config"
+    },
+    {
+      "path": "tests/integration/test_cli.py",
+      "role": "non-unit",
+      "reason": "Runs the real Python CLI and reads results from a temporary directory.",
+      "provenance": "CLI smoke test from the Phase 1 implementation in commit 5bd19fa."
+    }
+  ]
+}
