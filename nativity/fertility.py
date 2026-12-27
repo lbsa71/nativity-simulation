@@ -24,6 +24,7 @@ class AgeFertility:
     first_births: float = 0.0
     second_births: float = 0.0
 
+    # @spec SPEC-001#REQ-001 @adr ADR-001#DEC-001
     @property
     def births(self) -> float:
         return self.planned_births + self.default_births

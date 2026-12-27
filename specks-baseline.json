@@ -50,11 +50,8 @@
     },
     {
       "path": "nativity/fertility.py",
-      "rules": [
-        "spec",
-        "adr"
-      ],
-      "exception": "UNREVIEWED"
+      "rules": [],
+      "exception": null
     },
     {
       "path": "nativity/inputs.py",
