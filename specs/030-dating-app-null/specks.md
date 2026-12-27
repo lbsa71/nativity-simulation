@@ -11,7 +11,7 @@ Status: active
 
 From: FR-001
 
-The fixture's cell fields, support levels and relationship outcome values belong to this requirement.
+The fixture's cell fields, support levels and relationship outcome values belong to this requirement. Every fixture record, including the records in the positive control, represents a supported branch with positive exact weight.
 
 [ADR-008#DEC-001](../../adrs/ADR-008.md#dec-001-enumerate-the-synthetic-cohort-exactly)
 
