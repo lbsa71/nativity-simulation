@@ -31,6 +31,7 @@ The uppercase keyword follows [RFC 8174](https://www.rfc-editor.org/info/rfc8174
 ## Acceptance examples
 
 - The starting cohort contains 1,024 users and 1,024 non-users. Of those, 640 users and 384 non-users form couples, and 320 users and 256 non-users remain together. Follow-up desire can differ from pre-app desire in both exposure groups.
+- Fixture verification MUST check counts after exposure and conditional relationship probabilities at each pre-app desire and support combination. Both follow-up desire outcomes MUST have the declared weights in each combination of baseline, exposure and relationship outcome. Check the positive-control shift within those same strata, with each stratum's population held fixed.
 - In the starting cohort the raw desire gap is `1/4` and adjustment for pre-app desire alone recovers zero. In the formed-couple sample the pre-app-desire-adjusted gap is `−1/60`. Among those still together it is `−3/80`. Joint standardization recovers exact zero in all three groups.
 - In the positive control the same joint standardization returns `1/16` in all three groups. This checks that the method can detect a nonzero effect.
 - `python -m nativity.dating_null` writes a JSON report to stdout, with both group denominators and the three gaps in percentage points for each population. The standard command uses only the synthetic null fixture and exits zero when it recovers the null.
