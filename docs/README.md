@@ -1,6 +1,7 @@
 # Operator documentation
 
 - [Phase 1 model and data catalogue](phase-1.md)
+- [Fas 1 · Resultat från kontrafaktiska körningar](phase-1-counterfactuals.md)
 - [Specks adoption log](specks-adoption.md)
 
 Use one Markdown record per ID. Keep capabilities in flat SPEC-NNN.md files or numbered folders with specks.md. Keep independent PLAN-NNN.md records under plans/. Link requirement and decision sections in both directions.
