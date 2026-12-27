@@ -57,3 +57,62 @@ print(f"Adjusted replay closing stock: {adjusted}")
 ```
 
 [Populationens separata flöden](../specs/SPEC-018.md) ligger till grund för bokföringen. [Beslutet om första empiriska fönster, datakällor och omfattning](../specs/SPEC-017.md) ligger kvar öppet.
+
+## Återspelning per ålder och kön för 2024
+
+Den öppna källkontrollen kan även göras för 2024 med den observerade 2023-stocken efter ålder och kön. Räkna upp föregående stock ett år, lägg födslar efter barnets kön i ålder noll och använd döds- och migrationsflöden klassade efter den ålder som uppnås under året enligt födelseår. Öppna gruppen 100+ innehåller 99-åringarna och samtliga i föregående års 100+-grupp. [SCB:s åldersdefinitioner för dödsfall](https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BE__BE0101__BE0101I/DodaFodelsearK/) · [SCB:s definitioner för flyttningar](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101J/Flyttningar97/).
+
+I [de frysta 202 cellerna](scb-riket-2024-age-sex.csv) återfinns rikstotalerna för öppningsstock, födslar, dödsfall, invandring, utvandring och stängningsstock. Utan justering stämmer 19 av 202 celler exakt. Medelabsolut residual är **5,47 personer per cell**, och residualerna summerar till **−928 personer**, som i den nationella balanskontrollen. Den största absoluta cellresidualen är **−27** för kvinnor som når 23 år under 2024. SCB:s publicerade riksjustering tilldelades inga åldrar eller kön i detta prov. För en justerad historik efter ålder och kön behöver vi en redovisad fördelning av justeringshändelserna eller ett uttryckligt val att redovisa residualerna.
+
+Alla fyra uttag nedan anger källversionen `2025-02-21T07:00:00Z`. Inrikes migration ingår inte i rikets bruttomigration i detta prov.
+
+| Underlag | Urval |
+| --- | --- |
+| Folkmängd | Ålder och kön vid utgången av 2023 och 2024. [TAB5890](https://statistikdatabasen.scb.se/api/v2/tables/TAB5890/data?lang=sv&valueCodes%5BAlder%5D=%2A&valueCodes%5BKon%5D=1%2C2&valueCodes%5BContentsCode%5D=0000053A&valueCodes%5BTid%5D=2023%2C2024). |
+| Födslar | Riket, efter barnets kön och alla modersåldrar. [TAB1264](https://statistikdatabasen.scb.se/api/v2/tables/TAB1264/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=1%2C2&valueCodes%5BTid%5D=2024&valueCodes%5BAlderModer%5D=tot&valueCodes%5BContentsCode%5D=BE0101E2). |
+| Dödsfall | Riket, efter födelseårskodad ålder och kön. [TAB959](https://statistikdatabasen.scb.se/api/v2/tables/TAB959/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=1%2C2&valueCodes%5BTid%5D=2024&valueCodes%5BAlder%5D=%2A&valueCodes%5BContentsCode%5D=BE0101D8). |
+| Invandring och utvandring | Riket, efter ålder, kön och de två utrikes bruttoflödena. [TAB1212](https://statistikdatabasen.scb.se/api/v2/tables/TAB1212/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=1%2C2&valueCodes%5BTid%5D=2024&valueCodes%5BAlder%5D=%2A&valueCodes%5BContentsCode%5D=BE0101AX%2CBE0101AY). |
+
+Kör om de frysta raderna från projektroten.
+
+```powershell
+@'
+import csv
+from statistics import mean
+
+with open("docs/scb-riket-2024-age-sex.csv", newline="", encoding="utf-8") as file:
+    rows = list(csv.DictReader(file))
+
+with open("docs/scb-riket-2012-2024.csv", newline="", encoding="utf-8") as file:
+    national = {int(row["year"]): row for row in csv.DictReader(file)}
+
+expected_totals = {
+    "previous_cohort_stock": national[2023]["population"],
+    "births": national[2024]["births"],
+    "deaths": national[2024]["deaths"],
+    "immigration": national[2024]["immigration"],
+    "emigration": national[2024]["emigration"],
+    "observed": national[2024]["population"],
+    "residual": national[2024]["scb_adjustment"],
+}
+for key, expected_total in expected_totals.items():
+    assert sum(int(row[key]) for row in rows) == int(expected_total), key
+
+ages = {str(age) for age in range(100)} | {"100+"}
+cell_keys = {(row["sex"], row["closing_age"]) for row in rows}
+assert cell_keys == {(sex, age) for sex in ("1", "2") for age in ages}
+
+residuals = []
+for row in rows:
+    n = {key: int(value) for key, value in row.items() if key not in {"sex", "closing_age"}}
+    expected = n["previous_cohort_stock"] + n["births"] - n["deaths"] + n["immigration"] - n["emigration"]
+    assert expected == n["expected_without_adjustment"]
+    residual = n["observed"] - expected
+    assert residual == n["residual"]
+    residuals.append(residual)
+
+assert len(residuals) == 202 and sum(residuals) == -928
+print(f"{len(residuals)} cells, {sum(x == 0 for x in residuals)} exact without adjustment")
+print(f"MAE {mean(map(abs, residuals)):.2f}, residual sum {sum(residuals)}")
+'@ | python -
+```
