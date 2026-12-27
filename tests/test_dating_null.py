@@ -35,10 +35,37 @@ RELATIONSHIP_OUTCOMES = ("never_formed", "separated", "stayed_together")
 
 class DatingNullFixtureTests(unittest.TestCase):
     # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
+    def assert_fixture_support(self, cohort: tuple[Any, ...]) -> None:
+        expected = list(
+            product(
+                (False, True), ("low", "high"), (False, True), RELATIONSHIP_OUTCOMES, (False, True)
+            )
+        )
+        observed = [
+            (
+                cell.pre_app_desire,
+                cell.support,
+                cell.app_user,
+                cell.relationship,
+                cell.followup_desire,
+            )
+            for cell in cohort
+        ]
+        self.assertCountEqual(observed, expected)
+        for cell in cohort:
+            with self.subTest(cell=cell):
+                self.assertIsInstance(cell.pre_app_desire, bool)
+                self.assertIsInstance(cell.app_user, bool)
+                self.assertIsInstance(cell.followup_desire, bool)
+                self.assertIsInstance(cell.weight, Fraction)
+                self.assertGreater(cell.weight, 0)
+
+    # @spec SPEC-030#REQ-001 @adr ADR-008#DEC-001
     def test_fixture_enumerates_baseline_and_both_selection_stages_exactly(self) -> None:
         diagnostic = load_diagnostic(self)
         cohort = diagnostic.build_fixture()
 
+        self.assert_fixture_support(cohort)
         self.assertEqual(weighted_total(cohort), 2048)
         relationship_eighths = {
             (False, "low"): (6, 1, 1),
@@ -99,6 +126,7 @@ class DatingNullFixtureTests(unittest.TestCase):
         null = diagnostic.build_fixture()
         positive = diagnostic.build_fixture(app_user_followup_shift=Fraction(1, 16))
 
+        self.assert_fixture_support(positive)
         self.assertEqual(weighted_total(positive), weighted_total(null))
         strata = product((False, True), ("low", "high"), (False, True), RELATIONSHIP_OUTCOMES)
         for pre_app_desire, support, app_user, relationship in strata:
