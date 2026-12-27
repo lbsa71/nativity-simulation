@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: done
+Status: blocked
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -35,3 +35,5 @@ Decision: The fixture tests now check exposure and each relationship weight at e
 Question: FAIL: tests FAIL SPEC-030#REQ-003 (FR-003) requires a nonzero process exit on null-check failure. tests/test_dating_null.py::DatingNullCommandTests.test_main_returns_failure_when_a_joint_standardized_gap_is_nonzero verifies only main() returning 1; test_module_dispatch_writes_the_null_report_and_exits_successfully verifies __main__ only for the successful null. Counterexample: a module dispatch branch that always raises SystemExit(0) after calling main() would pass every supplied test while a positive-control/nonzero-gap invocation exits 0, violating the required process behavior.
 
 Decision: The same-name package dispatcher is exercised as __main__ with both the normal fixture and the test-injected nonzero fixture. The command reports JSON and forwards status 0 or 1. Removing dispatch fails both tests in an isolated copy. Forcing exit 0 preserves the success test and fails the nonzero-gap case. The real CLI emits identical null JSON, all 14 unit tests and static checks pass, and the CLI smoke passes.
+
+Question: FAIL: tests FAIL Scope frozen to SPEC-030#REQ-001–003. REQ-003 is not meaningfully demonstrated for the runnable module’s required report content: tests/test_dating_null.py::DatingNullCommandTests.test_module_dispatch_writes_the_null_report_and_exits_successfully only asserts null_recovered and three comparison entries, while test_main_writes_the_null_report_as_percentage_points validates denominators and gaps only through direct main() invocation. This leaves FR-003 under SPEC-030#REQ-003 and ADR-008#DEC-003 uncovered at the python -m nativity.dating_null boundary. Counterexample: __main__.py can invoke main(stdout=StringIO()), then emit {"null_recovered": true, "comparisons": [{}, {}, {}]} and exit using main’s status; every supplied dispatch assertion passes, but the command omits required app-user/non-user denominators and percentage-point gaps.
