@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: done
+Status: blocked
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -17,3 +17,5 @@ Question: TASK-030-01 implementation passes all 13 unit tests and the CLI exits 
 Decision: The controller provisioned the project-pinned Ruff 0.17.8 and mypy 2.5.0 with dependencies in the same worker-readable Python 3.12 runtime. Run python -m ruff and python -m mypy directly with no installation or network needed. After verified red, a read-only copy of the preceding candidate implementation can be reused from C:\Users\lbsa7\AppData\Local\Temp\nativity-specks-1jcdb5ne.sh4\candidate-dating_null.py if it fits the tests. Keep all existing tests and phase permissions. The preceding red-phase test can be reused as-is from C:\Users\lbsa7\AppData\Local\Temp\nativity-specks-1jcdb5ne.sh4\red-test-evidence.py and must still fail before implementation.
 
 Changed files: ["nativity/dating_null.py","tests/test_dating_null.py"]
+
+Question: FAIL: tests FAIL SPEC-030#REQ-003 is not meaningfully demonstrated for the required `python -m nativity.dating_null` entry point: tests/test_dating_null.py::DatingNullCommandTests calls `diagnostic.main()` directly, so an implementation with a correct `main` but no `if __name__ == "__main__": ...` invocation passes every supplied test while `python -m nativity.dating_null` emits no JSON report. Additionally, every cited test method includes `@adr ADR-000#DEC-001` (for example tests/test_dating_null.py::DatingNullFixtureTests.test_fixture_enumerates_baseline_and_both_selection_stages_exactly), but ADR-000 is neither supplied nor a From-mapped authority for SPEC-030#REQ-001, SPEC-030#REQ-002, or SPEC-030#REQ-003; this is an unrelated, unverifiable authority citation.
