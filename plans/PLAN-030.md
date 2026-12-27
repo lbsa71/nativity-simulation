@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: blocked
+Status: done
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -57,3 +57,5 @@ Question: FAIL: contract FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 governs distinc
 Decision: Added local SPEC-030 and ADR-008 citations to CohortCell, Comparison, support and relationship types, and the distinct selection, target and reporting decisions. Removed the unused duplicate RELATIONSHIPS list after confirming no callers. The unit suite, Specks check, static checks and unchanged CLI result were verified.
 
 Question: FAIL: tests FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 is not fully demonstrated: `tests/test_dating_null.py::DatingNullFixtureTests.test_fixture_enumerates_baseline_and_both_selection_stages_exactly` only totals recognized weighted strata and never validates every fixture cell's allowed `support` and `relationship` values. Counterexample: `build_fixture()` can append a zero-weight cell with `support="medium"` or `relationship="divorced"`; all supplied assertions still pass although the controlled cohort contains an unauthorized value.
+
+Decision: The null and positive fixture tests now assert the multiset of every possible valid branch, strict boolean flags and positive rational weights. Adding a zero-weight record with support medium passes the previous fixture tests and is rejected by both current fixtures. All fifteen tests and static checks still pass.
