@@ -13,3 +13,5 @@ Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels.
 Previous question: Error: The command runtime could not be provisioned on two attempts, so I cannot read the required specification skill, README.md, or specs/README.md. Please restore the repository command runtime and retry this worker.
 
 Decision: Retry in the independently launched Windows user shell. A Codex 0.180.0 read-only worker in this launch context successfully read the diagnostic fixture; the nested desktop worker reproduced the provisioning error before Specks was involved.
+
+Question: Error: Required specification skill is unreadable: `C:\Users\lbsa7\AppData\Local\npm-cache\_npx\2d20708d32c1a765\node_modules\@lbsa71\specks\dist\plugins\specification\specks\skills\specification\SKILL.md`. Two read-only attempts returned `Access is denied`; please grant read access and retry.
