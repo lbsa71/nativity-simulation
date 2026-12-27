@@ -35,6 +35,6 @@ The uppercase keyword follows [RFC 8174](https://www.rfc-editor.org/info/rfc8174
 - In the starting cohort the raw desire gap is `1/4` and adjustment for pre-app desire alone recovers zero. In the formed-couple sample the pre-app-desire-adjusted gap is `−1/60`. Among those still together it is `−3/80`. Joint standardization recovers exact zero in all three groups.
 - In the positive control the same joint standardization returns `1/16` in all three groups. This checks that the method can detect a nonzero effect.
 - `python -m nativity.dating_null` writes a JSON report to stdout, with both group denominators and the three gaps in percentage points for each population. The standard command uses only the synthetic null fixture and exits zero when it recovers the null.
-- A dispatch regression check MUST execute the module as `__main__` and observe both JSON output and successful exit. Removing the dispatch must fail the check even if calling `main()` directly still works.
+- Dispatch regression checks MUST execute the module as `__main__` and observe JSON output and the process exit code for both a recovered null and an injected nonzero gap. Removing the dispatch or forcing it to exit successfully after detecting a nonzero gap must fail these checks.
 
 [Research inventory and proposed negative control](../../docs/forskningssparbarhet.md#urval-och-negativ-kontroll) describe a separate future empirical question. The fixture depends on observing the pre-app variables and follow-up desire throughout the initial cohort.
