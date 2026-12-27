@@ -9,3 +9,5 @@ Describe one durable capability in SPEC-NNN.md or in a numbered folder with spec
 Run `npx @lbsa71/specks check` to validate the catalogues or `npx @lbsa71/specks index --fix` to repair entries and add missing guides.
 
 Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels. Only uppercase keywords carry their BCP 14 meanings. Use MUST for obligations, SHOULD for recommendations and MAY for options.
+
+Question: Error: The command runtime could not be provisioned on two attempts, so I cannot read the required specification skill, README.md, or specs/README.md. Please restore the repository command runtime and retry this worker.
