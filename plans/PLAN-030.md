@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: done
+Status: blocked
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
@@ -53,3 +53,5 @@ Decision: ADR-008 now states that the separate __main__ dispatcher imports main 
 Question: FAIL: contract FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 governs distinct cohort variables and the three-state relationship outcome, but nativity/dating_null/__init__.py:CohortCell and RELATIONSHIPS lack local @spec/@adr authority; the module header is insufficient. SPEC-030#REQ-002 / ADR-008#DEC-002 governs every reported denominator and gap, but __init__.py:Comparison likewise lacks local authority. Concrete counterexample: changing CohortCell.relationship to a boolean or omitting Comparison.desire_adjusted_gap would alter governed behavior while leaving every cited function unchanged.
 
 Decision: Added local SPEC-030 and ADR-008 citations to CohortCell, Comparison, support and relationship types, and the distinct selection, target and reporting decisions. Removed the unused duplicate RELATIONSHIPS list after confirming no callers. The unit suite, Specks check, static checks and unchanged CLI result were verified.
+
+Question: FAIL: tests FAIL SPEC-030#REQ-001 / ADR-008#DEC-001 is not fully demonstrated: `tests/test_dating_null.py::DatingNullFixtureTests.test_fixture_enumerates_baseline_and_both_selection_stages_exactly` only totals recognized weighted strata and never validates every fixture cell's allowed `support` and `relationship` values. Counterexample: `build_fixture()` can append a zero-weight cell with `support="medium"` or `relationship="divorced"`; all supplied assertions still pass although the controlled cohort contains an unauthorized value.
