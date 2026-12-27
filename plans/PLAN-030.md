@@ -1,6 +1,6 @@
 # PLAN-030 Verify the dating-app selection null
 
-Status: ready
+Status: active
 
 Implements: SPEC-030#REQ-001, SPEC-030#REQ-002, SPEC-030#REQ-003
 
