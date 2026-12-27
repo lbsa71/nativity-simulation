@@ -1,7 +1,7 @@
 ---
 specks: 1
 import: ./spec.md
-sha256: 22b16d8e3f67e243bbc1f58d6b11b3438d98b3f3a98c54022088c8260f36059d
+sha256: 544829e0a760be084136ac9e1d46ca1f159334dc8350cd75053cb4caf0724fcd
 ---
 # SPEC-030 Synthetic dating-app selection null test
 
