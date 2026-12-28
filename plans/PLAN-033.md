@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -121,3 +121,5 @@ Question: FAIL: contract FAIL SPEC-033#REQ-003 requires preserving the existing 
 Decision: Cited the existing command dispatcher and its default 1968 argument locally to the requirement preserving that entry point. Runtime behavior is unchanged.
 
 Question: FAIL: contract FAIL SPEC-033#REQ-003 requires the reported stop and exit status. In nativity/historical_replay.py, main(), the distinct `return int(result.stopped is not None)` branch cites only SPEC-031#REQ-002/ADR-009#DEC-002, missing SPEC-033#REQ-003 and ADR-010#DEC-003. Concrete counterexample: a later negative cell makes this selected-scope behavior return exit status 1 without local governing authority; the function header cannot cover this independent choice. The equivalent exit-status choice in nativity/historical_archive.py main() also lacks a citation at its return branch.
+
+Decision: Both return branches reference the selected stop and exit-status requirement locally. The report and archive input error branch also carry their selected references.
