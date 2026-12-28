@@ -16,6 +16,8 @@ Check each gross-flow column with its field present and blank, and reject a repl
 
 Check each required header on both CSV inputs and blank codes in replay-year rows. Cite all three obligations asserted by the module dispatch test.
 
+Remove the last delimiter together with its value in the omitted-field fixture, so the CSV reader receives a short row.
+
 Changed files: ["nativity/historical_replay.py","tests/test_historical_replay.py"]
 
 Question: specs/SPEC-032.md: SPEC-032#REQ-001 needs a decision reference.
