@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -61,3 +61,5 @@ Question: FAIL: contract FAIL SPEC-033#REQ-003 requires preserving and reporting
 Decision: The extended report now includes 1968 as a third trajectory. The new JSON section is identical to the separate original command, and all 40 tests and static gates pass.
 
 Question: FAIL: contract FAIL SPEC-033#REQ-001 requires missing values to stop the archive check. In nativity/historical_archive.py:read_transfers, no required transfer rows are enforced; audit_archive only checks summed counts. Counterexample: remove the zero-valued 1966/sex=2/registry_in/80–84 row from docs/scb-register-age-groups-1966-1967.csv; totals and group boundaries remain unchanged, so verification succeeds despite missing frozen input. Also, both CSV mappings cite whole files without naming affected keys/rows, leaving independent data choices without the local authority required by SPEC-033/ADR-010.
+
+Decision: Validate the full set of printed source row keys, including zero counts. Unit tests reject omissions, duplicates and unexpected ages without relying on altered sums. Governing requirements name each frozen CSV column. All 41 unit tests and static gates pass.
