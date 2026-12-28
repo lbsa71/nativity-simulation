@@ -80,8 +80,8 @@ class Report:
 
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
 # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def _count(value: str | None, field: str) -> int:
-    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     if value is None or not value.isascii() or not value.isdecimal():
         raise ValueError(f"Expected a nonnegative integer for {field}")
     return int(value)
@@ -89,8 +89,8 @@ def _count(value: str | None, field: str) -> int:
 
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
 # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def _flows(row: dict[str, str]) -> Flow | None:
-    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     if all(row.get(field) == "" for field in FLOW_FIELDS):
         return None
     births, deaths, immigration, emigration = (
@@ -101,11 +101,13 @@ def _flows(row: dict[str, str]) -> Flow | None:
 
 # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
 # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def _read_rows(stream: TextIO, fields: tuple[str, ...]) -> Iterator[dict[str, str]]:
     reader = csv.DictReader(stream)
     headings = reader.fieldnames or ()
     missing = [field for field in fields if field not in headings]
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     if missing:
         raise ValueError(f"Missing required CSV columns: {', '.join(missing)}")
     return reader
@@ -148,10 +150,12 @@ def read_age_series(stream: TextIO) -> dict[int, AgeTable]:
 
 
 # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def read_national_series(stream: TextIO) -> dict[int, Observation]:
     observations: dict[int, Observation] = {}
     for row in _read_rows(stream, ("year", "population", *FLOW_FIELDS)):
         year = _count(row.get("year"), "year")
+        # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
         if year in observations:
             raise ValueError(f"Duplicate national observation in {year}")
         observations[year] = Observation(_count(row.get("population"), "population"), _flows(row))
@@ -168,6 +172,7 @@ def _stock(table: AgeTable, open_age: int) -> Counter[Group]:
 
 
 # @spec SPEC-031#REQ-002 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+# @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
 def _net(flow: Flow) -> int:
     births, deaths, immigration, emigration = flow
     return births - deaths + immigration - emigration
@@ -185,6 +190,7 @@ def _closing_flows(
         # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
         if cell.flows is None:
             raise ValueError(f"Missing flow counts in {year} for sex {sex}, age {age}")
+        # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
         if age != 0 and cell.flows[0] != 0:
             raise ValueError(f"Births must be assigned to age zero in {year}")
         net[sex, min(age, open_age)] += _net(cell.flows)
@@ -219,6 +225,7 @@ def replay(
     end_year: int,
 ) -> Report:
     # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     if start_year > end_year:
         raise ValueError("Start year must be at or before end year")
     for year in range(start_year - 1, end_year + 1):
@@ -250,6 +257,7 @@ def replay(
                 continuous = _compare(observed, carried)
 
         # @spec SPEC-031#REQ-003 @adr ADR-009#DEC-002
+        # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
         reference = national[year]
         if reference.flows is None:
             raise ValueError(f"Missing national flow counts in {year}")
