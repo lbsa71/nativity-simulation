@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -85,3 +85,5 @@ Decision: Added local archive citations to the shared age reader, age-transition
 Question: FAIL: contract FAIL SPEC-033#REQ-001 / ADR-010#DEC-001 require a stock-only opening row to be distinguished: nativity/historical_replay.py read_age_series accepts nonblank 1965 flows, while nativity/historical_archive.py audit_archive uses only its stock; counterexample: set valid births/deaths/immigration/emigration on a 1965 row—the archive check succeeds and silently ignores them. Also read_age_series and _closing_flows implement REQ-003’s population/gross-flow trajectory fields without local SPEC-033#REQ-003 / ADR-010#DEC-003 authority. The docs/*.csv mappings list whole-file IDs but name no affected keys, contrary the required adjacent key mapping.
 
 Decision: The archive now rejects any populated 1965 flow fields, including zeros. Shared readers cite the gross replay role. The pinned Specks mapping schema accepts exactly spec and adr arrays, so affected columns are named in the linked requirements and traced readers. All 43 tests pass and the real replay reached 1999.
+
+Question: FAIL: tests FAIL SPEC-033#REQ-001 is not meaningfully demonstrated for transfer-direction disagreements in both replay years: tests/test_historical_archive.py::HistoricalArchiveTests.test_ages_and_adjusts_both_years_against_separate_controls perturbs registry_in and registry_out only for (1966, "1"). A checker that skips reconciliation of either 1967 transfer direction while accepting the unchanged fixture would pass all supplied tests, despite violating REQ-001.
