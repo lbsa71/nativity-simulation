@@ -1,0 +1,7 @@
+# Audit housing costs and disposable budget room
+
+### Functional Requirements
+
+- **FR-001**: Reproduce the original 2024 budget comparison and distinguish a reporting-scale correction from a change of costs. Use SCB's separate consumption-unit weights for disposable income and room after housing, including age bands of resident children. Show signed residuals per original household group and compare underlying household housing expense separately from published household-level costs. The main savings report uses the corrected measure and exposes the legacy comparison separately for reproducibility.
+- **FR-002**: Run a new saving and house-price experiment with rental costs by municipality and room count, freehold operating costs by area and a documented regional assumption. Freeze inputs before looking at later housing observations. Keep existing loan interest and principal distinct from the new operating cost. Show rent, freehold and condominium comparisons from available region-by-tenure and size-by-tenure statistics, identify unavailable joint cells, and retain every matched parity path. Compare held-out housing costs and transaction prices as well as previous reference models on common observations.
+- **FR-003**: Retrieve publicly available Konsumentverket budget inputs, check source files and record their provenance and intended uses. Treat their figures as normative reference costs. Keep this archive separate from the observed housing-cost targets and main rerun.

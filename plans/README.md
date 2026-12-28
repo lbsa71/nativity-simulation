@@ -4,6 +4,7 @@
 - [PLAN-034 First annual socioeconomic household model](PLAN-034.md)
 - [PLAN-035 Swedish housing-price reference](PLAN-035.md)
 - [PLAN-036 Linked savings and small-house affordability](PLAN-036.md)
+- [PLAN-037 Swedish housing-cost and budget audit](PLAN-037.md)
 <!-- /specks:index -->
 
 Design every plan and task to maximize safe subagent parallelism. Keep small plans simple. For large efforts, the supervisor groups independent lanes under an Epic. Use one scoped plan per milestone. Set Lane and Milestone together. State the outcome, file ownership, test inputs and acceptance evidence. Agree on interfaces first. List only real prerequisites in Requires as comma-separated SPEC-NNN#REQ-NNN IDs. Each must pass review before dispatch. Plans sharing a spec take turns. Explain any task ordering.
