@@ -1,6 +1,6 @@
 # PLAN-034 First annual socioeconomic household model
 
-Status: blocked
+Status: done
 Lane: Individual and household histories
 Milestone: Swedish 2024 accounts and first holdout
 Implements: SPEC-034#REQ-001, SPEC-034#REQ-002, SPEC-034#REQ-003
@@ -31,3 +31,5 @@ Question: FAIL: tests FAIL SPEC-034#REQ-002: tests/test_household_economy.py::Ho
 Decision: The rounding case now uses 1.125 days at SEK 765, which produces exactly 860.625 before öre rounding. The CLI test independently asserts all seven official policy outputs and demonstrates that a corrupted benefit rule fails the separate policy check. All 59 unit tests and static gates pass.
 
 Question: FAIL: tests FAIL SPEC-034#REQ-001: tests/test_household_economy.py::HouseholdEconomyTests.test_invalid_or_ambiguous_events_are_rejected only exercises an unemployed adult changed to 1% work with zero wages; it never tests work-intensity bounds. An implementation accepting an employed adult at 101% with SEK 40,000 monthly pay passes all supplied tests yet violates FR-001’s rejection of inconsistent wage and work intensity. SPEC-034#REQ-002: tests/test_household_economy.py checks scheduled-pay reconciliation only for a year containing leave. A no-leave branch that reports scheduled pay as zero while correctly reporting paid wages passes test_payroll_is_attributed_to_each_adult_through_employment_changes, but violates the REQ-002 acceptance obligation that zero leave reconciles scheduled and paid wages. SPEC-034#REQ-003: tests/test_socioeconomic_validation.py::SocioeconomicValidationTests.test_reference_preserves_series_year_sex_group_measure_and_value validates CSV column names and selected parsed values, but never tests that row-level series and measure identifiers are retained or validated. A loader that accepts `not_bas,2022,2,unknown,employed,56` as BAS data, or discards series/measure after parsing, passes the supplied tests yet violates ADR-011#DEC-003’s requirement to preserve `series` and the identifying keys.
+
+Decision: The opening and dated-change paths are tested for work intensities below and above the allowed range and incompatible payroll states. The no-leave year reconciles each adult month, each household month and annual scheduled and paid wages. The CSV test perturbs each row identity field including series and measure. All 61 unit tests and static gates pass.
