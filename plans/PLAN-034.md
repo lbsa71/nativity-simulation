@@ -1,6 +1,6 @@
 # PLAN-034 First annual socioeconomic household model
 
-Status: done
+Status: blocked
 Lane: Individual and household histories
 Milestone: Swedish 2024 accounts and first holdout
 Implements: SPEC-034#REQ-001, SPEC-034#REQ-002, SPEC-034#REQ-003
@@ -41,3 +41,5 @@ Decision: The specification and ADR now name the existing JSON report interface.
 Question: FAIL: tests FAIL SPEC-034#REQ-002 is not meaningfully demonstrated for the required Konsumentverket 2024 individual child-cost references: tests/test_household_economy.py::HouseholdEconomyTests.test_uncapped_rounding_and_gross_budget_identities and ::test_simultaneous_child_arrivals_and_household_transfers exercise only a few ages. A defect that substitutes an incorrect food or other-reference cost for an untested age band (for example, a 36-month-old child) passes every supplied test while violating FR-002/ADR-011#DEC-002. SPEC-034#REQ-003 is not demonstrated against the promised Swedish published snapshots: tests/test_socioeconomic_validation.py::SocioeconomicValidationTests.reference_text and ::test_command_reports_both_sources_and_the_separate_policy_example replace the reference with synthetic rows. A shipped frozen CSV containing wrong, stale, or non-published 2024 BAS/wage values would pass these tests while violating FR-003/ADR-011#DEC-003.
 
 Decision: The new unit test checks the published food and other individual reference rates at all 216 supported monthly ages and both invalid age bounds. SPEC-034 and ADR-011 explicitly require the separate real-source non-unit test in addition to the synthetic unit evidence. The real-source test verifies every 2024 SCB holdout cell and remains outside unit credit. Both suites and static gates pass.
+
+Question: FAIL: tests FAIL SPEC-034#REQ-003 requires a separate non-unit command test that reads the frozen SCB extract and checks every reported 2024 cell. `tests/test_socioeconomic_validation.py::test_command_reports_both_sources_and_the_separate_policy_example` patches `Path.open` with synthetic CSV, and no supplied test invokes the command against committed TAB6666/TAB5844 data. Counterexample: a changed or malformed published 2024 cell in either committed extract would leave all supplied tests passing, so the required real-file holdout verification is not demonstrated.
