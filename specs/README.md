@@ -51,4 +51,4 @@ Previous question: Error: Required specification skill is unreadable: `C:\Users\
 
 Decision: Retry from the independently launched Windows shell using a temporary npm cache. The specification skill there is byte-identical to the pinned 0.11.0 package; the worker reported access denied for the previous default npm cache path.
 
-Intent: 4ca33f528aa03bb80fb90f837099088d175ef9f35fbc3a673b051a347f04f060
+Intent: b49481449aa257ec3a494d962e04ddf0f4dcd7ca34ba11dbdd8909053f78ec78
