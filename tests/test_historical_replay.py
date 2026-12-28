@@ -142,6 +142,17 @@ class HistoricalReplayTests(unittest.TestCase):
                 historical_replay.read_age_series(StringIO("\n".join(rows)))
 
     # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
+    def test_rejects_present_but_blank_required_flow_cells(self) -> None:
+        complete = age_csv().splitlines()
+        for column, field in enumerate(("births", "deaths", "immigration", "emigration"), 4):
+            blank = complete[-1].split(",")
+            blank[column] = ""
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                historical_replay.read_age_series(
+                    StringIO("\n".join([*complete[:-1], ",".join(blank)]))
+                )
+
+    # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
     def test_rejects_blank_opening_stock_fields(self) -> None:
         complete = age_csv().splitlines()
         for column, field in enumerate(("year", "sex", "age", "population")):
@@ -167,6 +178,14 @@ class HistoricalReplayTests(unittest.TestCase):
             StringIO(NATIONAL.replace("2002,147,4,1,3,2", "2002,147,,,,"))
         )
         with self.assertRaisesRegex(ValueError, "Missing national flow counts in 2002"):
+            historical_replay.replay(age_data, national, 2001, 2002)
+
+    # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
+    def test_opening_only_cells_cannot_stand_in_for_replay_flows(self) -> None:
+        source = age_csv().replace("2002,2,3+,36,0,0,0,0", "2002,2,3+,36,,,,")
+        age_data = historical_replay.read_age_series(StringIO(source))
+        national = historical_replay.read_national_series(StringIO(NATIONAL))
+        with self.assertRaisesRegex(ValueError, "Missing flow counts in 2002 for sex 2, age 3"):
             historical_replay.replay(age_data, national, 2001, 2002)
 
     # @spec SPEC-031#REQ-003 @adr ADR-009#DEC-002
