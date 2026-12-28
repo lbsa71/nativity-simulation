@@ -1,6 +1,6 @@
 # PLAN-037 Swedish housing-cost and budget audit
 
-Status: done
+Status: blocked
 Lane: Household budgets and local housing markets
 Milestone: Correct budget measurement and test observed housing profiles
 Implements: SPEC-037#REQ-001, SPEC-037#REQ-002, SPEC-037#REQ-003
@@ -16,3 +16,5 @@ Controller verification: observed red for the missing housing audit and for the 
 Reproduce the observed results with `python -m nativity.housing_cost_audit` and `specks test-non-unit`. The research roadmap records the remaining gaps in household composition, condominium purchases and observed saving paths. The documentation and provenance index record where the consumer reference figures can be retrieved.
 
 Changed files: ["nativity/housing_cost_audit.py","nativity/housing_costs.py","nativity/savings_validation.py","tests/test_housing_cost_audit.py","tests/test_savings_validation.py","tests/integration/test_socioeconomic_reference.py","docs/hushallssparande-bostadspriser.md","docs/forskningsplan.md","docs/forskningssparbarhet.md","docs/scb-boendeutgifter-uttag.md","docs/scb-housing-costs-2020-2024.csv","docs/scb-housing-costs-2020-2024.csv.specks.json","docs/konsumentverkets-referensbudget.md","docs/konsumentverket-hushallskostnader-2024-2027.csv","docs/konsumentverket-hushallskostnader-2024-2027.csv.specks.json"]
+
+Question: Missing test evidence for SPEC-037#REQ-003
