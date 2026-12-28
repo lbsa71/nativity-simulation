@@ -6,7 +6,7 @@ Status: active
 
 The 1965 opening stock and the 1966–1967 closing stocks and gross flows MUST match the independently closed balances by year and sex. Verify each gross flow and both directions of register transfer individually. Verify the sum of each sex pair against the national control. Missing values and disagreements MUST stop the archive check. The frozen inputs are `scb-age-sex-1965-1967.csv`, `scb-register-age-groups-1966-1967.csv` and the existing sex and national adjustment controls.
 
-Exercise a distinct disagreement for each stock, gross flow and transfer direction, including a change to the actual 1965 opening stock, and a missing required archived control count.
+Exercise a distinct disagreement for each stock, gross flow and transfer direction, including a change to the actual 1965 opening stock. Test missing values in the controls, archive stock and archive flows.
 
 [ADR-010#DEC-001](../adrs/ADR-010.md#dec-001-check-each-archived-series)
 
@@ -22,6 +22,6 @@ Reject an inclusive transfer range whose upper bound falls inside an open stock 
 
 Reuse the existing replay with the verified archive and later frozen series, and report a continuous run from 1966 through 1999 without the separate register transfers in the archived years. Preserve the existing 1968 entry point and report the 1967 start as a comparison whenever the 1966 age reference is uncertain. Older age groups follow SPEC-031. Report assumptions, actual stop or completion, and residuals.
 
-Exercise the report on an in-memory archive and later series. Verify both starts, final residuals with the transfers excluded from the age run, and the reported stop and exit status when a later negative cell prevents propagation.
+Exercise the report on an in-memory archive and later series. Verify both starts, final residuals with the transfers excluded from the age run, the default 1968 entry point, and the reported stop and exit status when a later negative cell prevents propagation.
 
 [ADR-010#DEC-003](../adrs/ADR-010.md#dec-003-join-the-series-at-the-observed-1967-stock)

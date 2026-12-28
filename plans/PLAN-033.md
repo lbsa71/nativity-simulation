@@ -20,6 +20,8 @@ Review follow-up. Perturb the actual 1965 stock and independently exercise group
 
 Review follow-up. Invalid count checks cover both printed transfer directions. Compare both complete gross reports with different register inputs while confirming that the register groups do reflect the changed observations.
 
+Review follow-up. Exercise blank archive counts at the command entry point and verify that the original command still defaults to the 1968 replay.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.

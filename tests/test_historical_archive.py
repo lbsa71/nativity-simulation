@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
+from nativity import historical_replay
 from nativity.historical_archive import (
     CONTROL_FIELDS,
     Transfer,
@@ -265,9 +266,36 @@ class HistoricalArchiveTests(unittest.TestCase):
         )
         self.assertEqual(group["adjusted_residual"], 0)
 
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    def test_command_rejects_a_blank_required_archive_count(self) -> None:
+        counts = "1966,1,0,2,3,0,0,0".split(",")
+        for column, field in enumerate(
+            ("population", "births", "deaths", "immigration", "emigration"), 3
+        ):
+            with self.subTest(field=field):
+                row = counts.copy()
+                row[column] = ""
+                with patch("sys.stderr", new_callable=StringIO) as stderr:
+                    with self.assertRaises(SystemExit) as failure:
+                        self.run_command(archive_replacement=(",".join(counts), ",".join(row)))
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn(field, stderr.getvalue())
+
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
+    def test_original_command_retains_its_default_1968_entry_point(self) -> None:
+        status, report = self.run_command(original=True)
+        self.assertEqual(status, 0)
+        self.assertEqual(report["start_year"], 1968)
+        self.assertEqual(report["years"][0]["year"], 1968)
+        self.assertEqual(report["years"][-1]["continuous"]["residual"], 0)
+
     # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
     def run_command(
-        self, stop_year: int | None = None, registry_in: int = 0
+        self,
+        stop_year: int | None = None,
+        registry_in: int = 0,
+        original: bool = False,
+        archive_replacement: tuple[str, str] | None = None,
     ) -> tuple[int, dict[str, Any]]:
         age_fields = "year,sex,age,population,births,deaths,immigration,emigration"
         register = ["year,sex,direction,age_start,age_end,count"]
@@ -314,6 +342,9 @@ class HistoricalArchiveTests(unittest.TestCase):
             "scb-age-sex-1967-1999.csv": later,
             "scb-national-1967-1999.csv": national,
         }
+        if archive_replacement:
+            index = archive.index(archive_replacement[0])
+            archive[index] = archive_replacement[1]
 
         def open_fixture(path: Path, **_kwargs: str) -> StringIO:
             return StringIO("\n".join(files[path.name]))
@@ -323,5 +354,5 @@ class HistoricalArchiveTests(unittest.TestCase):
             patch("sys.argv", ["historical_archive"]),
             patch("sys.stdout", new_callable=StringIO) as stdout,
         ):
-            status = main()
+            status = historical_replay.main() if original else main()
         return status, json.loads(stdout.getvalue())
