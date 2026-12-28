@@ -347,9 +347,12 @@ class HistoricalArchiveTests(unittest.TestCase):
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     def test_command_rejects_a_blank_required_archive_count(self) -> None:
         fields = enumerate(("population", "births", "deaths", "immigration", "emigration"), 3)
-        for year, sex, (column, field) in product((1966, 1967), SEXES, fields):
-            counts = [str(year), sex, "0", "2", "3", "0", "0", "0"]
-            with self.subTest(year=year, sex=sex, field=field):
+        open_stock = {1966: 15, 1967: 17}
+        for year, sex, age, (column, field) in product((1966, 1967), SEXES, ("0", "1+"), fields):
+            population = 2 if age == "0" else open_stock[year]
+            births = 3 if age == "0" else 0
+            counts = [str(year), sex, age, str(population), str(births), "0", "0", "0"]
+            with self.subTest(year=year, sex=sex, age=age, field=field):
                 row = counts.copy()
                 row[column] = ""
                 with patch("sys.stderr", new_callable=StringIO) as stderr:
@@ -358,25 +361,29 @@ class HistoricalArchiveTests(unittest.TestCase):
                 self.assertEqual(failure.exception.code, 2)
                 self.assertIn(field, stderr.getvalue())
 
-        for year, stock, replacement in (
-            (1965, "1965,1,0,5,,,,", "1965,1,0,,,,,"),
-            (1965, "1965,2,0,5,,,,", "1965,2,0,,,,,"),
-        ):
-            with self.subTest(blank_population_year=year):
-                with patch("sys.stderr", new_callable=StringIO) as stderr:
-                    with self.assertRaises(SystemExit) as failure:
-                        self.run_command(archive_replacement=(stock, replacement))
-                self.assertEqual(failure.exception.code, 2)
-                self.assertIn("population", stderr.getvalue())
-
-        for year, sex in product((1966, 1967), SEXES):
-            with self.subTest(all_flow_fields_blank=year, sex=sex):
+        for sex, (age, population) in product(SEXES, (("0", 5), ("1+", 10))):
+            with self.subTest(blank_opening_population_sex=sex, age=age):
                 with patch("sys.stderr", new_callable=StringIO) as stderr:
                     with self.assertRaises(SystemExit) as failure:
                         self.run_command(
                             archive_replacement=(
-                                f"{year},{sex},0,2,3,0,0,0",
-                                f"{year},{sex},0,2,,,,",
+                                f"1965,{sex},{age},{population},,,,",
+                                f"1965,{sex},{age},,,,,",
+                            )
+                        )
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("population", stderr.getvalue())
+
+        for year, sex, age in product((1966, 1967), SEXES, ("0", "1+")):
+            population = 2 if age == "0" else open_stock[year]
+            births = 3 if age == "0" else 0
+            with self.subTest(all_flow_fields_blank=year, sex=sex, age=age):
+                with patch("sys.stderr", new_callable=StringIO) as stderr:
+                    with self.assertRaises(SystemExit) as failure:
+                        self.run_command(
+                            archive_replacement=(
+                                f"{year},{sex},{age},{population},{births},0,0,0",
+                                f"{year},{sex},{age},{population},,,,",
                             )
                         )
                 self.assertEqual(failure.exception.code, 2)
@@ -399,14 +406,18 @@ class HistoricalArchiveTests(unittest.TestCase):
         self.assertEqual(failure.exception.code, 2)
         self.assertIn("1965 opening stock must have blank flows", stderr.getvalue())
 
-        for index, field in enumerate(("births", "deaths", "immigration", "emigration")):
+        fields = enumerate(("births", "deaths", "immigration", "emigration"))
+        for (index, field), sex, (age, population), amount in product(
+            fields, SEXES, (("0", 5), ("1+", 10)), ("0", "7")
+        ):
             values = [""] * 4
-            values[index] = "0"
-            row = "1965,1,0,5," + ",".join(values)
-            with self.subTest(populated_opening_field=field):
+            values[index] = amount
+            base = f"1965,{sex},{age},{population},"
+            row = base + ",".join(values)
+            with self.subTest(populated_opening_field=field, sex=sex, age=age, amount=amount):
                 with patch("sys.stderr", new_callable=StringIO):
                     with self.assertRaises(SystemExit) as failure:
-                        self.run_command(archive_replacement=("1965,1,0,5,,,,", row))
+                        self.run_command(archive_replacement=(base + ",,,", row))
                 self.assertEqual(failure.exception.code, 2)
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
