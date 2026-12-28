@@ -1,0 +1,13 @@
+# PLAN-034 First annual socioeconomic household model
+
+Status: ready
+Lane: Individual and household histories
+Milestone: Swedish 2024 accounts and first holdout
+Implements: SPEC-034#REQ-001, SPEC-034#REQ-002, SPEC-034#REQ-003
+
+Advance a scenario household through one year and compare independently held-out Swedish margins. The boundary is an opening state plus dated changes and explicit household and leave records. Currency is nominal 2024 SEK.
+
+- [ ] TASK-034-01 Implement monthly individual histories and household accounting. Own `nativity/household_economy.py`, `nativity/household_policy.py` and their unit tests. Use supplied adult states and child months to verify independent state changes, parental compensation, simultaneous arrivals and budget identities.
+- [ ] TASK-034-02 Freeze Swedish aggregates and run the first validation. Own the SCB reference fixture and its trace, the validation module, associated unit tests, and roadmap and model documentation. The held-out comparison can be constructed independently. Its illustrative household run uses the first task's accounting interface.
+
+Acceptance evidence is a test run covering the accounting invariants and a report with frozen Swedish counts, holdout errors and two distinct assumed flows giving the same training margin.

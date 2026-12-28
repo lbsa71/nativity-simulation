@@ -13,3 +13,4 @@ Record decisions in ADR-NNN.md and link the requirements they govern.
 - [ADR-008 Synthetic dating-app selection diagnostic](ADR-008.md)
 - [ADR-009 Observed historical population replay](ADR-009.md)
 - [ADR-010 Archive age extension and register transfers](ADR-010.md)
+- [ADR-011 First annual household economics slice](ADR-011.md)

@@ -1,0 +1,18 @@
+# Annual socioeconomic histories and household accounts
+
+The first individual-model slice records education, enrolment, employment, contractual work intensity and gross earned income. Adults and children belong to a household in the scenario. It measures the near-term budget effect of paid and unpaid parental absence and direct child costs using Swedish 2024 rules and reference prices.
+
+Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels. Only uppercase keywords carry their BCP 14 meanings.
+
+### Functional Requirements
+
+- **FR-001**: The engine MUST advance each adult from the opening state to twelve monthly records and an end-of-year state, applying dated changes to completed education, study participation, employment, work intensity and pay before that month's accounting. It MUST retain unaffected states, keep enrollment independent of completed education and employment, reject duplicate adults or invalid months and inconsistent wage and work intensity, and expose individually attributable payroll flows.
+- **FR-002**: The 2024 household accounts MUST separate scheduled pay, paid wages, forgone gross wages, parental compensation and remaining gross loss. Compute Swedish 2024 compensation from supplied days, claim level and applicable SGI, keeping compensated calendar days separate from wage absence. Compute child allowance and sibling supplement once per month using eligible children, and count child costs independently using age and household exposure, including simultaneous arrivals. Keep individual reference costs, scenario additions and child-related cash transfers separate. An unavailable amount for a required cost MUST remain visible and prevent a complete cost total. Report a gross budget subtotal with direct modeled child costs, and retain the component identities.
+- **FR-003**: The validation command MUST compare 2024 Swedish published employment and education snapshots and full-time monthly wage means with predictions made from earlier observations. Report cell-level signed errors, aggregate absolute errors, source populations and counts used. Keep calibration and holdout rows separate. Show at least two feasible employment transition assumptions that reproduce the same training margin change, and run a separately labeled public-rule check and an illustrative household year.
+
+### Acceptance examples
+
+- A student employed at 80 percent changes completed education in June and raises work intensity in September. Degree and intensity persist until another dated change. Leave changes payroll without changing contracted intensity or employment.
+- On the 2024 income-based daily rule, an eligible person at or above the cap receives SEK 1,218 per full day. The basic and minimum-level schedules give SEK 250 and SEK 180 per full day. Zero leave reconciles scheduled and paid wages. The same wage loss can leave different remaining losses at different claim intensities.
+- Two eligible children in a month yield SEK 2,500 child allowance and SEK 150 sibling supplement. Four yield SEK 5,000 and SEK 1,740. Additional eligible children each add SEK 1,250 to each field. Two children can start in one month. Costs continue for children outside the supplied eligibility count. The missing food reference for the first six months requires a scenario override or an incomplete budget.
+- The frozen CSV uses `year`, `sex`, `group` and `measure` to identify a `value` in the reference `series`. The held-out 2024 values change the reported errors without affecting predictions. Neither the published wage mean nor the monthly employment snapshot is substituted for annual individual earnings or a measured job transition.
