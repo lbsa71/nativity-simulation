@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -77,3 +77,5 @@ Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::t
 Decision: Tested all blank transfer identity and bound fields. Both invalid register directions now have a test that verifies there is no group calculation before reconciliation. All 42 tests and static gates pass.
 
 Question: INCONCLUSIVE: contract INCONCLUSIVE SPEC-033#REQ-001 and REQ-003 cannot be fully verified: nativity/historical_archive.py main delegates archive validation to read_age_series and trajectory completion, residuals, and negative-cell stopping to replay, both imported from unsupplied nativity/historical_replay.py. Concrete unresolved counterexamples are a blank 1965 population cell and a later flow producing a negative cell; the supplied source cannot show that either stops processing or reports the required status/residuals. | contract INCONCLUSIVE SPEC-033#REQ-001 and REQ-003 cannot be fully traced: nativity/historical_archive.py imports read_age_series, _stock, _closing_flows, _advance, replay, and related types from unsupplied nativity/historical_replay.py. Their behavior governs rejection of missing archive cells/keys and the promised 1966–1999 gross replay, stops, residuals, and 1968-entry equality. Concrete unresolved counterexample: a blank births cell at docs/scb-age-sex-1965-1967.csv row 1966/sex 1/age 0 must stop under REQ-001, but whether read_age_series rejects or normalizes it is not supplied. REQ-002’s visible transfer bounds and grouping logic is consistent, but missing dependency evidence prevents a contract verdict.
+
+Decision: Added local archive citations to the shared age reader, age-transition logic and replay comparison and stopping rules. Specks now includes those dependencies in the scoped contract evidence. All 42 tests pass.
