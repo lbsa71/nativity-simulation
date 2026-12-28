@@ -11,3 +11,4 @@ Record decisions in ADR-NNN.md and link the requirements they govern.
 - [ADR-006 Observation sources and empirical evidence](ADR-006.md)
 - [ADR-007 Reproducible research experiments and calibration](ADR-007.md)
 - [ADR-008 Synthetic dating-app selection diagnostic](ADR-008.md)
+- [ADR-009 Observed historical population replay](ADR-009.md)
