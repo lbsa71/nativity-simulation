@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: blocked
+Status: done
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -25,3 +25,5 @@ Question: FAIL: tests FAIL SPEC-031#REQ-001 / ADR-009#DEC-001: tests/test_histor
 Decision: Added exact pooled cell and aged population assertions, blank field checks, and complete second-year report assertions. Independent mutations misplacing a coarse flow, accepting blank stock, or dropping the last year cell MAE each failed the new checks. All 24 unit tests and static checks pass.
 
 Question: FAIL: tests FAIL SPEC-031#REQ-001 requires explicit rejection of blank required flow counts, but tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_duplicate_and_missing_cells_and_flow_values only tests an omitted final CSV field, not a present blank flow cell. Counterexample: a replay-year row `2001,1,1,12,,0,0,0` with blank births could be accepted as zero or ignored while every supplied test still passes. REQ-002 and REQ-003 have representative tests for cell placement, replay modes/stopping, and multi-year residual/MAE reporting.
+
+Decision: The tests provide each gross-flow field explicitly with an empty value and check an all-blank flow row in a replay year. Mutations interpreting empty fields as zero or skipping the entire required row both failed the new tests. The 26 unit tests and static gates pass.
