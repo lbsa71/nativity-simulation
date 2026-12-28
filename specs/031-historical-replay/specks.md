@@ -11,7 +11,7 @@ Status: active
 
 From: FR-001
 
-Verify per-cell pooling and explicit rejection of blank required codes and counts in opening and replay-year rows. Exercise missing required CSV headers, omitted row fields and present fields with blank values.
+Verify per-cell pooling and explicit rejection of blank required codes and counts in opening and replay-year rows. Exercise missing required CSV headers, a short row with fewer fields than the header, and full-width rows with blank values.
 
 [ADR-009#DEC-001](../../adrs/ADR-009.md#dec-001-harmonize-at-the-coarsest-observed-open-age)
 
