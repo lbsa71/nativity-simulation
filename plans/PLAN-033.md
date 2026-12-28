@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -71,3 +71,5 @@ Question: FAIL: tests FAIL SPEC-033#REQ-001 / ADR-010#DEC-001 lack local authori
 Decision: The shared command fixture and its independent archived count construction now cite REQ-001 and DEC-001 locally.
 
 Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::test_missing_transfer_count_is_an_input_error covers only a blank register count; it does not demonstrate that missing register identity/bound fields (year, sex, direction, age_start, age_end) stop the check as required by “Treat missing fields ... as input errors.” Counterexample: an implementation accepting `1967,1,registry_in,,8,0` (or a blank direction) while rejecting blank count remains green. SPEC-033#REQ-002: tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls demonstrates an uncovered group reported with zero transfers after a reconciled fixture, but no test exercises the required boundary that an uncovered span may be reported as zero only once published transfers reconcile with the closed control. Counterexample: an implementation always emits an uncovered zero-transfer group despite unreconciled published transfers remains green.
+
+Decision: Tested all blank transfer identity and bound fields. Both invalid register directions now have a test that verifies there is no group calculation before reconciliation. All 42 tests and static gates pass.
