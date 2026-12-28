@@ -28,6 +28,8 @@ Contract review follow-up. Include the unchanged 1968 replay result as an explic
 
 Contract review follow-up. Reject a missing or duplicate printed register band even when the count is zero. Name the affected fixture fields in the governing requirements.
 
+Review follow-up. Check missing register keys and ensure unreconciled register totals stop group reporting before inferring zero counts for uncovered ages.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.

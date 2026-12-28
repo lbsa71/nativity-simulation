@@ -8,7 +8,7 @@ The 1965 opening stock and the 1966–1967 closing stocks and gross flows MUST m
 
 Exercise a distinct disagreement for each stock, gross flow and transfer direction in both replay years, including a change to the actual 1965 opening stock. Test missing values in both sets of controls, the archive stock and the archive flows.
 
-The age CSV keys `year`, `sex` and `age` identify the stock `population` and flow columns `births`, `deaths`, `immigration` and `emigration`. The register CSV keys `year`, `sex`, `direction`, `age_start` and `age_end` identify each published row's `count`. Require every published register row, including zeros, and reject duplicates and unprinted bounds.
+The age CSV keys `year`, `sex` and `age` identify the stock `population` and flow columns `births`, `deaths`, `immigration` and `emigration`. The register CSV keys `year`, `sex`, `direction`, `age_start` and `age_end` identify each published row's `count`. Require every published register row, including zeros, and reject absent keys, duplicates and unprinted bounds.
 
 [ADR-010#DEC-001](../adrs/ADR-010.md#dec-001-check-each-archived-series)
 

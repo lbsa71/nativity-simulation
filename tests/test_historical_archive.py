@@ -67,6 +67,17 @@ class HistoricalArchiveTests(unittest.TestCase):
                         read_transfers(StringIO(content))
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    def test_missing_transfer_key_is_an_input_error(self) -> None:
+        fields = ("year", "sex", "direction", "age_start", "age_end", "count")
+        for column, field in enumerate(fields[:-1]):
+            with self.subTest(field=field):
+                row = ["1967", "1", "registry_in", "5", "8", "0"]
+                row[column] = ""
+                pattern = "transfer key" if field in ("sex", "direction") else field
+                with self.assertRaisesRegex(ValueError, pattern):
+                    read_transfers(StringIO(",".join(fields) + "\n" + ",".join(row) + "\n"))
+
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     def test_command_rejects_missing_duplicate_and_unprinted_zero_register_rows(self) -> None:
         row = "1966,1,registry_in,0,0,0"
         for invalid in ([], [row, row], ["1966,1,registry_in,1,1,0"]):
@@ -201,6 +212,25 @@ class HistoricalArchiveTests(unittest.TestCase):
                 adjusted_controls,
                 adjusted_national,
             )
+
+        # @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002
+        for direction in ("registry_in", "registry_out"):
+            altered_rows = [
+                Transfer(
+                    row.age_start,
+                    row.age_end,
+                    row.direction,
+                    row.count + (row.direction == direction),
+                )
+                for row in transfers[1966, "1"]
+            ]
+            with self.subTest(unreconciled_direction=direction):
+                with patch("nativity.historical_archive.compare_groups") as compare:
+                    with self.assertRaisesRegex(ValueError, f"1966 sex 1.*{direction}"):
+                        audit_archive(
+                            archive, transfers | {(1966, "1"): altered_rows}, by_sex, national
+                        )
+                compare.assert_not_called()
 
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     def test_join_preserves_archived_flows_and_checks_cells(self) -> None:
