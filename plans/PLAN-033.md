@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -29,3 +29,5 @@ Decision: Each of the eight independent counts is now perturbed in the sex and n
 Question: FAIL: tests FAIL SPEC-033#REQ-001: `tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls` only supplies controls for 1966–1967; it never perturbs or independently closes the required 1965 opening stock. Counterexample: an implementation accepting any 1965 stock while validating only 1966/1967 controls passes these tests. SPEC-033#REQ-002: no test independently corrupts a transfer-group placement while preserving its aggregate, or corrupts aggregate closure while retaining printed bounds; `test_compares_at_common_bounds_and_retains_published_bounds` merely asserts a returned nonzero residual. Counterexample: implementation can retain 5–8/5–9 bounds yet omit the independent aggregate-closure check and pass. SPEC-033#REQ-003: no test covers the required roadmap evidence and next backward milestone. Counterexample: `main` can omit both roadmap records while producing both replay reports and passing `test_command_reports_both_completed_trajectories_and_residuals`.
 
 Decision: Changed the actual 1965 opening cells and verified the independent stock check. Moved a complete published group without changing the aggregate, then separately corrupted closure with intact bounds. Verified the documentation milestones against the real report. All 37 local tests and static gates pass.
+
+Question: FAIL: tests FAIL SPEC-033#REQ-001 requires documentation of source tables and age definitions, but tests/test_historical_archive.py:test_command_reports_both_completed_trajectories_and_residuals only asserts a 1966 migration-age-basis message and never asserts documented source tables or age definitions. An implementation that emits all asserted balances and replay fields while omitting that documentation passes every supplied test.
