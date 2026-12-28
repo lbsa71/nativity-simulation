@@ -1,6 +1,6 @@
 # PLAN-034 First annual socioeconomic household model
 
-Status: blocked
+Status: done
 Lane: Individual and household histories
 Milestone: Swedish 2024 accounts and first holdout
 Implements: SPEC-034#REQ-001, SPEC-034#REQ-002, SPEC-034#REQ-003
@@ -27,3 +27,5 @@ Question: FAIL: tests FAIL SPEC-034#REQ-001: tests/test_household_economy.py::Ho
 Decision: The in-memory wage-state check now exercises invalid changes in all twelve months including after a valid prior change, and the allowance progression covers every eligible count through 24. A separate traced non-unit test uses the real committed SCB file, checks all 2024 published cells and verifies the actual command metrics. Both suites and static checks pass.
 
 Question: FAIL: tests FAIL SPEC-034#REQ-002: tests/test_household_economy.py::HouseholdEconomyTests.test_uncapped_rounding_and_gross_budget_identities checks only amounts that already end in whole öre (e.g. 766 × 0.75 = 574.50), so it does not demonstrate ADR-011#DEC-002’s required cash-flow rounding to öre. A calculation with 1.001 paid income days at a SEK 766 daily rate produces SEK 766.766 and must report SEK 766.77; an implementation retaining SEK 766.766 passes these tests. SPEC-034#REQ-003: tests/test_socioeconomic_validation.py::HouseholdEconomyTests.test_command_reports_both_sources_and_the_separate_policy_example verifies only public_rule_check_sek.income_based_daily_cap and two illustrative transfer outputs, not ADR-011#DEC-003’s separate validation of the benefit formula and published increments. A command that reports the correct SEK 1,218 cap but reports incorrect SEK 250/180 daily schedules or an incorrect sibling-supplement increment passes this test while violating the governing decision.
+
+Decision: The rounding case now uses 1.125 days at SEK 765, which produces exactly 860.625 before öre rounding. The CLI test independently asserts all seven official policy outputs and demonstrates that a corrupted benefit rule fails the separate policy check. All 59 unit tests and static gates pass.
