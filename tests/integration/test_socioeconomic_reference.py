@@ -56,3 +56,27 @@ class SocioeconomicReferenceTests(unittest.TestCase):
         self.assertAlmostEqual(report["employment_mae_pp"]["persistence"], 0.7551882984311185)
         self.assertAlmostEqual(report["education_mae_pp"], 0.349939157266129)
         self.assertEqual(report["wage_mae_sek"], 1550)
+
+    def test_housing_command_compares_all_published_holdout_indices(self) -> None:
+        # @spec SPEC-035#REQ-001 @adr ADR-012#DEC-001
+        completed = subprocess.run(
+            [sys.executable, "-m", "nativity.housing_price_benchmark"],
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+        )
+        report = json.loads(completed.stdout)
+        self.assertEqual(report["holdout_years"], list(range(2020, 2026)))
+        self.assertEqual(
+            {
+                key: [row["observed"] for row in region["comparisons"]]
+                for key, region in report["regions"].items()
+            },
+            {
+                "0010": [1139, 1351, 1399, 1245, 1245, 1272],
+                "0020": [1098, 1271, 1311, 1172, 1165, 1215],
+                "0030": [1223, 1452, 1491, 1322, 1358, 1387],
+            },
+        )
+        self.assertAlmostEqual(report["level_mape"], 15.27, places=2)
+        self.assertAlmostEqual(report["growth_mape"], 9.83, places=2)
