@@ -7,6 +7,7 @@
 - [README draft review and decisions requiring approval](specks-draft-review.md)
 - [Spårbarhet för forskningsunderlag, partnerhypotes och svenska datakällor](forskningssparbarhet.md)
 - [Forskningsplan för Nativity](forskningsplan.md)
+- [Årsvis individ- och hushållsmodell med första svenska inkomstprovet](individmodell.md)
 - [Kört syntetiskt nollprov för dejtingappar och barnönskan](dejtingapp-nollprov.md)
 - [Svensk befolkningsbalans · körd källkontroll](scb-befolkningsbalans.md)
 - [Historisk återspelning från 1966 · körda etapper bakåt](historisk-aterspelning.md)
