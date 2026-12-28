@@ -136,7 +136,7 @@ class HistoricalReplayTests(unittest.TestCase):
         for rows, reason in (
             (complete + [complete[-1]], "Duplicate"),
             (complete[:-1], "complete"),
-            (complete[:-1] + [complete[-1][:-1]], "emigration"),
+            (complete[:-1] + [complete[-1].rsplit(",", 1)[0]], "emigration"),
         ):
             with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
                 historical_replay.read_age_series(StringIO("\n".join(rows)))
@@ -188,9 +188,14 @@ class HistoricalReplayTests(unittest.TestCase):
     def test_rejects_a_gap_in_the_selected_window(self) -> None:
         age_data = historical_replay.read_age_series(StringIO(age_csv()))
         national = historical_replay.read_national_series(StringIO(NATIONAL))
-        del age_data[2001]
-        with self.assertRaisesRegex(ValueError, "2001"):
-            historical_replay.replay(age_data, national, 2001, 2002)
+        for missing_age, missing_national in ((2001, None), (None, 2001)):
+            with self.subTest(missing_age=missing_age), self.assertRaisesRegex(ValueError, "2001"):
+                historical_replay.replay(
+                    {year: data for year, data in age_data.items() if year != missing_age},
+                    {year: data for year, data in national.items() if year != missing_national},
+                    2001,
+                    2002,
+                )
 
     # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
     def test_rejects_a_missing_national_flow_in_a_replay_year(self) -> None:
