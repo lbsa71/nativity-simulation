@@ -1,3 +1,4 @@
+import json
 import unittest
 from decimal import Decimal
 
@@ -6,6 +7,9 @@ from nativity.savings_validation import (
     Family,
     Reference,
     Scenario,
+    _budget_comparison,
+    _household_output,
+    _housing_holdout,
     annual_budget,
     childcare_fee,
     matched_families,
@@ -15,13 +19,50 @@ from nativity.savings_validation import (
 
 
 class SavingsValidationTests(unittest.TestCase):
+    @staticmethod
+    def reference() -> Reference:
+        # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+        data: Reference = {}
+        for year in range(2019, 2026):
+            data["cpi", "SE", year, "index"] = Decimal(100)
+            data["wage", "2", year, "monthly_sek"] = Decimal(38_000)
+            data["wage", "1", year, "monthly_sek"] = Decimal(45_000)
+            data["rate", "SE", year, "new_pct"] = Decimal("2.50")
+            data["rate", "SE", year, "stock_pct"] = Decimal("2.50")
+        for city in ("0180", "1480", "1280"):
+            for year in range(2015, 2026):
+                data["sales", city, year, "mean_sek"] = Decimal(2_000_000 + (year - 2019) * 50_000)
+                data["sales", city, year, "count"] = Decimal(100)
+        for group in ("SBUB64", "SBMB1", "SBMB2", "SBMB3+"):
+            for metric, value in {
+                "income": 310,
+                "income_error": 20,
+                "room": 230,
+                "room_error": 15,
+                "persons": 1000,
+                "persons_error": 50,
+            }.items():
+                data["budget", group, 2024, metric] = Decimal(value)
+        return data
+
     def test_full_charge_fee_uses_rank_and_public_rounding(self) -> None:
         # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
         self.assertEqual(childcare_fee(80_000, ("preschool",) * 4), 3376)
         self.assertEqual(childcare_fee(80_000, ("school",) * 4), 2251)
         self.assertEqual(childcare_fee(40_000, ("preschool", "school", "school")), 2000)
         self.assertEqual(
-            verify_tariffs(), {"preschool": [1688, 1125, 563, 0], "school": [1125, 563, 563, 0]}
+            verify_tariffs(),
+            [
+                {
+                    "municipality": municipality,
+                    "year": 2024,
+                    "maximum_sek": {
+                        "preschool": [1688, 1125, 563, 0],
+                        "school": [1125, 563, 563, 0],
+                    },
+                }
+                for municipality in ("Uppsala", "Arboga")
+            ],
         )
 
     def test_matched_histories_and_twins_share_one_leave_schedule(self) -> None:
@@ -40,15 +81,8 @@ class SavingsValidationTests(unittest.TestCase):
 
     def test_held_out_prices_only_change_the_observed_price_run(self) -> None:
         # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
-        data: Reference = {}
+        data = self.reference()
         city = "0180"
-        for year in range(2019, 2025):
-            data["cpi", "SE", year, "index"] = Decimal(100)
-            data["wage", "2", year, "monthly_sek"] = Decimal(38_000)
-            data["wage", "1", year, "monthly_sek"] = Decimal(45_000)
-            data["rate", "SE", year, "new_pct"] = Decimal("2.50")
-            data["rate", "SE", year, "stock_pct"] = Decimal("2.50")
-            data["sales", city, year, "mean_sek"] = Decimal(2_000_000)
         changed = data | {("sales", city, 2020, "mean_sek"): Decimal(5_000_000)}
         first = run_city(data, city, Scenario(), end=2021)
         second = run_city(changed, city, Scenario(), end=2021)
@@ -57,3 +91,92 @@ class SavingsValidationTests(unittest.TestCase):
         high = run_city(changed, city, Scenario(), observed={2020: 5_000_000}, end=2020)
         self.assertLess(low.paths["0"][0].deposit_required, high.paths["0"][0].deposit_required)
         self.assertEqual(first.paths["2"][1].account.opening, first.paths["2"][0].closing)
+
+    def test_matched_output_keeps_openings_and_birth_and_residence_counts(self) -> None:
+        # @spec SPEC-036#REQ-001 @adr ADR-013#DEC-001
+        data = self.reference()
+        outcome = run_city(data, "0180", Scenario(listings=0), end=2038)
+        paths = outcome.paths
+        output = json.loads(json.dumps(_household_output(outcome)))
+        self.assertEqual(list(output), ["0", "1", "2", "3", "4", "5", "6+"])
+        for name, count in zip(output, (0, 1, 2, 3, 4, 5, 7), strict=True):
+            path = output[name]
+            first, final = path["yearly"][0], path["yearly"][-1]
+            self.assertEqual(first["account"]["opening"]["cash"], 150_000)
+            self.assertEqual(final["parity"], count)
+            self.assertEqual(final["children_at_home"], max(0, count - 1))
+            self.assertEqual(
+                path["summary"]["cumulative_cash_flow_2024_sek"],
+                sum(row["cash_flow_before_purchase"] for row in path["yearly"]),
+            )
+        self.assertEqual(output["0"]["yearly"][0]["remaining_gross_leave_loss"], 0)
+        parent = output["1"]["yearly"][0]
+        flows = parent["account"]["budget"]
+        for field in (
+            "child_allowance",
+            "parental_compensation",
+            "taxes",
+            "child_expenses",
+            "other_consumption",
+        ):
+            self.assertGreater(flows[field], 0)
+        self.assertGreater(output["1"]["yearly"][1]["account"]["budget"]["childcare"], 0)
+        self.assertGreater(parent["remaining_gross_leave_loss"], 0)
+        self.assertEqual(
+            output["3"]["yearly"][2]["account"]["budget"]["scheduled_wages"],
+            output["0"]["yearly"][2]["account"]["budget"]["scheduled_wages"],
+        )
+        self.assertLess(paths["6+"][-1].closing.cash, paths["0"][-1].closing.cash)
+
+    def test_market_boundaries_and_post_purchase_budget_feedback(self) -> None:
+        # @spec SPEC-036#REQ-002 @adr ADR-013#DEC-002
+        data = self.reference()
+        case = Scenario(listings=60)
+        endogenous = run_city(data, "0180", case, end=2021)
+        observed = {year: price for year, price in endogenous.price.items() if price is not None}
+        replay = run_city(data, "0180", case, observed=observed, end=2021)
+        self.assertEqual(replay.paths, endogenous.paths)
+        self.assertEqual(replay.transactions, endogenous.transactions)
+        changed_only_goteborg = data | {("sales", "1480", 2019, "mean_sek"): Decimal(4_000_000)}
+        self.assertEqual(endogenous, run_city(changed_only_goteborg, "0180", case, end=2021))
+        elsewhere = run_city(changed_only_goteborg, "1480", case, end=2021)
+        self.assertNotEqual(endogenous.price, elsewhere.price)
+        first, second = endogenous.paths["0"]
+        self.assertGreater(first.deposit_paid, 0)
+        self.assertEqual(first.closing.cash, first.account.closing.cash - first.deposit_paid)
+        self.assertEqual(second.account.opening.mortgage, first.quote - first.deposit_paid)
+        self.assertGreater(second.account.interest, 0)
+        self.assertGreater(second.account.amortization, 0)
+        self.assertLess(second.account.housing_running_cost, first.account.housing_running_cost)
+
+    def test_comparison_reports_all_price_cells_and_budget_uncertainty(self) -> None:
+        # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+        data = self.reference()
+        cities = {
+            city: run_city(data, city, Scenario(listings=60), end=2025)
+            for city in ("0180", "1480", "1280")
+        }
+        report = json.loads(json.dumps(_housing_holdout(data, cities)))
+        self.assertEqual(report["coverage"], [18, 18])
+        for row in report["rows"]:
+            self.assertEqual(row["level_forecast"], 2_000_000)
+            self.assertAlmostEqual(
+                row["growth_forecast"],
+                2_000_000 * (2_000_000 / 1_800_000) ** ((row["year"] - 2019) / 4),
+            )
+            self.assertEqual(row["model_error"], row["model_price"] - row["observed"])
+        for name in ("model", "level", "growth"):
+            expected = (
+                sum(abs(row[f"{name}_error"]) / row["observed"] for row in report["rows"])
+                * 100
+                / 18
+            )
+            self.assertAlmostEqual(report["mape_common_cells"][name], expected)
+        budget = json.loads(json.dumps(_budget_comparison(data, cities)))
+        self.assertEqual(list(budget), ["SBUB64", "SBMB1", "SBMB2", "SBMB3+"])
+        for row in budget.values():
+            self.assertEqual(row["room"]["observed_tsek_per_unit"], 230)
+            self.assertEqual(row["room"]["published_margin_tsek"], 15)
+            self.assertAlmostEqual(
+                row["room"]["error_tsek_per_unit"], row["room"]["simulated_tsek_per_unit"] - 230
+            )

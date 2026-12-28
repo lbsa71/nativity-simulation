@@ -48,7 +48,10 @@ _END = 2034
 _START = 2020
 _BIRTHS = ((2020, 7), (2022, 7), (2022, 7), (2024, 7), (2024, 7), (2026, 7), (2028, 7))
 _SLOT_RATES = {"preschool": (3, 2, 1), "school": (2, 1, 1)}
-_PUBLISHED_LIMITS = {"preschool": [1688, 1125, 563, 0], "school": [1125, 563, 563, 0]}
+_PUBLISHED_LIMITS = {
+    ("Uppsala", 2024): {"preschool": [1688, 1125, 563, 0], "school": [1125, 563, 563, 0]},
+    ("Arboga", 2024): {"preschool": [1688, 1125, 563, 0], "school": [1125, 563, 563, 0]},
+}
 _WEEKDAY_FOOD = ((12, 750), (24, 910), (72, 1260), (120, 1850), (168, 2320), (216, 2800))
 # @spec SPEC-036#REQ-001 @adr ADR-013#DEC-001
 # @spec SPEC-036#REQ-002 @adr ADR-013#DEC-002
@@ -115,7 +118,7 @@ def childcare_fee(gross_month: Decimal | int, placements: tuple[str, ...]) -> in
     )
 
 
-def verify_tariffs() -> dict[str, list[int]]:
+def verify_tariffs() -> list[dict[str, object]]:
     # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
     result = {}
     for service in _SLOT_RATES:
@@ -124,9 +127,12 @@ def verify_tariffs() -> dict[str, list[int]]:
             - childcare_fee(80_000, (service,) * rank)
             for rank in range(4)
         ]
-    if result != _PUBLISHED_LIMITS:
-        raise ValueError("2024 municipal maximum fee validation failed")
-    return result
+    verified = []
+    for (municipality, year), published in _PUBLISHED_LIMITS.items():
+        if result != published:
+            raise ValueError(f"{municipality} {year} municipal maximum fee validation failed")
+        verified.append({"municipality": municipality, "year": year, "maximum_sek": published})
+    return verified
 
 
 def _child_months(family: Family, year: int) -> tuple[ChildMonth, ...]:

@@ -26,7 +26,7 @@ Med exakt sex födslar blir skillnaden **−2 234 tkr** i samma jämförelse. 
 
 ### Priser och utfall utanför anpassningen
 
-Kommunernas faktiska medelköpeskillingar 2020–2025 hölls undan för den endogena körningen. Den fick använda 2019 års medelköpeskilling för att förankra reservpris och öppningskapital tillsammans med observerade löner, KPI och räntor. I en separat körning utgör de faktiska priserna en given prisbana för att pröva köpbarhet. Jämförelsemodellerna använder motsvarande kommunserie 2015–2019. Felmåtten nedan avser **kommunerna**, medan det äldre [prisprovet](#första-svenska-prisprovet) avser storstadsregionernas prisindex.
+Kommunernas faktiska medelköpeskillingar 2020–2025 hölls undan för den endogena körningen. Den fick använda 2019 års medelköpeskilling för att förankra reservpris och öppningskapital tillsammans med observerade löner, KPI och räntor. I en separat körning utgör de faktiska priserna en given prisbana för att pröva köpbarhet. Den banan behåller 2025 års pris efter observationsperioden. Jämförelsemodellerna använder motsvarande kommunserie 2015–2019. Felmåtten nedan avser **kommunerna**, medan det äldre [prisprovet](#första-svenska-prisprovet) avser storstadsregionernas prisindex.
 
 | Prisberäkning | Medelabsolut procentfel på samma 18 observationer |
 | --- | ---: |

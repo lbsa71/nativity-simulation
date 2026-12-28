@@ -108,7 +108,14 @@ class SocioeconomicReferenceTests(unittest.TestCase):
         self.assertEqual(
             report["mortgage_diagnostic_2024"]["observed_median_mortgage_sek"], 1_865_000
         )
-        self.assertEqual(report["tariff_verified_2024"]["preschool"], [1688, 1125, 563, 0])
+        self.assertEqual(
+            {
+                row["municipality"]: row["maximum_sek"]["preschool"]
+                for row in report["tariff_verified_2024"]
+                if row["year"] == 2024
+            },
+            {"Uppsala": [1688, 1125, 563, 0], "Arboga": [1688, 1125, 563, 0]},
+        )
         for mode in ("endogenous_paths", "observed_price_paths"):
             for paths in report[mode].values():
                 self.assertEqual(list(paths), ["0", "1", "2", "3", "4", "5", "6+"])
