@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -51,3 +51,5 @@ Decision: Tested each blank archived stock and gross-flow field in the real arch
 Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls perturbs controls only for 1967; an implementation that skips every 1966 sex/control comparison while validating 1967 passes all supplied tests. tests/test_historical_archive.py::test_control_reader_requires_every_count exercises only by_sex=True; an implementation accepting blank required fields in the national control reader passes, despite REQ-001 requiring missing control values to stop. REQ-002 and REQ-003 have representative tests for their scoped outcomes.
 
 Decision: Every independent count is now perturbed in both archive years and both control levels. The blank count test exercises both readers. All 40 tests and static gates pass.
+
+Question: FAIL: contract FAIL SPEC-033#REQ-003 requires preserving and reporting the default 1968 entry point. In nativity/historical_archive.py main(), replay is invoked only with starts 1966 and 1967, and the JSON contains only gross_replay and 1967_start_gross_replay. Counterexample: a successful run emits no 1968-start result, so the promised default entry point is not reported.
