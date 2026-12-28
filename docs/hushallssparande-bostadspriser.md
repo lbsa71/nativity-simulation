@@ -21,6 +21,15 @@ Följ samma individer och hushåll över tid. Skilj barn som bor i hushållet fr
 
 Beräkna disponibel inkomst efter skatt och transfereringar. När konsumtion och boendets löpande utgifter dragits av, skilj återstående utrymme från faktiskt likvidt sparande. Amortering minskar likvida medel och skuld samtidigt. Ett bostadsköp byter kontantinsats mot eget kapital i bostaden. Orealiserad värdeökning ändrar förmögenheten utan att tillföra likvida medel. Bokför finansieringsgap, uppbyggnad av skuld och kapitalavkastning som skilda poster. Låt förlorad lön, föräldrapenning, senare förändringar i arbetstid eller lön, kostnader och bidrag påverka rätt år. Det går då att följa en varaktig förändring av sparutrymmet även efter att ledigheten har tagit slut.
 
+Ett första uttag för 2024 ger följande medianer och publicerade felmarginaler i tusental kronor per konsumtionsenhet. SCB:s konsumtionsutrymme avser inkomsten efter boendeutgiften. Övrig konsumtion har ännu inte dragits av, så observerat sparande behöver en separat källa. Urvalet täcker redovisade upplåtelseformer. Gruppen utan barn här är sammanboende 18–64 år. Barngrupperna följer SCB:s definition av kosthushåll. [Exakt SCB-uttag, TAB4479 version 2025-11-19](https://statistikdatabasen.scb.se/api/v2/tables/TAB4479/data?lang=sv&valueCodes%5BUpplatelseform%5D=123&valueCodes%5BHushallstyp%5D=SBUB64%2CSBMB1%2CSBMB2%2CSBMB3%2B&valueCodes%5BContentsCode%5D=000000T3%2C000000T4%2C000000XK%2C000000XL%2C000000XM%2C000000XN&valueCodes%5BTid%5D=2024) · [Definitioner, urval och felmarginal](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__HE__HE0202/HE0202T09/).
+
+| Sammanboende efter barnantal | Disponibel inkomst, tkr | Konsumtionsutrymme efter boende, tkr |
+| --- | ---: | ---: |
+| 0, vuxna 18–64 år | 477,9 ± 17,4 | 357,1 ± 15,8 |
+| 1 | 360,3 ± 19,7 | 240,0 ± 18,3 |
+| 2 | 339,6 ± 14,5 | 235,2 ± 14,3 |
+| 3 eller fler | 275,8 ± 21,1 | 182,4 ± 14,8 |
+
 | Storhet | Underlag och oberoende kontroll |
 | --- | --- |
 | Inkomst och kvarvarande utrymme | Jämför först med SCB:s observerade disponibla inkomster och boendeutgifter i jämförbara hushållstyper. Pröva övergångarna kring födslar med länkade individår eller beställda tabeller. Behandla 0–6+ som efterfrågade grupper och redovisa luckor där de offentliga källorna använder grövre indelningar. [SCB, konsumtionsutrymme och boende](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__HE__HE0202/HE0202T09/) · [Individmodellens länkar till LISA och lönebanor](individmodell.md). |
