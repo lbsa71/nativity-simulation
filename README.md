@@ -1,6 +1,6 @@
 # nativity-simulation
 
-[Forskningsplan och aktuella milstolpar](docs/forskningsplan.md)
+[Forskningsplan och aktuella milstolpar](docs/forskningsplan.md) · [Parameteröversikt](docs/forskningssparbarhet.md#parametrar-som-användes) · [Körbar hushållsekonomi och svenskt test 2024](docs/individmodell.md#körbar-individ--och-hushållsekonomi-2024)
 
 ## Kör fas 1
 

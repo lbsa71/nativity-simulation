@@ -20,6 +20,11 @@
       "path": "docs/scb-register-age-groups-1966-1967.csv",
       "role": "config",
       "trace": true
+    },
+    {
+      "path": "docs/scb-socioeconomic-2022-2024.csv",
+      "role": "config",
+      "trace": true
     }
   ]
 }

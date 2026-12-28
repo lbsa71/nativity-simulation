@@ -11,6 +11,41 @@ Nativitys förklarande modell ska följa personer, deras hushåll och deras bost
 
 Mikrodata eller särskilt beställda övergångstabeller behövs för att mäta gemensamma individförlopp. Offentliga tabeller kan kontrollera nivåer och fördelningar medan åtkomst och variabeldefinitioner utreds. EU-SILC ger en grund för jämförelser av boende och hushållsinkomst. Internationella händelsestudier kring första barnet ger jämförelser av inkomstbanor under olika institutionella villkor. Överförbarheten bedöms utifrån population, tidsperiod, institutioner och variabeldefinition innan något sätts som svensk parameter. [Eurostat EU-SILC](https://ec.europa.eu/eurostat/web/microdata/collections-research/european-union-statistics-on-income-and-living-conditions) · [Kleven med flera, jämförelse mellan länder](https://www.nber.org/papers/w25524).
 
+## Körbar individ- och hushållsekonomi 2024
+
+Varje vuxen har en ingångsstatus, tolv månadsposter och ett slutläge. Avslutad utbildning, pågående studier, sysselsättning, tjänstgöringsgrad och heltidslön kan ändras var för sig. Föräldraledighet sänker utbetald lön utan att ändra anställningen. Lönebortfallet beror på hur mycket arbete som faller bort. Föräldrapenningen beror på separat angivna uttagsdagar, ersättningsnivå och SGI. Programmet kontrollerar 2024 års maxbelopp 1 218 kr/dag samt dagbeloppen 250 kr på grundnivå och 180 kr på lägstanivå. Skatt och arbetsgivarens tillägg ligger utanför denna beräkning. [Specifikation](../specs/034-socioeconomic-households/specks.md) · [Beslut](../adrs/ADR-011.md) · [Försäkringskassan, tabell 2](https://www.forsakringskassan.se/download/18.21e4089719320208e581b5/1733720949676/vagar-mot-en-mer-jamstalld-foraldraledighet-socialforsakringsrapport-2024-2.pdf#page=25).
+
+Barnets närvaro, ålder och rätt till bidrag anges per månad. Flera barn kan tillkomma samtidigt. Hushållet får 1 250 kr per bidragsberättigat barn och månad. Flerbarnstillägget är separat och beror på antalet berättigade barn. Direkta barnkostnader bygger på Konsumentverkets individuella referens för mat med alla måltider hemma och övriga individuella utgifter. Bostad, barnomsorg och gemensamma utgifter ingår inte i referenssumman. Egna direkta kostnader kan anges separat. När matkostnaden för ett barn under sex månader varken finns i referensen eller anges i scenariot rapporteras budgeten som ofullständig. [Försäkringskassans beloppshistorik](https://www.forsakringskassan.se/privatperson/e-tjanster-blanketter-och-informationsmaterial/aktuella-belopp/aktuella-belopp-historik) · [Konsumentverkets referensvärden 2024](https://stpubshop.blob.core.windows.net/publikationer/kostnadsberakningar-hushallskostnader-2024-konsumentverket_a4c.pdf#page=1).
+
+Kör om jämförelsen och hushållsexemplet med Python 3.12 och den [frysta SCB-filen](scb-socioeconomic-2022-2024.csv).
+
+```powershell
+python -m nativity.socioeconomic_validation
+```
+
+| Undanhållet utfall 2024 | Jämförelse | Medelabsolut fel |
+| --- | --- | ---: |
+| Sysselsättningsandel, åtta köns- och utbildningsceller | Föregående december | 0,755 procentenheter |
+| Sysselsättningsandel, samma celler | Baklängesberäknat inflöde, 6 % antaget utflöde | 0,771 procentenheter |
+| Sysselsättningsandel, samma celler | Baklängesberäknat inflöde, 12 % antaget utflöde | 0,768 procentenheter |
+| Utbildningsandel, samma celler | Föregående december | 0,350 procentenheter |
+| Heltidsomräknad månadslön, fyra köns- och åldersceller | Föregående års nominella månadslön | 1 550 kr/månad |
+
+Felen är oviktade över cellerna. De signerade felen visar i vilken riktning varje jämförelse missar. Av de två scenarierna som räknar baklänges slog inget den enkla referensen i detta test. Bland män 20–64 år med förgymnasial utbildning motsvarade 246 430 av 366 967 sysselsatta i december 2022 och 236 194 av 356 880 i december 2023 antingen 9,31 % inflöde vid 6 % utflöde eller 21,58 % inflöde vid 12 % utflöde. Båda återskapar andelen 66,18 % för 2023. De är två tänkbara förlopp för en sluten grupp. De publicerade tvärsnitten inbegriper även personer som flyttar, åldras in och ut ur gruppen eller byter utbildningsgrupp. Studieövergångar, sysselsättningsövergångar, arbetstid och löneutveckling efter en födsel behöver egna jämförelseunderlag.
+
+| Källa och version | Urval i PxWeb API v2 |
+| --- | --- |
+| [SCB BAS TAB6666, version 2026-12-22](https://statistikdatabasen.scb.se/api/v2/tables/TAB6666/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=1%2C2&valueCodes%5BAlder%5D=20-64&valueCodes%5BUtbildningsNiva%5D=21%2C3%2C4%2C5%2C61%2CUS&valueCodes%5BFodelseregion%5D=tot&valueCodes%5BContentsCode%5D=0000088H%2C0000088I&valueCodes%5BTid%5D=2022M12%2C2023M12%2C2024M12) | Riket, 20–64 år, båda könen var för sig, samtliga födelseregioner. December 2022–2023 för anpassning, 2024 för test. Antal sysselsatta divideras med antal personer i utbildningsgruppen. Förgymnasial utbildning är kod 21, gymnasial 3+4 och eftergymnasial 5+61. Okänd utbildning (US) ingår i nämnaren för utbildningsandel. |
+| [SCB lönestruktur TAB5844, version 2026-06-16](https://statistikdatabasen.scb.se/api/v2/tables/TAB5844/data?lang=sv&valueCodes%5BSektor%5D=0&valueCodes%5BYrke2012%5D=0000&valueCodes%5BKon%5D=1%2C2&valueCodes%5BAlder%5D=25-34%2C35-44&valueCodes%5BContentsCode%5D=000007BN&valueCodes%5BTid%5D=2023%2C2024) | Alla sektorer och yrken, båda könen var för sig, 25–34 och 35–44 år. Heltidsomräknad medelmånadslön 2023 för prognos och 2024 för test. |
+
+**Kört hushållsexempel.** Två vuxnas heltidslöner hämtades från 2023 års SCB-medelvärden. Hushållet hade ett äldre barn och fick två barn i juli. Scenariot antar bidragsstart i augusti, matkostnad på 500 kr per nyfött barn och månad under det första halvåret och sex månader med en förälders halva lön och tolv ersättningsdagar per månad. På helåret var lönebortfallet **104 400 kr** före ersättning och **40 464 kr** efter föräldrapenning. Direkta kostnader blev **93 480 kr**, barnbidraget **27 500 kr** och flerbarnstillägget **3 650 kr**. Hushållsexemplet kontrollerar att händelserna och beloppen hänger ihop under givna antaganden.
+
+### Källprov för tvillingförlossningar
+
+Socialstyrelsens tabell 6.5 kan ge en svensk startnivå för modellerade förlossningar. Den redovisar 1 139 tvillingförlossningar, 93 298 enkelbördsförlossningar och 14 med trillingar eller fler i 2024 års kända grupper. Det ger **1,206 % tvillingförlossningar** av 94 451 med känd bördtyp. Översiktens total är 94 453. Skillnaden på två lämnas öppen, och registerbortfallet 2024 är geografiskt ojämnt. Det här är en andel bland registrerade förlossningar med känd bördtyp.
+
+För 2022–2023 var den poolade andelen 2 613 av 203 324, eller **1,285 %**. Med samma andel och 2024 års observerade antal förlossningar med känd bördtyp blir jämförelsevärdet 1 214 tvillingförlossningar, cirka 75 över det observerade antalet. Jämförelsen villkorar på antalet förlossningar. För villkorade riskscenarier kan en grundnivå justeras så att de ålders- och paritetsviktade riskerna summerar till den observerade andelen. Olika riskprofiler kan ge samma riksandel. En förlossning kan ge flera individuella barnutfall. Vilka som föds levande och kommer in i hushållet måste följas separat. Källprovet används ännu inte för att generera födelsehändelser. [Socialstyrelsens tabeller 6.1 och 6.5, utgåva 2025-12-04](https://www.socialstyrelsen.se/contentassets/4e1b788f29fe419cb8c5ae29cdbc36d9/2025-12-9920-tabeller.xlsx) · [Medicinska födelseregistret och 2024 års bortfall](https://sdb.socialstyrelsen.se/if_mfr_004/).
+
 ## Första källprovet för inkomst och utbildning
 
 Två öppna SCB-uttag jämfördes för 20–29 och 30–39 år efter kön i riket 2019 och 2024. TAB3558 omfattar boende den 31 december. TAB3557 omfattar boende hela året och redovisar dessutom utbildningsnivå. Båda använder sammanräknad förvärvsinkomst, som omfattar flera typer av skattepliktiga inkomster och transfereringar. För modellens arbetsinkomst, disponibla inkomst och inkomstbortfall behövs egna definitioner. [TAB3558](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__HE__HE0110__HE0110A/SamForvInk2/) · [TAB3557](https://statistikdatabasen2.scb.se/sv/table/TAB3557).
