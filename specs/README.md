@@ -32,6 +32,7 @@
 - [SPEC-029 Constant-motivation falsification milestone](SPEC-029.md)
 - [SPEC-030 Synthetic dating-app selection null test](030-dating-app-null/specks.md)
 - [SPEC-031 Historical demographic replay](031-historical-replay/specks.md)
+- [SPEC-032 Individual socioeconomic and personal life-course state](SPEC-032.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.
@@ -48,4 +49,4 @@ Previous question: Error: Required specification skill is unreadable: `C:\Users\
 
 Decision: Retry from the independently launched Windows shell using a temporary npm cache. The specification skill there is byte-identical to the pinned 0.11.0 package; the worker reported access denied for the previous default npm cache path.
 
-Intent: 6d4619738fdd6451b67c07ad6f386b85f9f3698ec3c2e94882489419e81f82d9
+Intent: 4ca33f528aa03bb80fb90f837099088d175ef9f35fbc3a673b051a347f04f060
