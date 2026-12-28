@@ -31,6 +31,11 @@
       "path": "docs/scb-socioeconomic-2022-2024.csv",
       "role": "config",
       "trace": true
+    },
+    {
+      "path": "docs/scb-small-house-price-2015-2025.csv",
+      "role": "config",
+      "trace": true
     }
   ]
 }

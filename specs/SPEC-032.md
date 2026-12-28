@@ -18,6 +18,8 @@ The research target is a yearly history for each person linked to their househol
 - Run a history in which a domestic move changes location and can change housing cost without changing the resident population of Sweden. Account for departures from and entries into that population separately.
 - Separately validate the distribution of annual states and the probability of transitions between them. An observed annual income distribution, for example, supplies a comparison for levels and says nothing on its own about how wages change for the same people after a birth.
 - Document which Swedish observation constrains each proposed transition, the population and reference period it covers, and which observation is held out. Record overseas evidence with its source population and the assumptions needed to apply it to Sweden.
+- For housing and household finances, compare matched histories and observed groups by numbers of children, including 0 through 5 and 6 or more. Check income after taxes and transfers, cumulative liquid saving, debt, and housing equity against separate outcomes wherever observations permit. Preserve the population, age or exposure, and period of each measure.
+- Evaluate shared market prices and household-specific housing commitments separately. Where institutional amounts set prices or fees, verify with dated tariff or price lists. Use independent observed transactions to check a model of market prices. Use [the frozen price benchmark](035-housing-price-benchmark/specks.md) for the initial small-house comparison.
 
 [ADR-003#DEC-005](../adrs/ADR-003.md#dec-005-proposed-composition-of-individual-state)
 
