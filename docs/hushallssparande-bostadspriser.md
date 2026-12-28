@@ -1,6 +1,49 @@
 # Hushållens sparande och priser på gemensamma marknader
 
+## Omkörning med svenska boendeutgifter
+
+Den tidigare jämförelsen använde SCB:s konsumtionsvikt för disponibel inkomst även för utrymmet efter boendet. För ett par är inkomstvikten 1,51, med 0,52 för första barnet och 0,42 för följande barn. Måttet efter boendet använder 1,92 för paret och 0,56, 0,66 respektive 0,76 för hemmavarande barn i åldrarna 0–3, 4–10 och 11–17 år. Tabellen håller först den gamla hushållsbudgeten fast och ändrar bara måttet. Sista kolumnen använder även de nya boendekostnaderna. [SCB:s kvalitetsdeklaration, avsnitt 1.2.4](https://www.scb.se/contentassets/92b281304cc7491fa8609d4da888243c/he0202_kd_2024_20251119.pdf#page=5) · [SPEC-037](../specs/037-housing-cost-audit/specks.md) · [ADR-014](../adrs/ADR-014.md).
+
+| Barn i hushållet | SCB 2024 | Ursprungligt mått | Rätt mått, samma budget | Rätt mått och nya boendeutgifter |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 357,1 ± 15,8 | 366,3 | 288,1 | 320,7 |
+| 1 | 240,0 ± 18,3 | 294,3 | 234,3 | 235,1 |
+| 2 | 235,2 ± 14,3 | 260,6 | 201,4 | 198,2 |
+| 3+ | 182,4 ± 14,8 | 211,8 | 161,5 | 159,8 |
+
+Beloppen är personviktade medianer i tusental kronor per konsumtionsenhet och år. Vikträttningen förklarar hela den tidigare överskattningen för hushåll med barn i detta prov. Den ändrar inga kassaflöden. Med både rätt mått och nya kostnader ligger modellen 37,0 tkr under SCB för två barn och 22,6 tkr under för 3+. Disponibel inkomst före boendet är 471,5, 377,0, 334,9 och 284,4 tkr i gruppordning, samma som förut. Den separata SCB-tabellen över boendeutgifter visar att modellen samtidigt räknar med låg boendeutgift för särskilt tvåbarnshushåll. SCB skattar hela Sverige. I modellens tre kommuner ingår två upplåtelseformer och en given fördelning av inkomster och barnåldrar. Modellen räknar hemmavarande barn till och med 17 vid årets slut och saknar SCB:s skattekorrigering av boendeutgiften. SCB samlar in hushållssammansättningen löpande under året och har vikter även för äldre hemmavarande. Jämförelsen behöver ta hänsyn till sådana skillnader innan avvikelsen kan fördelas på enskilda orsaker. [SCB TAB4479](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__HE__HE0202/HE0202T09/) · [SCB TAB4608](https://statistikdatabasen2.scb.se/sv/table/TAB4608).
+
+| Barn i hushållet | SCB:s boendeutgift, tkr per hushåll och år | Tidigare kostnader | Nya kostnader |
+| ---: | ---: | ---: | ---: |
+| 0 | 113,5 ± 6,8 | 150,0 | 95,0 |
+| 1 | 139,2 ± 11,1 | 150,0 | 114,2 |
+| 2 | 155,4 ± 7,9 | 150,0 | 114,2 |
+| 3+ | 150,0 ± 13,4 | 150,0 | 151,4 |
+
+### Indata, antaganden och undanhållna boendeutfall
+
+- **Hyresrätt.** Modellen använder 2020 års årliga medianhyra i Stockholm, Göteborg och Malmö efter rum och räknar om den med KPI. Två vuxna antas bo i två rum utan barn, tre rum med ett eller två barn och den publicerade gruppen 4+ rum med minst tre barn. Storleken väljs med hushållets sammansättning vid årets början. Värme och vatten ingår i hyran, hushållsel och parkering ligger utanför. [SCB TAB4603](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0406__BO0406E/BO0406Tab03/).
+- **Äganderätt.** Fem nationella medelutgifter för fastighetsavgift, värme, vatten och renhållning, reparation och försäkring summeras efter golvyta. För den undertryckta reparationen i gruppen upp till 100 m² används samma post över alla ytor. Ränta och amortering beräknas ur lånet. Valet av yta vid köp antas följa 0, 1, 2 eller 3+ barn vid årets slut med högst 100, 101–120, 121–140 respektive 141–160 m². Den köpta bostaden behåller sin yta. Regional drift skattas med den regionala medianen för total ägarutgift delad med rikets median år 2020. Faktorn fångar sannolikt också finansiering och urval. Malmö representeras av gruppen övriga kommuner med fler än 75 000 invånare. [SCB TAB4513](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__HE__HE0202/HE0202T14/) · [SCB TAB1176](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__HE__HE0202/HE0202T02N/).
+- **Bostadsrätt och gemensam uppdelning.** SCB publicerar regionala upplåtelseformer och nationella rumsgrupper var för sig. JSON-rapporten visar en skattad korsning mellan region, upplåtelseform och rum med den nationella rumsmedianen gånger den regionala faktorn för respektive upplåtelseform. Undertryckta observationer förblir saknade. Korsningen används som diagnostik. Bostadsrättens avgifter och reparationer jämförs separat efter yta. Småhusmarknaden simulerar äganderättsköp, så bostadsrättsköp kräver ett eget underlag. [SCB TAB1177](https://statistikdatabasen2.scb.se/sv/table/TAB1177) · [SCB TAB5130](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__HE__HE0202/HE0202T15/).
+
+Ingen boendeutgift från 2024 matas in i modellen. På de undanhållna uppgifterna är medelabsolut fel per publicerad cell 5 537 kr/år för kommunernas hyror (9 av 9), 9 861 kr för regionala totalutgifter efter upplåtelseform (12 av 12), 10 280 kr för nationella totalutgifter efter rum och upplåtelseform (14 av 15) och 2 837 kr för nationella kostnadsposter för ägande och bostadsrätt (32 av 33). De senare två totalutgiftsjämförelserna omfattar även publicerade totalgrupper. Alla skattningar räknas upp med faktiskt KPI, så provet isolerar hur 2020 års mönster överförs givet prisnivån. [Fryst SCB-uttag](scb-housing-costs-2020-2024.csv) · [Uttagsurval och källversioner](scb-boendeutgifter-uttag.md).
+
+### Sparande, kontantinsats och priser efter omkörningen
+
+Sparbanorna för 0–6+ barn kördes om för Stockholm, Göteborg och Malmö med samma födelsehändelser, inkomster och kreditregler. I det nya endogena Stockholmsexemplet köper det matchade hushållet utan barn 2031. Hushållen med barn gör inget köp till och med 2034. Skillnaden i ackumulerat kassaflöde mellan 6+ och 0 barn blir −2,53 miljoner kronor i 2024 års priser, jämfört med −2,38 miljoner i den tidigare körningen. Köpbarhet och sparbanor är scenarioutfall. SCB:s hushållsbudget och köpeskillingar är oberoende delkontroller. Flerårigt faktiskt likvidt sparande efter barnantal saknas fortfarande.
+
+På samma 18 undanhållna kommunpriser 2020–2025 förändras medelabsolut procentfel från 13,75 till 13,73 %. Fryst nivå från 2019 ger 14,72 % och den frysta tillväxttrenden från 2015–2019 ger 7,38 %. Efterhandsprovet använder kända löner, räntor och KPI. I rapporten finns också separata hushållsbanor med faktiska priser för att isolera köpbarheten. [SCB TAB1169](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0501__BO0501B/FastprisSHRegionAr/).
+
+```powershell
+New-Item -ItemType Directory -Force outputs/socioeconomic | Out-Null
+python -m nativity.housing_cost_audit > outputs/socioeconomic/housing-cost-audit.json
+```
+
+[Konsumentverkets daterade referensbudgetar](konsumentverkets-referensbudget.md) kan användas för en separat prövning av konsumtionen som följer efter boendeutgiften.
+
 ## Körning 2020–2034
+
+Detta avsnitt beskriver den tidigare körningen med fasta boendekostnader. Kommandoresultatets `budget_diagnostic_2024` använder nu rätt konsumtionsvikter. Tabellen för det tidigare måttet ligger i `legacy_budget_diagnostic_2024`.
 
 Den fleråriga modellen använder individmodellens månadsberäkningar och bokför hushållets likvida medel och finansieringsgap varje år. Den skiljer förlorad lön, föräldrapenning, skatt, barnbidrag, flerbarnstillägg, barnomsorg, övrig konsumtion och boendets kassaflöden. När en hyresgäst köper en bostad dras den faktiskt betalda kontantinsatsen av och bolånet förs in som skuld. Från nästa år betalar hushållet ägarkostnad, ränta och amortering. Bostaden värderas till en gemensam prisnivå inom varje kommun; en värdeförändring tillför inga likvida medel. [SPEC-036](../specs/036-savings-housing/specks.md) · [ADR-013](../adrs/ADR-013.md).
 
@@ -52,7 +95,7 @@ Budgetkontrollen 2024 jämför disponibel inkomst och konsumtionsutrymme per kon
 | 2 | 334,9 / 339,6 ± 14,5 | 260,6 / 235,2 ± 14,3 |
 | 3+ | 284,4 / 275,8 ± 21,1 | 211,8 / 182,4 ± 14,8 |
 
-Budgeten överskattar utrymmet efter boende för alla grupper med barn. Det är en signal att pröva antagandena om boendestorlek, upplåtelseform, hyra och kassaflöden innan vi litar på sparbanornas nivåer. Som separat kreditkontroll var medianlånet bland de tolv syntetiska förstagångsköpen i körningen med observerade priser **5,65 mkr** och medelbelåningsgraden **79,0 %**. FI:s nationella referens för nya lån vid bostadsköp 2024 var **1,865 mkr** respektive **69,0 %**. De tre kommunerna, småhusurvalet och förstagångsköparna begränsar jämförbarheten. [FI, tabell 1](https://www.fi.se/contentassets/575c373535fd43fda657cd17552488be/svenska-bolan-2025--statistik-tidsserier.pdf#page=1).
+Den äldre budgetrapporten visade för högt utrymme efter boende för alla grupper med barn. [Omkörningen](#omkörning-med-svenska-boendeutgifter) isolerar mätfelet. Som separat kreditkontroll var medianlånet bland de tolv syntetiska förstagångsköpen i körningen med observerade priser **5,65 mkr** och medelbelåningsgraden **79,0 %**. FI:s nationella referens för nya lån vid bostadsköp 2024 var **1,865 mkr** respektive **69,0 %**. De tre kommunerna, småhusurvalet och förstagångsköparna begränsar jämförbarheten. [FI, tabell 1](https://www.fi.se/contentassets/575c373535fd43fda657cd17552488be/svenska-bolan-2025--statistik-tidsserier.pdf#page=1).
 
 ### Data, prislistor och antaganden
 

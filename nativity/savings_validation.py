@@ -21,6 +21,13 @@ from nativity.household_economy import (
     simulate_household_year,
 )
 from nativity.household_policy import reference_child_costs
+from nativity.housing_costs import (
+    HousingProfile,
+    freehold_area,
+    income_weight,
+    rental_rooms,
+    room_after_housing_weight,
+)
 from nativity.housing_price_benchmark import compare_region
 from nativity.savings_market import (
     Balance,
@@ -97,7 +104,11 @@ class Family:
 
     def children_at(self, year: int, month: int) -> int:
         # @spec SPEC-036#REQ-001 @adr ADR-013#DEC-001
-        return sum(0 <= (year - y) * 12 + month - m < 216 for y, m in self.births)
+        return len(self.child_ages_at(year, month))
+
+    def child_ages_at(self, year: int, month: int) -> tuple[int, ...]:
+        # @spec SPEC-037#REQ-001 @adr ADR-014#DEC-001
+        return tuple(age for y, m in self.births if 0 <= (age := (year - y) * 12 + month - m) < 216)
 
 
 def matched_families(top_group_births: int = 7) -> tuple[Family, ...]:
@@ -300,6 +311,7 @@ class HouseholdOutcome:
     equity: int
     net_worth: int
     price_scale: Decimal
+    housing_size_in_budget: str | None
 
 
 @dataclass(frozen=True)
@@ -310,6 +322,8 @@ class CityOutcome:
     allocation: dict[int, tuple[str, ...]]
     paths: dict[str, list[HouseholdOutcome]]
     budget_cells: list[tuple[int, float, float]]
+    scb_budget_cells: list[tuple[int, float, float]]
+    household_costs_2024: list[tuple[int, str, int]]
     loan_sizes_2024: list[int]
     loan_to_values_2024: list[float]
 
@@ -346,12 +360,20 @@ def _constraint(
 def _budget_cell(
     children: int,
     account: BudgetYear,
+    *,
+    child_ages_for_room: tuple[int, ...] | None = None,
 ) -> tuple[int, float, float]:
     # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
-    weight = 1.51 + (0.52 + 0.42 * (children - 1) if children else 0)
+    # @spec SPEC-037#REQ-001 @adr ADR-014#DEC-001
+    weight = float(income_weight(children))
+    room_weight = (
+        float(room_after_housing_weight(child_ages_for_room))
+        if child_ages_for_room is not None
+        else weight
+    )
     budget = account.budget.disposable
     housing_cash = account.housing_running_cost + account.interest + account.amortization
-    return children, budget / weight / 1000, (budget - housing_cash) / weight / 1000
+    return children, budget / weight / 1000, (budget - housing_cash) / room_weight / 1000
 
 
 def run_city(
@@ -360,6 +382,7 @@ def run_city(
     scenario: Scenario,
     *,
     observed: dict[int, int] | None = None,
+    housing_profile: HousingProfile | None = None,
     end: int = _END,
 ) -> CityOutcome:
     # @spec SPEC-036#REQ-001 @adr ADR-013#DEC-001
@@ -380,6 +403,9 @@ def run_city(
     transactions, buyers_at_ask = {}, {}
     allocation = {}
     budget_cells: list[tuple[int, float, float]] = []
+    scb_budget_cells: list[tuple[int, float, float]] = []
+    household_costs_2024: list[tuple[int, str, int]] = []
+    owner_sizes: dict[str, str] = {}
     loan_sizes_2024: list[int] = []
     loan_to_values_2024: list[float] = []
     quote = anchor
@@ -392,12 +418,29 @@ def run_city(
             families[family.name] = family
             start_cash_share = Decimal("0.05") + Decimal(entrant_i % 6) * Decimal("0.025")
             balances[family.name] = Balance(cash=whole_sek(anchor * ratio * start_cash_share))
+        # @spec SPEC-037#REQ-002 @adr ADR-014#DEC-002
+        opening_children = {name: family.children_at(year, 1) for name, family in families.items()}
+        house_sizes = {
+            name: owner_sizes.get(name, freehold_area(family.children_at(year, 12)))
+            for name, family in families.items()
+        }
+        rents = dict.fromkeys(families, rent)
+        operating = dict.fromkeys(families, running)
+        if housing_profile is not None:
+            rents = {
+                name: housing_profile.rent(city, count, terms.price_scale)
+                for name, count in opening_children.items()
+            }
+            operating = {
+                name: housing_profile.running_cost(city, size, terms.price_scale)
+                for name, size in house_sizes.items()
+            }
         accounts = {
             name: advance_budget(
                 balances[name],
                 annual_budget(family, year, terms),
-                rent,
-                running,
+                rents[name],
+                operating[name],
                 terms.stock_rate,
                 rule.principal_rate,
             )
@@ -407,7 +450,7 @@ def run_city(
             name: eligible_offer(
                 book.closing,
                 book.budget,
-                running,
+                operating[name],
                 terms.new_rate,
                 replace(rule, liquid_reserve=terms.nominal(rule.liquid_reserve)),
             )
@@ -427,6 +470,7 @@ def run_city(
             for winner in sale.winners:
                 purchase = settle(balances[winner], offers[winner], sale.price, rule.deposit_share)
                 balances[winner], deposits[winner] = purchase.balance, purchase.deposit
+                owner_sizes[winner] = house_sizes[winner]
                 if year == 2024 and purchase.balance.mortgage:
                     loan_sizes_2024.append(purchase.balance.mortgage)
                     loan_to_values_2024.append(100 * purchase.balance.mortgage / sale.price)
@@ -453,13 +497,24 @@ def run_city(
                     balance.housing_equity(quote),
                     balance.net_worth(quote),
                     terms.price_scale,
+                    (
+                        house_sizes[name]
+                        if book.opening.owner
+                        else rental_rooms(opening_children[name])
+                    )
+                    if housing_profile is not None
+                    else None,
                 )
             )
         if year == 2024:
-            budget_cells.extend(
-                _budget_cell(family.children_at(year, 12), accounts[name])
-                for name, family in families.items()
-            )
+            # @spec SPEC-037#REQ-001 @adr ADR-014#DEC-001
+            for name, family in families.items():
+                ages = family.child_ages_at(year, 12)
+                book = accounts[name]
+                budget_cells.append(_budget_cell(len(ages), book))
+                scb_budget_cells.append(_budget_cell(len(ages), book, child_ages_for_room=ages))
+                cost = book.housing_running_cost + book.interest + book.amortization
+                household_costs_2024.append((len(ages), "3" if book.opening.owner else "1", cost))
     return CityOutcome(
         price,
         transactions,
@@ -467,6 +522,8 @@ def run_city(
         allocation,
         paths,
         budget_cells,
+        scb_budget_cells,
+        household_costs_2024,
         loan_sizes_2024,
         loan_to_values_2024,
     )
@@ -579,12 +636,30 @@ def _housing_holdout(data: Reference, central: dict[str, CityOutcome]) -> dict[s
     }
 
 
-def _budget_comparison(data: Reference, cities: dict[str, CityOutcome]) -> dict[str, object]:
+def _person_weighted_budget_cells(
+    cities: Iterable[CityOutcome],
+    *,
+    scb_scale: bool,
+) -> dict[str, list[tuple[float, float]]]:
     # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+    # @spec SPEC-037#REQ-001 @adr ADR-014#DEC-001
     cells: dict[str, list[tuple[float, float]]] = {group: [] for group in _GROUPS}
-    for city_outcome in cities.values():
-        for count, income, room in city_outcome.budget_cells:
+    for city_outcome in cities:
+        rows = city_outcome.scb_budget_cells if scb_scale else city_outcome.budget_cells
+        for count, income, room in rows:
             cells[_GROUPS[min(count, 3)]].extend([(income, room)] * (count + 2))
+    return cells
+
+
+def _budget_comparison(
+    data: Reference,
+    cities: dict[str, CityOutcome],
+    *,
+    scb_scale: bool = True,
+) -> dict[str, object]:
+    # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+    # @spec SPEC-037#REQ-001 @adr ADR-014#DEC-001
+    cells = _person_weighted_budget_cells(cities.values(), scb_scale=scb_scale)
     comparison: dict[str, object] = {}
     for group, values in cells.items():
         result: dict[str, object] = {
@@ -623,6 +698,7 @@ def _mortgage_comparison(data: Reference, cities: dict[str, CityOutcome]) -> dic
 def report(data: Reference) -> dict[str, object]:
     # @spec SPEC-036#REQ-002 @adr ADR-013#DEC-002
     # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+    # @spec SPEC-037#REQ-001 @adr ADR-014#DEC-001
     central = {city: run_city(data, city, Scenario()) for city in _CITIES}
     playback = {
         city: run_city(
@@ -648,6 +724,7 @@ def report(data: Reference) -> dict[str, object]:
         "tariff_verified_2024": verify_tariffs(),
         "holdout": _housing_holdout(data, central),
         "budget_diagnostic_2024": _budget_comparison(data, playback),
+        "legacy_budget_diagnostic_2024": _budget_comparison(data, playback, scb_scale=False),
         "mortgage_diagnostic_2024": _mortgage_comparison(data, playback),
         "evidence_limits": _EVIDENCE_LIMITS,
         "assumptions": {

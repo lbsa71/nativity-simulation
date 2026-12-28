@@ -6,6 +6,35 @@ from itertools import pairwise
 
 
 class SocioeconomicReferenceTests(unittest.TestCase):
+    def test_housing_audit_compares_matched_paths_against_published_holdouts(self) -> None:
+        # @spec SPEC-037#REQ-001 @adr ADR-014#DEC-001
+        # @spec SPEC-037#REQ-002 @adr ADR-014#DEC-002
+        completed = subprocess.run(
+            [sys.executable, "-m", "nativity.housing_cost_audit"],
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+        )
+        report = json.loads(completed.stdout)
+        self.assertEqual(report["housing_profile_year"], 2020)
+        self.assertEqual(report["housing_holdout_year"], 2024)
+        self.assertEqual(report["price_paired_cells"], 18)
+        self.assertEqual(report["cost_profile_holdout_2024"]["metrics"]["rent"]["coverage"], [9, 9])
+        self.assertAlmostEqual(report["price_paired_mape"]["stratified"], 13.73432, places=4)
+        self.assertEqual(len(report["modeled_joint_costs_2024"]), 36)
+        self.assertTrue(
+            all(not row["observed_joint"] for row in report["modeled_joint_costs_2024"])
+        )
+        one_child = report["room_audit_tsek_per_unit"]["SBMB1"]
+        self.assertEqual(one_child["observed_room"], 240.0)
+        self.assertAlmostEqual(one_child["original_room"], 294.3, delta=0.1)
+        self.assertAlmostEqual(one_child["correct_scale_fixed_cost_room"], 234.3, delta=0.1)
+        self.assertAlmostEqual(one_child["correct_scale_and_cost_room"], 235.1, delta=0.1)
+        for mode in ("stratified_endogenous_paths", "stratified_observed_price_paths"):
+            for paths in report[mode].values():
+                self.assertEqual(list(paths), ["0", "1", "2", "3", "4", "5", "6+"])
+                self.assertTrue(all(len(path["yearly"]) == 15 for path in paths.values()))
+
     def test_command_compares_frozen_published_swedish_2024_cells(self) -> None:
         # @spec SPEC-034#REQ-003 @adr ADR-011#DEC-003
         completed = subprocess.run(
@@ -104,6 +133,17 @@ class SocioeconomicReferenceTests(unittest.TestCase):
         )
         self.assertEqual(
             report["budget_diagnostic_2024"]["SBMB3+"]["room"]["observed_tsek_per_unit"], 182.4
+        )
+        # @spec SPEC-037#REQ-001 @adr ADR-014#DEC-001
+        self.assertAlmostEqual(
+            report["budget_diagnostic_2024"]["SBMB1"]["room"]["simulated_tsek_per_unit"],
+            234.3,
+            delta=0.1,
+        )
+        self.assertAlmostEqual(
+            report["legacy_budget_diagnostic_2024"]["SBMB1"]["room"]["simulated_tsek_per_unit"],
+            294.3,
+            delta=0.1,
         )
         self.assertEqual(
             report["mortgage_diagnostic_2024"]["observed_median_mortgage_sek"], 1_865_000

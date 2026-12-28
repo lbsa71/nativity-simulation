@@ -9,6 +9,7 @@
 - [Forskningsplan för Nativity](forskningsplan.md)
 - [Årsvis individ- och hushållsmodell med svenska källor och validering](individmodell.md)
 - [Hushållens sparande, prislistor och kört bostadsprisprov](hushallssparande-bostadspriser.md)
+- [Konsumentverkets referensbudgetar och källfiler 2024–2027](konsumentverkets-referensbudget.md)
 - [Kört syntetiskt nollprov för dejtingappar och barnönskan](dejtingapp-nollprov.md)
 - [Svensk befolkningsbalans · körd källkontroll](scb-befolkningsbalans.md)
 - [Historisk återspelning från 1966 · körda etapper bakåt](historisk-aterspelning.md)

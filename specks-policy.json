@@ -15,7 +15,7 @@
       "path": "tests/integration/test_socioeconomic_reference.py",
       "role": "non-unit",
       "reason": "Runs the real validation commands and reads the committed Swedish reference files.",
-      "provenance": "PLAN-034, PLAN-035 and PLAN-036 held-out Swedish aggregate checks."
+      "provenance": "PLAN-034, PLAN-035, PLAN-036 and PLAN-037 held-out Swedish aggregate checks."
     },
     {
       "path": "docs/scb-age-sex-1965-1967.csv",
@@ -39,6 +39,16 @@
     },
     {
       "path": "docs/scb-savings-market-reference.csv",
+      "role": "config",
+      "trace": true
+    },
+    {
+      "path": "docs/scb-housing-costs-2020-2024.csv",
+      "role": "config",
+      "trace": true
+    },
+    {
+      "path": "docs/konsumentverket-hushallskostnader-2024-2027.csv",
       "role": "config",
       "trace": true
     }

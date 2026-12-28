@@ -5,7 +5,7 @@ sha256: 2affdf8f68627c8a0eaadbf03c65407c795289b9d9b9706fe76b063cf2a65603
 ---
 # SPEC-037 Audit housing costs and disposable budget room
 
-Status: ready
+Status: active
 
 ## REQ-001 Audit the budget measure
 

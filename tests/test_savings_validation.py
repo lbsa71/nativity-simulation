@@ -286,7 +286,7 @@ class SavingsValidationTests(unittest.TestCase):
             (3, 425.0, 390.0),
             (5, 280.0, 185.0),
         ]
-        city = replace(city, budget_cells=data_cells)
+        city = replace(city, scb_budget_cells=data_cells)
         output = json.loads(json.dumps(_budget_comparison(data, {"0180": city})))
         tail = output["SBMB3+"]
         self.assertEqual(tail["synthetic_persons"], 12)
