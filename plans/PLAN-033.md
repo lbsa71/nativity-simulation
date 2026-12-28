@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -67,3 +67,5 @@ Decision: Validate the full set of printed source row keys, including zero count
 Question: FAIL: tests FAIL SPEC-033#REQ-001 / ADR-010#DEC-001 lack local authority at tests/test_historical_archive.py:HistoricalArchiveTests.run_command: this shared fixture constructs the archive, register, and sex/national controls used by REQ-001 tests (including missing archive counts and published-row validation), but is cited only to REQ-002 and REQ-003. Concrete counterexample: changing its 1965 archive opening rows or its REQ-001 control construction can invalidate the opening-stock/control evidence while remaining outside its stated governing mapping.
 
 Decision: The shared command fixture and its independent archived count construction now cite REQ-001 and DEC-001 locally.
+
+Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::test_missing_transfer_count_is_an_input_error covers only a blank register count; it does not demonstrate that missing register identity/bound fields (year, sex, direction, age_start, age_end) stop the check as required by “Treat missing fields ... as input errors.” Counterexample: an implementation accepting `1967,1,registry_in,,8,0` (or a blank direction) while rejecting blank count remains green. SPEC-033#REQ-002: tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls demonstrates an uncovered group reported with zero transfers after a reconciled fixture, but no test exercises the required boundary that an uncovered span may be reported as zero only once published transfers reconcile with the closed control. Counterexample: an implementation always emits an uncovered zero-transfer group despite unreconciled published transfers remains green.
