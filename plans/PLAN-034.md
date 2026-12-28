@@ -1,6 +1,6 @@
 # PLAN-034 First annual socioeconomic household model
 
-Status: blocked
+Status: done
 Lane: Individual and household histories
 Milestone: Swedish 2024 accounts and first holdout
 Implements: SPEC-034#REQ-001, SPEC-034#REQ-002, SPEC-034#REQ-003
@@ -35,3 +35,5 @@ Question: FAIL: tests FAIL SPEC-034#REQ-001: tests/test_household_economy.py::Ho
 Decision: The opening and dated-change paths are tested for work intensities below and above the allowed range and incompatible payroll states. The no-leave year reconciles each adult month, each household month and annual scheduled and paid wages. The CSV test perturbs each row identity field including series and measure. All 61 unit tests and static gates pass.
 
 Question: FAIL: tests FAIL @spec SPEC-034#REQ-001 / @adr ADR-011#DEC-001: tests/test_household_economy.py::HouseholdEconomyTests.test_partial_changes_and_calendar_month_pay and ::test_payroll_is_attributed_to_each_adult_through_employment_changes never assert closing enrollment or full-time salary. Counterexample: monthly records and payroll are correct, but closing.enrolled is always False and closing.full_time_monthly_sek remains the opening value; all shown assertions pass despite violating the required end-of-year state. @spec SPEC-034#REQ-003 / @adr ADR-011#DEC-003: tests/test_socioeconomic_validation.py::SocioeconomicValidationTests.test_command_reports_both_sources_and_the_separate_policy_example checks per-cell employment errors but not a serialized per-cell education signed error. Counterexample: the command emits employment_errors_pp and aggregate education_mae_pp while omitting each cell's education error; the tests pass although cell-level signed errors for the education comparison are not reported. The same test also fixes an undocumented JSON schema (for example bas_cells and public_rule_check_sek); neither scoped requirement nor ADR mandates those keys or JSON output, so those assertions lack local authority. REQ-002 has representative, cited coverage of payroll identities, benefit rules, transfers, child-cost separation, simultaneous arrivals, and unknown food totals.
+
+Decision: The specification and ADR now name the existing JSON report interface. Full closing states are asserted for employed and unemployed adults. The command fixture exercises positive, negative and zero signed education errors using a changed population with unchanged employment rate. All 61 unit tests and static gates pass.
