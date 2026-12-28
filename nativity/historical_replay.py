@@ -81,6 +81,7 @@ class Report:
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
 # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
 def _count(value: str | None, field: str) -> int:
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     if value is None or not value.isascii() or not value.isdecimal():
         raise ValueError(f"Expected a nonnegative integer for {field}")
     return int(value)
@@ -89,6 +90,7 @@ def _count(value: str | None, field: str) -> int:
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
 # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
 def _flows(row: dict[str, str]) -> Flow | None:
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     if all(row.get(field) == "" for field in FLOW_FIELDS):
         return None
     births, deaths, immigration, emigration = (
@@ -98,10 +100,12 @@ def _flows(row: dict[str, str]) -> Flow | None:
 
 
 # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+# @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
 def _read_rows(stream: TextIO, fields: tuple[str, ...]) -> Iterator[dict[str, str]]:
     reader = csv.DictReader(stream)
     headings = reader.fieldnames or ()
     missing = [field for field in fields if field not in headings]
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     if missing:
         raise ValueError(f"Missing required CSV columns: {', '.join(missing)}")
     return reader
@@ -117,9 +121,11 @@ def read_age_series(stream: TextIO) -> dict[int, AgeTable]:
         year = _count(row.get("year"), "year")
         label = row.get("age") or ""
         sex = row.get("sex")
+        # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
         if sex is None or sex not in SEXES:
             raise ValueError(f"Unknown sex code in {year}: {sex}")
         key = (sex, _count(label.removesuffix("+"), "age"))
+        # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
         if key in tables[year]:
             raise ValueError(f"Duplicate age and sex cell in {year}: {key}")
         if label.endswith("+"):
@@ -130,6 +136,7 @@ def read_age_series(stream: TextIO) -> dict[int, AgeTable]:
     for year, cells in tables.items():
         open_age = max(age for _, age in cells)
         expected = {(sex, age) for sex in SEXES for age in range(open_age + 1)}
+        # @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-001 @adr ADR-010#DEC-003
         if (
             open_age < 1
             or cells.keys() != expected
@@ -175,6 +182,7 @@ def _closing_flows(
     net: Counter[Group] = Counter()
     totals = dict.fromkeys(FLOW_FIELDS, 0)
     for (sex, age), cell in table.cells.items():
+        # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
         if cell.flows is None:
             raise ValueError(f"Missing flow counts in {year} for sex {sex}, age {age}")
         if age != 0 and cell.flows[0] != 0:

@@ -398,6 +398,15 @@ class HistoricalArchiveTests(unittest.TestCase):
                 self.assertEqual(failure.exception.code, 2)
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    def test_command_rejects_a_missing_archive_population_header(self) -> None:
+        header = "year,sex,age,population,births,deaths,immigration,emigration"
+        with patch("sys.stderr", new_callable=StringIO) as stderr:
+            with self.assertRaises(SystemExit) as failure:
+                self.run_command(archive_replacement=(header, header.replace("population,", "")))
+        self.assertEqual(failure.exception.code, 2)
+        self.assertIn("Missing required CSV columns: population", stderr.getvalue())
+
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
     def run_command(
         self,
