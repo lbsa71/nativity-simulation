@@ -5,7 +5,7 @@ sha256: 3892feda2b1bab52002dac2399c4f66fbe78687d43a24c02c1a9ed54447a13ad
 ---
 # SPEC-036 Household saving and housing-market experiments
 
-Status: ready
+Status: active
 
 ## REQ-001 Multiyear savings ledger
 
