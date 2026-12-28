@@ -12,6 +12,8 @@ The age CSV keys `year`, `sex` and `age` identify the stock `population` and flo
 
 Use the common age and sex reader to enforce complete stock and flow cells for the archived years. In `scb-age-sex-1965-1967.csv`, require the four gross-flow fields to be blank on the 1965 opening rows and present on every 1966 and 1967 row.
 
+Exercise missing stock values at the 1965 opening and both later closes. Validate the register reader against the full published range, including the 1967 direction-specific bounds.
+
 [ADR-010#DEC-001](../adrs/ADR-010.md#dec-001-check-each-archived-series)
 
 ## REQ-002 Preserve the resolution of register transfers

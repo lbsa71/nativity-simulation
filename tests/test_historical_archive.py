@@ -88,6 +88,26 @@ class HistoricalArchiveTests(unittest.TestCase):
                 self.assertEqual(failure.exception.code, 2)
                 self.assertIn("published register rows", stderr.getvalue())
 
+    # @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-002 @adr ADR-010#DEC-001 @adr ADR-010#DEC-002
+    def test_register_reader_checks_the_full_published_range_and_keeps_each_bound(self) -> None:
+        rows = ["year,sex,direction,age_start,age_end,count"]
+        for year, sex, direction, start in product(
+            (1966, 1967), SEXES, ("registry_in", "registry_out"), range(0, 90, 5)
+        ):
+            end = 8 if (year, direction, start) == (1967, "registry_in", 5) else start + 4
+            rows.append(f"{year},{sex},{direction},{start},{end},0")
+        observed = read_transfers(StringIO("\n".join(rows)))
+        self.assertEqual(sum(map(len, observed.values())), 144)
+        for sex in SEXES:
+            groups = observed[1967, sex]
+            self.assertIn(Transfer(5, 8, "registry_in", 0), groups)
+            self.assertNotIn(Transfer(5, 9, "registry_in", 0), groups)
+            self.assertIn(Transfer(5, 9, "registry_out", 0), groups)
+        missing = rows.copy()
+        missing.remove("1966,2,registry_in,80,84,0")
+        with self.assertRaisesRegex(ValueError, "published register rows"):
+            read_transfers(StringIO("\n".join(missing)))
+
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     def test_control_reader_requires_every_count(self) -> None:
         for field, by_sex in product(CONTROL_FIELDS, (False, True)):
@@ -248,6 +268,20 @@ class HistoricalArchiveTests(unittest.TestCase):
             join_series(archive, later)
 
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
+    def test_join_checks_equal_stock_by_age_for_each_sex(self) -> None:
+        stock = {
+            (sex, age): Observation(count, None)
+            for sex in SEXES
+            for age, count in ((0, 10), (1, 9))
+        }
+        archive = dict.fromkeys((1965, 1966, 1967), AgeTable(1, stock))
+        for sex in SEXES:
+            with self.subTest(sex=sex):
+                swapped = stock | {(sex, 0): Observation(9, None), (sex, 1): Observation(10, None)}
+                with self.assertRaisesRegex(ValueError, "1967 stock cells differ"):
+                    join_series(archive, {1967: AgeTable(1, swapped)})
+
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     def test_command_reports_all_completed_trajectories_and_residuals(self) -> None:
         status, content = self.run_command()
         self.assertEqual(status, 0)
@@ -324,6 +358,17 @@ class HistoricalArchiveTests(unittest.TestCase):
                         self.run_command(archive_replacement=(",".join(counts), ",".join(row)))
                 self.assertEqual(failure.exception.code, 2)
                 self.assertIn(field, stderr.getvalue())
+
+        for year, stock, replacement in (
+            (1965, "1965,1,0,5,,,,", "1965,1,0,,,,,"),
+            (1967, "1967,1,0,2,3,0,0,0", "1967,1,0,,3,0,0,0"),
+        ):
+            with self.subTest(blank_population_year=year):
+                with patch("sys.stderr", new_callable=StringIO) as stderr:
+                    with self.assertRaises(SystemExit) as failure:
+                        self.run_command(archive_replacement=(stock, replacement))
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("population", stderr.getvalue())
 
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     def test_original_command_retains_its_default_1968_entry_point(self) -> None:
