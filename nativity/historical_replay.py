@@ -292,6 +292,7 @@ def main() -> int:
         parser.error(str(error))
     print(json.dumps(asdict(result), indent=2))
     # @spec SPEC-031#REQ-002 @adr ADR-009#DEC-002
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     return int(result.stopped is not None)
 
 

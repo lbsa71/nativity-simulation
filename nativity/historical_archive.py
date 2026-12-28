@@ -293,8 +293,10 @@ def main() -> int:
         extended = replay(ages, national, 1966, 1999)
         comparable = replay(ages, national, 1967, 1999)
         control = replay(ages, national, 1968, 1999)
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     except (OSError, KeyError, ValueError) as error:
         parser.error(str(error))
+    # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
     print(
         json.dumps(
             {
@@ -309,6 +311,7 @@ def main() -> int:
             indent=2,
         )
     )
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     return int(any(report.stopped is not None for report in (extended, comparable, control)))
 
 
