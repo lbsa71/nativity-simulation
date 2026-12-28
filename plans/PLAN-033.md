@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -113,3 +113,5 @@ Question: FAIL: tests FAIL SPEC-033#REQ-001 (@adr ADR-010#DEC-001) requires comp
 Decision: Blank archive stock and flows are tested for finite-age and open-age cells, both sexes, both replay years, and stock-only 1965. Populated 1965 flows are challenged at both zero and nonzero counts. All 46 tests pass.
 
 Question: FAIL: tests FAIL SPEC-033#REQ-001 requires distinct disagreements for each archived stock and gross flow in both replay years. `tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls` perturbs controls, while `test_command_rejects_a_blank_required_archive_count` tests blanks only; neither mutates a populated 1966 or 1967 archive stock/flow cell against unchanged controls. Counterexample: change the 1966 sex-1 age-0 archive `births` from 3 to 4 (or its `population` from 2 to 3) while retaining the closed controls; the check must stop, but this suite would not detect an implementation that validates controls without comparing those archive values. The same uncovered case exists for 1967.
+
+Decision: Every populated archived stock and gross-flow field is now perturbed against unchanged controls, independently of the blank-input cases, across both years, sexes and age group types. All 46 tests pass.
