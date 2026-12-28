@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -93,3 +93,5 @@ Decision: Mutate the actual register inflow and outflow rows in both years with 
 Question: FAIL: tests FAIL SPEC-033#REQ-001 is not fully demonstrated. In tests/test_historical_archive.py::HistoricalArchiveTests.test_command_rejects_flow_counts_in_the_archive_opening_stock, the sole 1965 failure fixture populates all four flow columns; it does not independently prove each 1965 flow must be blank. Counterexample: an implementation that rejects a nonblank 1965 births field but silently accepts `1965,1,0,5,,1,,` passes this test while violating the requirement that all four fields be blank. Also, tests/test_historical_archive.py::HistoricalArchiveTests.test_ages_and_adjusts_both_years_against_separate_controls perturbs transfer rows only for sex 1 in its `unreconciled_direction` loop. Counterexample: a checker that reconciles `registry_in` and `registry_out` only for sex 1 accepts a changed 1967 sex-2 `registry_out` count despite SPEC-033#REQ-001 requiring each direction to be verified by year and sex.
 
 Decision: Each individual opening flow and all eight actual year-sex transfer directions are now exercised. All 43 tests pass.
+
+Question: FAIL: tests FAIL @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001: tests/test_historical_archive.py::test_command_rejects_a_blank_required_archive_count tests only a 1966 row; an implementation that accepts a blank 1965 opening `population` while rejecting later blanks passes, despite required complete archived stock cells. tests/test_historical_archive.py::test_command_rejects_missing_duplicate_and_unprinted_zero_register_rows patches the published bounds to only `(0,0)`; an implementation that validates only that key and omits actual published age groups passes. @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002: tests/test_historical_archive.py::test_compares_at_common_bounds_and_retains_published_bounds constructs `Transfer` objects directly, so a `read_transfers` implementation that rewrites CSV inflow `5–8` to `5–9` passes while violating preservation of printed bounds. @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003: tests/test_historical_archive.py::test_join_preserves_archived_flows_and_checks_cells supplies only sex `1`; an implementation that compares 1967 archive/later stock only for sex `1` passes although a mismatching sex `2` stock cell must reject the join.
