@@ -346,11 +346,10 @@ class HistoricalArchiveTests(unittest.TestCase):
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     def test_command_rejects_a_blank_required_archive_count(self) -> None:
-        counts = "1966,1,0,2,3,0,0,0".split(",")
-        for column, field in enumerate(
-            ("population", "births", "deaths", "immigration", "emigration"), 3
-        ):
-            with self.subTest(field=field):
+        fields = enumerate(("population", "births", "deaths", "immigration", "emigration"), 3)
+        for year, sex, (column, field) in product((1966, 1967), SEXES, fields):
+            counts = [str(year), sex, "0", "2", "3", "0", "0", "0"]
+            with self.subTest(year=year, sex=sex, field=field):
                 row = counts.copy()
                 row[column] = ""
                 with patch("sys.stderr", new_callable=StringIO) as stderr:
@@ -361,7 +360,7 @@ class HistoricalArchiveTests(unittest.TestCase):
 
         for year, stock, replacement in (
             (1965, "1965,1,0,5,,,,", "1965,1,0,,,,,"),
-            (1967, "1967,1,0,2,3,0,0,0", "1967,1,0,,3,0,0,0"),
+            (1965, "1965,2,0,5,,,,", "1965,2,0,,,,,"),
         ):
             with self.subTest(blank_population_year=year):
                 with patch("sys.stderr", new_callable=StringIO) as stderr:
@@ -369,6 +368,19 @@ class HistoricalArchiveTests(unittest.TestCase):
                         self.run_command(archive_replacement=(stock, replacement))
                 self.assertEqual(failure.exception.code, 2)
                 self.assertIn("population", stderr.getvalue())
+
+        for year, sex in product((1966, 1967), SEXES):
+            with self.subTest(all_flow_fields_blank=year, sex=sex):
+                with patch("sys.stderr", new_callable=StringIO) as stderr:
+                    with self.assertRaises(SystemExit) as failure:
+                        self.run_command(
+                            archive_replacement=(
+                                f"{year},{sex},0,2,3,0,0,0",
+                                f"{year},{sex},0,2,,,,",
+                            )
+                        )
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("Missing flow counts", stderr.getvalue())
 
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     def test_original_command_retains_its_default_1968_entry_point(self) -> None:
