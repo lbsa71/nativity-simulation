@@ -1,6 +1,6 @@
 # PLAN-035 Swedish housing-price reference
 
-Status: blocked
+Status: done
 Lane: Household budgets and local housing markets
 Milestone: Freeze and compare transaction prices
 Implements: SPEC-035#REQ-001
@@ -14,3 +14,5 @@ Controller verification: focused tests failed before implementation. Then 64 uni
 Changed files: ["nativity/housing_price_benchmark.py","tests/test_housing_price_benchmark.py","docs/scb-small-house-price-2015-2025.csv","docs/scb-small-house-price-2015-2025.csv.specks.json"]
 
 Question: FAIL: tests FAIL SPEC-035#REQ-001 (from FR-001; ADR-012#DEC-001) is not meaningfully demonstrated in full. In tests/test_housing_price_benchmark.py:HousingPriceBenchmarkTests.test_growth_uses_training_only_and_errors_are_signed (line 8), no assertion covers signed growth error: an implementation returning the negated growth_error still passes. No test covers separate, equally weighted absolute-error averages for level and growth; an implementation omitting aggregates passes. No test exercises output that keeps observations, forecast origin, geography, periods, and index units visible; a report omitting all of those passes. In tests/test_housing_price_benchmark.py:HousingPriceBenchmarkTests.test_reader_rejects_bad_cells_and_requires_complete_region_years (line 25), arbitrary region codes 0010/0020/0030 are accepted without evidence they map to Stockholm, Göteborg, and Malmö; an extract for three unrelated regions passes. Finally, no supplied evidence demonstrates ADR-012#DEC-001's separate real-source verification of the committed SCB extract; replacing the committed extract with incorrect published cells would leave both in-memory unit tests passing.
+
+Decision: The unit tests verify signed growth errors, every report group and all four unweighted aggregates against independent calculations. The separate non-unit command test checks all 18 published holdout indices and both observed benchmark errors. Both suites and static gates pass.
