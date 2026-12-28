@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: done
+Status: blocked
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -33,3 +33,5 @@ Decision: The tests provide each gross-flow field explicitly with an empty value
 Question: FAIL: tests FAIL SPEC-031#REQ-001 is not meaningfully covered for omitted CSV fields or blank replay-row codes: tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_duplicate_and_missing_cells_and_flow_values only truncates a final row/cell, not a required header; an otherwise valid CSV lacking the `emigration` header can be accepted while all tests pass. tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_blank_opening_stock_fields only blanks codes in an opening-stock row; `2002,,3+,36,0,0,0,0` is an untested blank required replay-row code. Additionally, tests/test_historical_replay.py::HistoricalReplayTests.test_module_writes_the_report_on_both_exit_paths is cited only to SPEC-031#REQ-003 and ADR-009#DEC-002, but its `open_age`, `one_year`, and `stopped` assertions govern SPEC-031#REQ-001/ADR-009#DEC-001 and SPEC-031#REQ-002/ADR-009#DEC-001/DEC-002; the local authority is missing for those distinct asserted behaviors.
 
 Decision: The readers now validate every required header before parsing data. A test removing each heading failed before this change and passes now for both CSV inputs. Blank-code tests cover both opening and later rows. The module-dispatch test includes the citations for all three requirements. All 27 unit tests, static checks and the main historical run pass.
+
+Question: FAIL: tests FAIL SPEC-031#REQ-001 requires exercising omitted row fields distinctly from present blank fields. tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_duplicate_and_missing_cells_and_flow_values uses complete[-1][:-1], which turns the final field into an empty CSV field (a trailing comma) rather than omitting it; test_rejects_present_but_blank_required_flow_cells likewise covers blanks only. No test supplies a seven-column replay row such as `2002,2,3+,36,0,0,0` with the emigration field omitted, so an implementation accepting omitted required fields while rejecting blank present fields would pass.
