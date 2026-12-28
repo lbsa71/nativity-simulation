@@ -214,7 +214,7 @@ class HistoricalArchiveTests(unittest.TestCase):
             )
 
         # @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002
-        for direction in ("registry_in", "registry_out"):
+        for direction, year in product(("registry_in", "registry_out"), (1966, 1967)):
             altered_rows = [
                 Transfer(
                     row.age_start,
@@ -222,15 +222,15 @@ class HistoricalArchiveTests(unittest.TestCase):
                     row.direction,
                     row.count + (row.direction == direction),
                 )
-                for row in transfers[1966, "1"]
+                for row in transfers[year, "1"]
             ]
-            with self.subTest(unreconciled_direction=direction):
+            with self.subTest(unreconciled_direction=direction, year=year):
                 with patch("nativity.historical_archive.compare_groups") as compare:
-                    with self.assertRaisesRegex(ValueError, f"1966 sex 1.*{direction}"):
+                    with self.assertRaisesRegex(ValueError, f"{year} sex 1.*{direction}"):
                         audit_archive(
-                            archive, transfers | {(1966, "1"): altered_rows}, by_sex, national
+                            archive, transfers | {(year, "1"): altered_rows}, by_sex, national
                         )
-                compare.assert_not_called()
+                self.assertEqual(compare.call_count, 2 * (year - 1966))
 
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     def test_join_preserves_archived_flows_and_checks_cells(self) -> None:
