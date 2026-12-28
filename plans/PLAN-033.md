@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -117,3 +117,5 @@ Question: FAIL: tests FAIL SPEC-033#REQ-001 requires distinct disagreements for 
 Decision: Every populated archived stock and gross-flow field is now perturbed against unchanged controls, independently of the blank-input cases, across both years, sexes and age group types. All 46 tests pass.
 
 Question: FAIL: contract FAIL SPEC-033#REQ-003 requires preserving the existing 1968 entry point, but nativity/historical_replay.py `main()` (`--start-year`, default 1968) and its `__main__` branch cite only SPEC-031/ADR-009, with no local SPEC-033#REQ-003 or ADR-010#DEC-003 authority. Counterexample: changing that default to 1969 would violate the selected promise while all citations at the affected command-entry branches remain satisfied.
+
+Decision: Cited the existing command dispatcher and its default 1968 argument locally to the requirement preserving that entry point. Runtime behavior is unchanged.
