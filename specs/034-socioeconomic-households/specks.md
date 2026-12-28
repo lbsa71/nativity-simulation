@@ -1,7 +1,7 @@
 ---
 specks: 1
 import: ./spec.md
-sha256: cb6471e22ebff173672bb7c720fec1bfeff0d5767560520fb36f55cdb55609ff
+sha256: 0a5b7fc2c39cdd879fd38802f8aae77e732a6f574a45c8a7ff84b732d1dc353f
 ---
 # SPEC-034 Annual socioeconomic histories and household accounts
 
