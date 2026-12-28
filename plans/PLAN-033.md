@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -115,3 +115,5 @@ Decision: Blank archive stock and flows are tested for finite-age and open-age c
 Question: FAIL: tests FAIL SPEC-033#REQ-001 requires distinct disagreements for each archived stock and gross flow in both replay years. `tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls` perturbs controls, while `test_command_rejects_a_blank_required_archive_count` tests blanks only; neither mutates a populated 1966 or 1967 archive stock/flow cell against unchanged controls. Counterexample: change the 1966 sex-1 age-0 archive `births` from 3 to 4 (or its `population` from 2 to 3) while retaining the closed controls; the check must stop, but this suite would not detect an implementation that validates controls without comparing those archive values. The same uncovered case exists for 1967.
 
 Decision: Every populated archived stock and gross-flow field is now perturbed against unchanged controls, independently of the blank-input cases, across both years, sexes and age group types. All 46 tests pass.
+
+Question: FAIL: contract FAIL SPEC-033#REQ-003 requires preserving the existing 1968 entry point, but nativity/historical_replay.py `main()` (`--start-year`, default 1968) and its `__main__` branch cite only SPEC-031/ADR-009, with no local SPEC-033#REQ-003 or ADR-010#DEC-003 authority. Counterexample: changing that default to 1969 would violate the selected promise while all citations at the affected command-entry branches remain satisfied.
