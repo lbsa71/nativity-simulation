@@ -5,7 +5,7 @@ sha256: f21fb115e34b09e26f506757854b1f67baf5d9c14375bae120ff054ed65d6746
 ---
 # SPEC-031 Historical demographic replay
 
-Status: ready
+Status: active
 
 ## REQ-001 Harmonize the observation window
 

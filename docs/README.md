@@ -8,6 +8,7 @@
 - [Forskningsplan för Nativity](forskningsplan.md)
 - [Kört syntetiskt nollprov för dejtingappar och barnönskan](dejtingapp-nollprov.md)
 - [Svensk befolkningsbalans · körd källkontroll](scb-befolkningsbalans.md)
+- [Historisk återspelning från 1968 · körda etapper bakåt](historisk-aterspelning.md)
 
 Use one Markdown record per ID. Keep capabilities in flat SPEC-NNN.md files or numbered folders with specks.md. Keep independent PLAN-NNN.md records under plans/. Link requirement and decision sections in both directions.
 Use @spec and @adr with section identifiers in source and tests, or adjacent PATH.specks.json mappings with spec and adr arrays. Only numeric SPEC-NNN#REQ-NNN and ADR-NNN#DEC-NNN identifiers resolve. Map older names to numbered sections and preserve the original source. Review roles in specks-policy.json. Only supervisors may grant permanent file or directory exemptions with reason and provenance.
