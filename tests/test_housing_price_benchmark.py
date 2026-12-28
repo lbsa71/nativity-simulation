@@ -45,6 +45,9 @@ class HousingPriceBenchmarkTests(unittest.TestCase):
         for value, error in cases:
             with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
                 read_prices(StringIO(value))
+        for invalid_index in ("NaN", "inf", "-12", "missing", ""):
+            with self.subTest(invalid_index=invalid_index), self.assertRaises(ValueError):
+                read_prices(StringIO(data.replace("0010,2025,100", f"0010,2025,{invalid_index}")))
 
     def test_report_contains_observations_and_unweighted_errors_for_both_references(self) -> None:
         # @spec SPEC-035#REQ-001 @adr ADR-012#DEC-001
@@ -73,6 +76,18 @@ class HousingPriceBenchmarkTests(unittest.TestCase):
             self.assertEqual(
                 [row["year"] for row in published["comparisons"]], list(range(2020, 2026))
             )
+            for offset, row in enumerate(published["comparisons"], 1):
+                observed = values[4 + offset]
+                growth_prediction = 320 * 2 ** (offset / 4)
+                self.assertEqual(row["level_forecast"], 320)
+                self.assertAlmostEqual(row["growth_forecast"], growth_prediction)
+                self.assertEqual(row["level_error"], 320 - observed)
+                self.assertAlmostEqual(row["growth_error"], growth_prediction - observed)
+                self.assertAlmostEqual(row["level_error_pct"], 100 * (320 - observed) / observed)
+                self.assertAlmostEqual(
+                    row["growth_error_pct"],
+                    100 * (growth_prediction - observed) / observed,
+                )
         level, growth, level_pct, growth_pct = [], [], [], []
         for values in series.values():
             for offset, observed in enumerate(values[5:], 1):
