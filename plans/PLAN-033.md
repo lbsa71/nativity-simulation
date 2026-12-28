@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -65,3 +65,5 @@ Question: FAIL: contract FAIL SPEC-033#REQ-001 requires missing values to stop t
 Decision: Validate the full set of printed source row keys, including zero counts. Unit tests reject omissions, duplicates and unexpected ages without relying on altered sums. Governing requirements name each frozen CSV column. All 41 unit tests and static gates pass.
 
 Question: FAIL: tests FAIL SPEC-033#REQ-001 / ADR-010#DEC-001 lack local authority at tests/test_historical_archive.py:HistoricalArchiveTests.run_command: this shared fixture constructs the archive, register, and sex/national controls used by REQ-001 tests (including missing archive counts and published-row validation), but is cited only to REQ-002 and REQ-003. Concrete counterexample: changing its 1965 archive opening rows or its REQ-001 control construction can invalidate the opening-stock/control evidence while remaining outside its stated governing mapping.
+
+Decision: The shared command fixture and its independent archived count construction now cite REQ-001 and DEC-001 locally.
