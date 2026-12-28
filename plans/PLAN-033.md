@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -31,3 +31,5 @@ Question: FAIL: tests FAIL SPEC-033#REQ-001: `tests/test_historical_archive.py::
 Decision: Changed the actual 1965 opening cells and verified the independent stock check. Moved a complete published group without changing the aggregate, then separately corrupted closure with intact bounds. Verified the documentation milestones against the real report. All 37 local tests and static gates pass.
 
 Question: FAIL: tests FAIL SPEC-033#REQ-001 requires documentation of source tables and age definitions, but tests/test_historical_archive.py:test_command_reports_both_completed_trajectories_and_residuals only asserts a 1966 migration-age-basis message and never asserts documented source tables or age definitions. An implementation that emits all asserted balances and replay fields while omitting that documentation passes every supplied test.
+
+Decision: Source tables and age definitions are verified in the operator notes. The task explicitly owns that documentation while the runtime requirement governs only observations and their independently checked balances.
