@@ -10,6 +10,8 @@ Deliver a replay command, two frozen SCB inputs, and Swedish notes for the three
 
 Controller verification: focused suite failed before implementation, then unit and static checks passed. Three fixtures ran successfully and the 100+ countercheck stopped as expected.
 
+Review follow-up. Verify the complete aged cell map, reject blanks in each required stock field, and assert both annual comparison metrics and source differences in the command's later-year report.
+
 Changed files: ["nativity/historical_replay.py","tests/test_historical_replay.py"]
 
 Question: specs/SPEC-032.md: SPEC-032#REQ-001 needs a decision reference.
