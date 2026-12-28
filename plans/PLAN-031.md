@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: done
+Status: blocked
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -39,3 +39,5 @@ Decision: The readers now validate every required header before parsing data. A 
 Question: FAIL: tests FAIL SPEC-031#REQ-001 requires exercising omitted row fields distinctly from present blank fields. tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_duplicate_and_missing_cells_and_flow_values uses complete[-1][:-1], which turns the final field into an empty CSV field (a trailing comma) rather than omitting it; test_rejects_present_but_blank_required_flow_cells likewise covers blanks only. No test supplies a seven-column replay row such as `2002,2,3+,36,0,0,0` with the emigration field omitted, so an implementation accepting omitted required fields while rejecting blank present fields would pass.
 
 Decision: The omitted-field test now removes the delimiter as well as the value, so DictReader yields None for emigration. A mutation defaulting actual omitted fields to zero fails the test. Present blank fields and missing headers remain covered independently. The 27 unit tests and static checks pass.
+
+Question: FAIL: contract FAIL SPEC-031#REQ-002: nativity/historical_replay.py `_net` defines the consequential flow application signs (`births - deaths + immigration - emigration`) but cites only @adr ADR-009#DEC-002; the governing aging/flow-application authority ADR-009#DEC-001 is missing. Counterexample: reversing emigration’s sign would change every implied cell while the local citations would still appear valid.
