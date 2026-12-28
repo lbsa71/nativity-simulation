@@ -50,12 +50,14 @@ class SocioeconomicValidationTests(unittest.TestCase):
         counts = {2022: 50, 2023: 52, 2024: 55}
         groups = ("compulsory", "upper_secondary", "tertiary", "unknown")
         for year, sex, group in product(counts, ("1", "2"), groups):
-            employed = counts[year]
+            population, employed = 100, counts[year]
             if (sex, group) == ("2", "unknown"):
                 employed = {2022: 57, 2023: 54, 2024: 51}[year]
+            if (year, sex, group) == (2024, "1", "tertiary"):
+                population, employed = 80, 44
             rows.extend(
                 (
-                    f"bas_december,{year},{sex},{group},population,100",
+                    f"bas_december,{year},{sex},{group},population,{population}",
                     f"bas_december,{year},{sex},{group},employed,{employed}",
                 )
             )
@@ -76,7 +78,7 @@ class SocioeconomicValidationTests(unittest.TestCase):
         self.assertEqual(len(report["bas_cells"]), 8)
         first = report["bas_cells"][0]
         self.assertEqual(first["holdout"]["population"], 100)
-        self.assertEqual(first["holdout"]["sex_population"], 400)
+        self.assertEqual(first["holdout"]["sex_population"], 380)
         self.assertEqual(first["holdout"]["employed"], 55)
         self.assertEqual([row["year"] for row in first["training"]], [2022, 2023])
         self.assertEqual([row["employed"] for row in first["training"]], [50, 52])
@@ -86,6 +88,11 @@ class SocioeconomicValidationTests(unittest.TestCase):
             n_22 = previous["employed"] / previous["population"]
             n_23 = recent["employed"] / recent["population"]
             n_24 = cell["holdout"]["employed"] / cell["holdout"]["population"]
+            holdout = cell["holdout"]
+            education_23 = recent["population"] / recent["sex_population"]
+            education_24 = holdout["population"] / holdout["sex_population"]
+            self.assertEqual(cell["education_prediction"], education_23)
+            self.assertAlmostEqual(cell["education_error_pp"], 100 * (education_23 - education_24))
             for name, exit_rate in (("exit_06", 0.06), ("exit_12", 0.12)):
                 entry = cell["inferred_entry"][name]
                 self.assertGreaterEqual(entry, 0)
@@ -98,7 +105,7 @@ class SocioeconomicValidationTests(unittest.TestCase):
             self.assertAlmostEqual(cell["employment_errors_pp"]["persistence"], (n_23 - n_24) * 100)
         self.assertEqual(first["reproduced_2023_rates"], {"exit_06": 0.52, "exit_12": 0.52})
         self.assertAlmostEqual(report["employment_mae_pp"]["persistence"], 3.0)
-        self.assertEqual(report["education_mae_pp"], 0)
+        self.assertAlmostEqual(report["education_mae_pp"], 0.9868421052631575)
         self.assertEqual(report["wage_mae_sek"], 1000)
         self.assertTrue(all(cell["error_sek"] == -1000 for cell in report["wage_cells"]))
         self.assertEqual(

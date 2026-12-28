@@ -37,8 +37,10 @@ class HouseholdEconomyTests(unittest.TestCase):
         self.assertEqual(june.forgone_wages, 16_000)
         self.assertEqual(june.parental_compensation, Decimal("8032.50"))
         self.assertEqual(june.remaining_gross_loss, Decimal("7967.50"))
-        self.assertEqual(person.closing.fte_percent, 100)
-        self.assertEqual(person.closing.education, Education.TERTIARY)
+        self.assertEqual(
+            person.closing,
+            PersonState(Education.TERTIARY, True, Employment.EMPLOYED, 100, 40_000),
+        )
         self.assertEqual(result.totals.scheduled_pay, 416_000)
         self.assertEqual(result.totals.paid_wages, 400_000)
 
@@ -109,7 +111,11 @@ class HouseholdEconomyTests(unittest.TestCase):
         self.assertEqual(
             [m.paid_wages for m in account.months[:4]], [47_000, 47_000, 49_000, 27_000]
         )
-        self.assertEqual(a.closing.employment, Employment.UNEMPLOYED)
+        self.assertEqual(
+            a.closing,
+            PersonState(Education.TERTIARY, False, Employment.UNEMPLOYED, 0, 0),
+        )
+        self.assertEqual(b.closing, adult_b.opening)
 
     def test_no_leave_reconciles_every_payroll_and_annual_cash_flow(self) -> None:
         # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
