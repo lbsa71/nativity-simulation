@@ -15,3 +15,4 @@ Record decisions in ADR-NNN.md and link the requirements they govern.
 - [ADR-010 Archive age extension and register transfers](ADR-010.md)
 - [ADR-011 First annual household economics slice](ADR-011.md)
 - [ADR-012 Transaction prices as an independent housing benchmark](ADR-012.md)
+- [ADR-013 Annual cash accounting and municipal housing scenarios](ADR-013.md)
