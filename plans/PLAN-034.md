@@ -1,6 +1,6 @@
 # PLAN-034 First annual socioeconomic household model
 
-Status: blocked
+Status: done
 Lane: Individual and household histories
 Milestone: Swedish 2024 accounts and first holdout
 Implements: SPEC-034#REQ-001, SPEC-034#REQ-002, SPEC-034#REQ-003
@@ -23,3 +23,5 @@ Question: FAIL: tests FAIL REQ-001: `tests/test_household_economy.py::HouseholdE
 Decision: The in-memory tests now exercise dated enrolment, employment and wage changes for distinct adults, independent payroll attribution, uncapped daily and fractional-day rounding, monthly and annual budget identities, exact CSV keys, signed errors, retained training rows and feasible entry assumptions across the command report. All 58 unit tests, Ruff, mypy and Specks check pass.
 
 Question: FAIL: tests FAIL SPEC-034#REQ-001: tests/test_household_economy.py::HouseholdEconomyTests.test_invalid_or_ambiguous_events_are_rejected tests an inconsistent StateChange only in month 1; an implementation that validates wage/work-intensity consistency only for the first change would accept StateChange(2, fte_percent=1) on the same unemployed, zero-wage opening state, violating FR-001. SPEC-034#REQ-002: tests/test_household_economy.py::HouseholdEconomyTests.test_simultaneous_child_arrivals_and_household_transfers tests child_transfers only through six eligible children; a seven-child month whose sibling supplement remains SEK 4,240 rather than increasing by the required additional SEK 1,250 is uncovered, contrary to FR-002. SPEC-034#REQ-003: tests/test_socioeconomic_validation.py::HouseholdEconomyTests.test_command_reports_both_sources_and_the_separate_policy_example replaces the reference file with synthetic rows via Path.open, so it cannot demonstrate that the validation command compares the required published Swedish 2024 reference observations; a production reference containing fabricated or stale values would still pass this test.
+
+Decision: The in-memory wage-state check now exercises invalid changes in all twelve months including after a valid prior change, and the allowance progression covers every eligible count through 24. A separate traced non-unit test uses the real committed SCB file, checks all 2024 published cells and verifies the actual command metrics. Both suites and static checks pass.
