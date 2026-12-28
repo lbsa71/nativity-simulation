@@ -121,17 +121,17 @@ class HouseholdEconomyTests(unittest.TestCase):
         # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
         self.assertEqual(income_based_daily_benefit(360_100), 766)
         state = PersonState(Education.TERTIARY, False, Employment.EMPLOYED, 100, 30_000)
-        adult = Adult("a", state, leave=(LeaveMonth(1, 25, Decimal("0.75"), sgi_sek=360_100),))
+        adult = Adult("a", state, leave=(LeaveMonth(1, 25, Decimal("1.125"), sgi_sek=360_000),))
         children = (
             ChildMonth("b", 1, 24, True, extra_direct_cost_sek=60),
             ChildMonth("c", 1, 12, True),
         )
         account = simulate_household_year(2024, (adult,), children)
         january = account.months[0]
-        self.assertEqual(january.parental_compensation, Decimal("574.50"))
-        self.assertEqual(january.remaining_gross_loss, Decimal("6925.50"))
+        self.assertEqual(january.parental_compensation, Decimal("860.63"))
+        self.assertEqual(january.remaining_gross_loss, Decimal("6639.37"))
         self.assertEqual(january.direct_child_cost, 8510)
-        self.assertEqual(january.gross_cash_after_child_cost, Decimal("17214.50"))
+        self.assertEqual(january.gross_cash_after_child_cost, Decimal("17500.63"))
         for period in (january, account.totals):
             self.assertEqual(period.scheduled_pay - period.paid_wages, period.forgone_wages)
             self.assertEqual(

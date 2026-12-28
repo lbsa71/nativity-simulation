@@ -101,11 +101,33 @@ class SocioeconomicValidationTests(unittest.TestCase):
         self.assertEqual(report["education_mae_pp"], 0)
         self.assertEqual(report["wage_mae_sek"], 1000)
         self.assertTrue(all(cell["error_sek"] == -1000 for cell in report["wage_cells"]))
-        self.assertEqual(report["public_rule_check_sek"]["income_based_daily_cap"], 1218)
+        self.assertEqual(
+            report["public_rule_check_sek"],
+            {
+                "income_based_daily_cap": 1218,
+                "basic_daily": 250,
+                "low_daily": 180,
+                "two_child_allowance": 2500,
+                "two_child_supplement": 150,
+                "four_child_supplement": 1740,
+                "fifth_child_supplement_increment": 1250,
+            },
+        )
         july, august = report["illustrative_household"]["months"][6:8]
         self.assertEqual(july["children_present"], 3)
         self.assertEqual(july["child_allowance"], 1250)
         self.assertEqual(august["sibling_supplement"], 730)
+
+    def test_command_fails_when_a_published_policy_rule_does_not_match(self) -> None:
+        # @spec SPEC-034#REQ-003 @adr ADR-011#DEC-003
+        text = self.reference_text()
+        with (
+            patch.object(Path, "open", return_value=StringIO(text)),
+            patch("sys.argv", ["socioeconomic_validation", "--reference", "in-memory.csv"]),
+            patch("nativity.socioeconomic_validation.child_transfers", return_value=(0, 0)),
+            self.assertRaisesRegex(ValueError, "failed the rule check"),
+        ):
+            main()
 
     def test_reference_rejects_missing_duplicate_and_inconsistent_observations(self) -> None:
         # @spec SPEC-034#REQ-003 @adr ADR-011#DEC-003
