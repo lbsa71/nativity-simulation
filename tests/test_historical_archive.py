@@ -214,7 +214,7 @@ class HistoricalArchiveTests(unittest.TestCase):
             )
 
         # @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002
-        for direction, year in product(("registry_in", "registry_out"), (1966, 1967)):
+        for direction, year, sex in product(("registry_in", "registry_out"), (1966, 1967), SEXES):
             altered_rows = [
                 Transfer(
                     row.age_start,
@@ -222,15 +222,15 @@ class HistoricalArchiveTests(unittest.TestCase):
                     row.direction,
                     row.count + (row.direction == direction),
                 )
-                for row in transfers[year, "1"]
+                for row in transfers[year, sex]
             ]
-            with self.subTest(unreconciled_direction=direction, year=year):
+            with self.subTest(unreconciled_direction=direction, year=year, sex=sex):
                 with patch("nativity.historical_archive.compare_groups") as compare:
-                    with self.assertRaisesRegex(ValueError, f"{year} sex 1.*{direction}"):
+                    with self.assertRaisesRegex(ValueError, f"{year} sex {sex}.*{direction}"):
                         audit_archive(
-                            archive, transfers | {(year, "1"): altered_rows}, by_sex, national
+                            archive, transfers | {(year, sex): altered_rows}, by_sex, national
                         )
-                self.assertEqual(compare.call_count, 2 * (year - 1966))
+                self.assertEqual(compare.call_count, 2 * (year - 1966) + SEXES.index(sex))
 
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     def test_join_preserves_archived_flows_and_checks_cells(self) -> None:
@@ -341,6 +341,16 @@ class HistoricalArchiveTests(unittest.TestCase):
                 self.run_command(archive_replacement=("1965,1,0,5,,,,", "1965,1,0,5,0,0,0,0"))
         self.assertEqual(failure.exception.code, 2)
         self.assertIn("1965 opening stock must have blank flows", stderr.getvalue())
+
+        for index, field in enumerate(("births", "deaths", "immigration", "emigration")):
+            values = [""] * 4
+            values[index] = "0"
+            row = "1965,1,0,5," + ",".join(values)
+            with self.subTest(populated_opening_field=field):
+                with patch("sys.stderr", new_callable=StringIO):
+                    with self.assertRaises(SystemExit) as failure:
+                        self.run_command(archive_replacement=("1965,1,0,5,,,,", row))
+                self.assertEqual(failure.exception.code, 2)
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
