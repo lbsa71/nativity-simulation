@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: blocked
+Status: done
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -19,3 +19,5 @@ Question: specs/SPEC-032.md: SPEC-032#REQ-001 needs a decision reference.
 Decision: The additional README draft now links a reciprocal proposed ADR while remaining blocked for the operator. Repository check passes and the historical replay requirements and implementation are unchanged.
 
 Question: FAIL: tests FAIL SPEC-031#REQ-001 / ADR-009#DEC-001: tests/test_historical_replay.py::HistoricalReplayTests.test_coarsens_open_age_and_separates_replay_modes asserts only aggregate populations, so an implementation that pools stock totals but assigns a pooled 3+ flow to the wrong closing-age cell passes; its observable counterexample is a changed age-specific closing distribution with identical reported totals. It also never supplies blanks for required year, sex, age, or population fields, so a parser accepting a blank population passes test_rejects_duplicate_and_missing_cells_and_flow_values. SPEC-031#REQ-002 / ADR-009#DEC-001 / ADR-009#DEC-002: test_coarsens_open_age_and_separates_replay_modes and test_stops_continuous_replay_on_negative_cell_and_keeps_diagnostics do not assert normal per-cell placement of births, deaths, immigration, and emigration; an implementation placing births at age 1 rather than age 0 preserves every asserted total and passes. SPEC-031#REQ-003 / ADR-009#DEC-002: tests/test_historical_replay.py::HistoricalReplayTests.test_compares_each_gross_flow_and_national_balance_separately checks only the first replay year, and test_module_writes_the_report_on_both_exit_paths never checks cell_mae; an implementation emitting an incorrect or absent mean absolute residual for 2002 passes despite the required annual reporting.
+
+Decision: Added exact pooled cell and aged population assertions, blank field checks, and complete second-year report assertions. Independent mutations misplacing a coarse flow, accepting blank stock, or dropping the last year cell MAE each failed the new checks. All 24 unit tests and static checks pass.
