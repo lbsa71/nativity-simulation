@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -103,3 +103,5 @@ Decision: Tested blank age stock counts in 1965, 1966 and 1967; the full 144 pub
 Question: FAIL: contract FAIL SPEC-033#REQ-001 requires rejection of absent archive CSV keys, but nativity/historical_replay.py::_read_rows (the `if missing:` branch) is cited only to SPEC-031/ADR-009, with no SPEC-033#REQ-001 or ADR-010#DEC-001 authority. Concrete counterexample: remove the `population` header from the archive CSV; this consequential rejection executes an uncovered branch. ULTRA-SDD rejects the missing local authority even though the check behaves correctly.
 
 Decision: Cited the actual shared CSV header error branch and the other shared archive validation choices. Added an archive invocation test with a missing population header. All 46 tests pass.
+
+Question: FAIL: tests FAIL SPEC-033#REQ-001 / ADR-010#DEC-001: tests/test_historical_archive.py::HistoricalArchiveTests.test_command_rejects_a_blank_required_archive_count exercises blank gross-flow fields only on a 1966 row; it never exercises a missing 1967 births, deaths, immigration, or emigration cell, despite requiring flows on every 1966 and 1967 row. Counterexample: a reader that accepts `1967,1,0,2,,0,0,0` (blank births) while rejecting the tested 1966 equivalent passes the supplied tests but violates the required complete 1967 archive flow cells.
