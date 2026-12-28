@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -101,3 +101,5 @@ Question: FAIL: tests FAIL @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001: tests/te
 Decision: Tested blank age stock counts in 1965, 1966 and 1967; the full 144 published register keys and preservation of inflow 5–8 in the actual reader; and unchanged-total age stock mismatches for both sexes at the join. All 45 tests pass.
 
 Question: FAIL: contract FAIL SPEC-033#REQ-001 requires rejection of absent archive CSV keys, but nativity/historical_replay.py::_read_rows (the `if missing:` branch) is cited only to SPEC-031/ADR-009, with no SPEC-033#REQ-001 or ADR-010#DEC-001 authority. Concrete counterexample: remove the `population` header from the archive CSV; this consequential rejection executes an uncovered branch. ULTRA-SDD rejects the missing local authority even though the check behaves correctly.
+
+Decision: Cited the actual shared CSV header error branch and the other shared archive validation choices. Added an archive invocation test with a missing population header. All 46 tests pass.
