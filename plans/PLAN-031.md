@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: done
+Status: blocked
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -11,3 +11,5 @@ Deliver a replay command, two frozen SCB inputs, and Swedish notes for the three
 Controller verification: focused suite failed before implementation, then unit and static checks passed. Three fixtures ran successfully and the 100+ countercheck stopped as expected.
 
 Changed files: ["nativity/historical_replay.py","tests/test_historical_replay.py"]
+
+Question: specs/SPEC-032.md: SPEC-032#REQ-001 needs a decision reference.
