@@ -1,6 +1,6 @@
 # PLAN-037 Swedish housing-cost and budget audit
 
-Status: blocked
+Status: done
 Lane: Household budgets and local housing markets
 Milestone: Correct budget measurement and test observed housing profiles
 Implements: SPEC-037#REQ-001, SPEC-037#REQ-002, SPEC-037#REQ-003
@@ -18,3 +18,5 @@ Reproduce the observed results with `python -m nativity.housing_cost_audit` and 
 Changed files: ["nativity/housing_cost_audit.py","nativity/housing_costs.py","nativity/savings_validation.py","nativity/consumer_budget_archive.py","tests/test_housing_cost_audit.py","tests/test_savings_validation.py","tests/test_consumer_budget_archive.py","tests/integration/test_socioeconomic_reference.py","docs/hushallssparande-bostadspriser.md","docs/forskningsplan.md","docs/forskningssparbarhet.md","docs/scb-boendeutgifter-uttag.md","docs/scb-housing-costs-2020-2024.csv","docs/scb-housing-costs-2020-2024.csv.specks.json","docs/konsumentverkets-referensbudget.md","docs/konsumentverket-hushallskostnader-2024-2027.csv","docs/konsumentverket-hushallskostnader-2024-2027.csv.specks.json"]
 
 Question: Missing test evidence for SPEC-037#REQ-003
+
+Decision: Added a dedicated archive command and two isolated tests for downloading, cache reuse, checksum mismatch and non-PDF responses. Both PDFs were downloaded into an empty staging directory and verified against their pinned digests. Both test suites, Ruff, mypy and Specks check pass.
