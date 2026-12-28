@@ -304,6 +304,7 @@ class HistoricalArchiveTests(unittest.TestCase):
         self.assertEqual(report["years"][-1]["continuous"]["residual"], 0)
         self.assertEqual(report, self.run_command()[1]["1968_start_gross_replay"])
 
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
     def run_command(
         self,
@@ -320,6 +321,7 @@ class HistoricalArchiveTests(unittest.TestCase):
         archive = [age_fields]
         later = [age_fields]
         national = ["year,population,births,deaths,immigration,emigration"]
+        # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
         for sex in SEXES:
             archive.extend((f"1965,{sex},0,5,,,,", f"1965,{sex},1+,10,,,,"))
         registry_out = registry_in + 1
