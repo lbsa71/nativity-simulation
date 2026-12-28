@@ -10,6 +10,8 @@ Exercise a distinct disagreement for each stock, gross flow and transfer directi
 
 The age CSV keys `year`, `sex` and `age` identify the stock `population` and flow columns `births`, `deaths`, `immigration` and `emigration`. The register CSV keys `year`, `sex`, `direction`, `age_start` and `age_end` identify each published row's `count`. Require every published register row, including zeros, and reject absent keys, duplicates and unprinted bounds.
 
+Use the common age and sex reader to enforce complete stock and flow cells for the archived years.
+
 [ADR-010#DEC-001](../adrs/ADR-010.md#dec-001-check-each-archived-series)
 
 ## REQ-002 Preserve the resolution of register transfers

@@ -79,6 +79,7 @@ class Report:
 
 
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
+# @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
 def _count(value: str | None, field: str) -> int:
     if value is None or not value.isascii() or not value.isdecimal():
         raise ValueError(f"Expected a nonnegative integer for {field}")
@@ -86,6 +87,7 @@ def _count(value: str | None, field: str) -> int:
 
 
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
+# @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
 def _flows(row: dict[str, str]) -> Flow | None:
     if all(row.get(field) == "" for field in FLOW_FIELDS):
         return None
@@ -106,6 +108,7 @@ def _read_rows(stream: TextIO, fields: tuple[str, ...]) -> Iterator[dict[str, st
 
 
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
+# @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
 def read_age_series(stream: TextIO) -> dict[int, AgeTable]:
     tables: dict[int, dict[Group, Observation]] = defaultdict(dict)
     open_groups: dict[int, set[Group]] = defaultdict(set)
@@ -148,6 +151,7 @@ def read_national_series(stream: TextIO) -> dict[int, Observation]:
 
 
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
+# @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
 def _stock(table: AgeTable, open_age: int) -> Counter[Group]:
     stock: Counter[Group] = Counter()
     for (sex, age), cell in table.cells.items():
@@ -162,6 +166,7 @@ def _net(flow: Flow) -> int:
 
 
 # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-002 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+# @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-002 @adr ADR-010#DEC-001 @adr ADR-010#DEC-002
 def _closing_flows(
     table: AgeTable, open_age: int, year: int
 ) -> tuple[Counter[Group], dict[str, int]]:
@@ -179,6 +184,7 @@ def _closing_flows(
 
 
 # @spec SPEC-031#REQ-002 @adr ADR-009#DEC-001
+# @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
 def _advance(opening: Counter[Group], flows: Counter[Group], open_age: int) -> Counter[Group]:
     closing = flows.copy()
     for (sex, age), count in opening.items():
@@ -187,6 +193,7 @@ def _advance(opening: Counter[Group], flows: Counter[Group], open_age: int) -> C
 
 
 # @spec SPEC-031#REQ-003 @adr ADR-009#DEC-002
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def _compare(observed: Counter[Group], implied: Counter[Group]) -> Comparison:
     residuals = [count - implied[group] for group, count in observed.items()]
     return Comparison(implied.total(), sum(residuals), mean(map(abs, residuals)))
@@ -194,6 +201,7 @@ def _compare(observed: Counter[Group], implied: Counter[Group]) -> Comparison:
 
 # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-002 @spec SPEC-031#REQ-003
 # @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def replay(
     age_data: dict[int, AgeTable],
     national: dict[int, Observation],
@@ -220,6 +228,7 @@ def replay(
         previous = observed
         continuous = None
         # @spec SPEC-031#REQ-002 @adr ADR-009#DEC-002
+        # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
         if stopped is None:
             carried = _advance(carried, net, open_age)
             negative = [

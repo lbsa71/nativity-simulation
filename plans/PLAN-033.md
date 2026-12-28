@@ -30,6 +30,8 @@ Contract review follow-up. Reject a missing or duplicate printed register band e
 
 Review follow-up. Check missing register keys and ensure unreconciled register totals stop group reporting before inferring zero counts for uncovered ages.
 
+Contract review follow-up. Include the shared age reader, age transitions and replay stopping rules as direct evidence for the archive requirements that use them.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.
