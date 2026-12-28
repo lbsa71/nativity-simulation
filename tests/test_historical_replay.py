@@ -153,15 +153,36 @@ class HistoricalReplayTests(unittest.TestCase):
                 )
 
     # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
-    def test_rejects_blank_opening_stock_fields(self) -> None:
+    def test_rejects_blank_stock_fields_in_opening_and_replay_rows(self) -> None:
         complete = age_csv().splitlines()
-        for column, field in enumerate(("year", "sex", "age", "population")):
-            row = complete[1].split(",")
-            row[column] = ""
-            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
-                historical_replay.read_age_series(
-                    StringIO("\n".join([complete[0], ",".join(row), *complete[2:]]))
-                )
+        for index in (1, len(complete) - 1):
+            for column, field in enumerate(("year", "sex", "age", "population")):
+                row = complete[index].split(",")
+                row[column] = ""
+                with (
+                    self.subTest(row=index, field=field),
+                    self.assertRaisesRegex(ValueError, field),
+                ):
+                    historical_replay.read_age_series(
+                        StringIO(
+                            "\n".join([*complete[:index], ",".join(row), *complete[index + 1 :]])
+                        )
+                    )
+
+    # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+    def test_rejects_each_missing_required_header_in_both_series(self) -> None:
+        for parse, source in (
+            (historical_replay.read_age_series, age_csv()),
+            (historical_replay.read_national_series, NATIONAL),
+        ):
+            rows = list(csv.reader(StringIO(source)))
+            for column, field in enumerate(rows[0]):
+                incomplete = "\n".join(",".join(row[:column] + row[column + 1 :]) for row in rows)
+                with (
+                    self.subTest(parser=parse.__name__, field=field),
+                    self.assertRaisesRegex(ValueError, f"Missing required CSV columns: {field}"),
+                ):
+                    parse(StringIO(incomplete))
 
     # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
     def test_rejects_a_gap_in_the_selected_window(self) -> None:
@@ -188,7 +209,8 @@ class HistoricalReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing flow counts in 2002 for sex 2, age 3"):
             historical_replay.replay(age_data, national, 2001, 2002)
 
-    # @spec SPEC-031#REQ-003 @adr ADR-009#DEC-002
+    # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-002 @spec SPEC-031#REQ-003
+    # @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
     def test_module_writes_the_report_on_both_exit_paths(self) -> None:
         name = "nativity.historical_replay"
         argv = [
@@ -219,6 +241,7 @@ class HistoricalReplayTests(unittest.TestCase):
                 self.assertEqual(opened.call_count, 2)
                 self.assertEqual(exited.exception.code, int(impossible))
                 report = json.loads(output.getvalue())
+                # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
                 self.assertEqual(
                     (report["start_year"], report["end_year"], report["open_age"]), (2001, 2002, 2)
                 )
@@ -250,6 +273,7 @@ class HistoricalReplayTests(unittest.TestCase):
                     },
                 )
                 self.assertEqual(second["national_residual"], -6)
+                # @spec SPEC-031#REQ-002 @adr ADR-009#DEC-002
                 if impossible:
                     self.assertEqual(
                         report["stopped"],

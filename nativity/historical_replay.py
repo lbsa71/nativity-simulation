@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from statistics import mean
@@ -92,11 +93,21 @@ def _flows(row: dict[str, str]) -> Flow | None:
     return births, deaths, immigration, emigration
 
 
+# @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+def _read_rows(stream: TextIO, fields: tuple[str, ...]) -> Iterator[dict[str, str]]:
+    reader = csv.DictReader(stream)
+    headings = reader.fieldnames or ()
+    missing = [field for field in fields if field not in headings]
+    if missing:
+        raise ValueError(f"Missing required CSV columns: {', '.join(missing)}")
+    return reader
+
+
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
 def read_age_series(stream: TextIO) -> dict[int, AgeTable]:
     tables: dict[int, dict[Group, Observation]] = defaultdict(dict)
     open_groups: dict[int, set[Group]] = defaultdict(set)
-    for row in csv.DictReader(stream):
+    for row in _read_rows(stream, ("year", "sex", "age", "population", *FLOW_FIELDS)):
         year = _count(row.get("year"), "year")
         label = row.get("age") or ""
         sex = row.get("sex")
@@ -126,7 +137,7 @@ def read_age_series(stream: TextIO) -> dict[int, AgeTable]:
 # @spec SPEC-031#REQ-003 @adr ADR-009#DEC-002
 def read_national_series(stream: TextIO) -> dict[int, Observation]:
     observations: dict[int, Observation] = {}
-    for row in csv.DictReader(stream):
+    for row in _read_rows(stream, ("year", "population", *FLOW_FIELDS)):
         year = _count(row.get("year"), "year")
         if year in observations:
             raise ValueError(f"Duplicate national observation in {year}")
