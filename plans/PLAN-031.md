@@ -14,6 +14,8 @@ Review follow-up. Verify the complete aged cell map, reject blanks in each requi
 
 Check each gross-flow column with its field present and blank, and reject a replay-year row with all flow counts blank.
 
+Check each required header on both CSV inputs and blank codes in replay-year rows. Cite all three obligations asserted by the module dispatch test.
+
 Changed files: ["nativity/historical_replay.py","tests/test_historical_replay.py"]
 
 Question: specs/SPEC-032.md: SPEC-032#REQ-001 needs a decision reference.
