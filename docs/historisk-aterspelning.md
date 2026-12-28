@@ -18,7 +18,7 @@ Den observerade folkmängden var 8 861 426 i december 1999. Ändringen till 95+ 
 
 ## Kör om
 
-Kör från projektroten med Python 3.12. De [frysta ålders- och könsraderna](scb-age-sex-1967-1999.csv) och [riksraderna](scb-national-1967-1999.csv) finns i repot.
+Kör från projektroten med Python 3.12. De [frysta ålders- och könsraderna](scb-age-sex-1967-1999.csv) och [riksraderna](scb-national-1967-1999.csv) finns i repot. Körningarna verifierades med implementationen i Git-commit `f4f3c00` och Specks avslutade PLAN-031 i `adfc2b3`.
 
 ```powershell
 python -m nativity.historical_replay --start-year 1997 --end-year 1999
