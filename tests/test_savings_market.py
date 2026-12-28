@@ -91,3 +91,13 @@ class SavingsMarketTests(unittest.TestCase):
                     eligible_offer(balance, book, 35_000, Decimal("0.04"), CreditRules()),
                     Offer(0, 0),
                 )
+
+    def test_payment_capacity_can_bind_before_the_income_multiple(self) -> None:
+        # @spec SPEC-036#REQ-002 @adr ADR-013#DEC-002
+        book = Budget(440_000, 440_000, 0, 110_000, 0, 0, 0, 0, 315_000)
+        rules = CreditRules()
+        balance = Balance(cash=200_000)
+        affordable = eligible_offer(balance, book, 12_000, Decimal("0.03"), rules)
+        self.assertEqual(affordable.credit, 37_500)
+        self.assertEqual(affordable.ceiling(rules.deposit_share), 187_500)
+        self.assertEqual(eligible_offer(balance, book, 16_000, Decimal("0.03"), rules), Offer(0, 0))

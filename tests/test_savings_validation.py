@@ -1,5 +1,6 @@
 import json
 import unittest
+from dataclasses import replace
 from decimal import Decimal
 
 from nativity.savings_validation import (
@@ -209,3 +210,43 @@ class SavingsValidationTests(unittest.TestCase):
         self.assertEqual(limits["published_budget_groups"], ["0", "1", "2", "3+"])
         self.assertFalse(limits["saving_paths_by_exact_parity_observed"])
         self.assertFalse(limits["mortgage_access_by_exact_parity_observed"])
+
+    def test_openings_are_equal_in_2024_kronor_across_different_cpi_scales(self) -> None:
+        # @spec SPEC-036#REQ-001 @adr ADR-013#DEC-001
+        data = self.reference()
+        for cpi, expected in ((80, 120_000), (120, 180_000)):
+            adjusted = data | {("cpi", "SE", 2020, "index"): Decimal(cpi)}
+            year = run_city(adjusted, "0180", Scenario(listings=0), end=2020)
+            for path in year.paths.values():
+                self.assertEqual(path[0].account.opening.cash, expected)
+                self.assertEqual(path[0].account.opening.cash / path[0].price_scale, 150_000)
+
+    def test_multiyear_quote_is_not_reported_as_a_no_sale_transaction(self) -> None:
+        # @spec SPEC-036#REQ-002 @adr ADR-013#DEC-002
+        data = self.reference()
+        run = run_city(data, "0180", Scenario(listings=0), end=2025)
+        self.assertEqual([row.quote for row in run.paths["0"]], [2_000_000] * 6)
+        self.assertEqual(list(run.price.values()), [None] * 6)
+        self.assertEqual(list(run.transactions.values()), [0] * 6)
+        output = json.loads(json.dumps(_housing_holdout(data, {"0180": run})))
+        self.assertEqual(output["coverage"], [0, 6])
+        self.assertIsNone(output["mape_common_cells"]["model"])
+
+    def test_budget_medians_pool_families_on_person_basis(self) -> None:
+        # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+        data = self.reference()
+        city = run_city(data, "0180", Scenario(), end=2024)
+        data_cells = [
+            (0, 365.0, 235.0),
+            (1, 352.0, 252.0),
+            (2, 340.0, 240.0),
+            (3, 425.0, 390.0),
+            (5, 280.0, 185.0),
+        ]
+        city = replace(city, budget_cells=data_cells)
+        output = json.loads(json.dumps(_budget_comparison(data, {"0180": city})))
+        tail = output["SBMB3+"]
+        self.assertEqual(tail["synthetic_persons"], 12)
+        self.assertEqual(tail["income"]["simulated_tsek_per_unit"], 280.0)
+        self.assertEqual(tail["room"]["simulated_tsek_per_unit"], 185.0)
+        self.assertEqual(tail["income"]["error_tsek_per_unit"], -30.0)
