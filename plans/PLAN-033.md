@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -55,3 +55,5 @@ Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::t
 Decision: Every independent count is now perturbed in both archive years and both control levels. The blank count test exercises both readers. All 40 tests and static gates pass.
 
 Question: FAIL: contract FAIL SPEC-033#REQ-003 requires preserving and reporting the default 1968 entry point. In nativity/historical_archive.py main(), replay is invoked only with starts 1966 and 1967, and the JSON contains only gross_replay and 1967_start_gross_replay. Counterexample: a successful run emits no 1968-start result, so the promised default entry point is not reported.
+
+Decision: The extended report now includes 1968 as a third trajectory. The new JSON section is identical to the separate original command, and all 40 tests and static gates pass.
