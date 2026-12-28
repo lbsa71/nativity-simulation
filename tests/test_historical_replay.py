@@ -39,11 +39,39 @@ def age_csv(*, impossible: bool = False) -> str:
 NATIONAL = """year,population,births,deaths,immigration,emigration
 2000,142,,,,
 2001,149,10,4,2,6
-2002,147,0,0,0,0
+2002,147,4,1,3,2
 """
 
 
 class HistoricalReplayTests(unittest.TestCase):
+    # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-002 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+    def test_pools_each_gross_flow_and_places_it_at_closing_age(self) -> None:
+        source = (
+            age_csv()
+            .replace("2001,1,1,12,0,0,0,0", "2001,1,1,12,0,0,0,4")
+            .replace("2001,2,1,17,0,0,0,0", "2001,2,1,17,0,0,4,0")
+            .replace("2001,2,2,29,0,0,0,0", "2001,2,2,29,0,2,0,0")
+        )
+        observed = historical_replay.read_age_series(StringIO(source))
+        stock = historical_replay._stock(observed[2000], 2)
+        net, totals = historical_replay._closing_flows(observed[2001], 2, 2001)
+        self.assertEqual(totals, {"births": 8, "deaths": 9, "immigration": 7, "emigration": 5})
+        self.assertEqual(
+            dict(net),
+            {("1", 0): 8, ("1", 1): -4, ("1", 2): -5, ("2", 0): 0, ("2", 1): 4, ("2", 2): -2},
+        )
+        self.assertEqual(
+            dict(historical_replay._advance(stock, net, 2)),
+            {
+                ("1", 0): 8,
+                ("1", 1): 6,
+                ("1", 2): 45,
+                ("2", 0): 0,
+                ("2", 1): 21,
+                ("2", 2): 63,
+            },
+        )
+
     # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-002 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
     def test_coarsens_open_age_and_separates_replay_modes(self) -> None:
         age_data = historical_replay.read_age_series(StringIO(age_csv()))
@@ -58,10 +86,12 @@ class HistoricalReplayTests(unittest.TestCase):
         self.assertEqual(first.continuous, first.one_year)
         self.assertEqual(second.one_year.implied_population, 147)
         self.assertEqual(second.one_year.residual, 0)
+        self.assertAlmostEqual(second.one_year.cell_mae, 58 / 6)
         self.assertIsNotNone(second.continuous)
         assert second.continuous is not None
         self.assertEqual(second.continuous.implied_population, 145)
         self.assertEqual(second.continuous.residual, 2)
+        self.assertAlmostEqual(second.continuous.cell_mae, 56 / 6)
         self.assertIsNone(report.stopped)
 
         fine = historical_replay.replay(age_data, national, 2002, 2002)
@@ -112,6 +142,17 @@ class HistoricalReplayTests(unittest.TestCase):
                 historical_replay.read_age_series(StringIO("\n".join(rows)))
 
     # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
+    def test_rejects_blank_opening_stock_fields(self) -> None:
+        complete = age_csv().splitlines()
+        for column, field in enumerate(("year", "sex", "age", "population")):
+            row = complete[1].split(",")
+            row[column] = ""
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                historical_replay.read_age_series(
+                    StringIO("\n".join([complete[0], ",".join(row), *complete[2:]]))
+                )
+
+    # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
     def test_rejects_a_gap_in_the_selected_window(self) -> None:
         age_data = historical_replay.read_age_series(StringIO(age_csv()))
         national = historical_replay.read_national_series(StringIO(NATIONAL))
@@ -123,7 +164,7 @@ class HistoricalReplayTests(unittest.TestCase):
     def test_rejects_a_missing_national_flow_in_a_replay_year(self) -> None:
         age_data = historical_replay.read_age_series(StringIO(age_csv()))
         national = historical_replay.read_national_series(
-            StringIO(NATIONAL.replace("2002,147,0,0,0,0", "2002,147,,,,"))
+            StringIO(NATIONAL.replace("2002,147,4,1,3,2", "2002,147,,,,"))
         )
         with self.assertRaisesRegex(ValueError, "Missing national flow counts in 2002"):
             historical_replay.replay(age_data, national, 2001, 2002)
@@ -165,6 +206,7 @@ class HistoricalReplayTests(unittest.TestCase):
                 first, second = report["years"]
                 self.assertEqual(first["observed_population"], 147)
                 self.assertEqual(first["one_year"]["residual"], 14 if impossible else 2)
+                self.assertAlmostEqual(first["one_year"]["cell_mae"], (14 if impossible else 2) / 6)
                 self.assertEqual(first["stock_difference"], -2)
                 self.assertEqual(
                     first["flow_differences"],
@@ -177,6 +219,18 @@ class HistoricalReplayTests(unittest.TestCase):
                 )
                 self.assertEqual(first["national_residual"], 5)
                 self.assertEqual(second["one_year"]["residual"], 0)
+                self.assertAlmostEqual(second["one_year"]["cell_mae"], 58 / 6)
+                self.assertEqual(second["stock_difference"], 0)
+                self.assertEqual(
+                    second["flow_differences"],
+                    {
+                        "births": -4,
+                        "deaths": -1,
+                        "immigration": -3,
+                        "emigration": -2,
+                    },
+                )
+                self.assertEqual(second["national_residual"], -6)
                 if impossible:
                     self.assertEqual(
                         report["stopped"],
@@ -189,3 +243,4 @@ class HistoricalReplayTests(unittest.TestCase):
                 else:
                     self.assertIsNone(report["stopped"])
                     self.assertEqual(second["continuous"]["residual"], 2)
+                    self.assertAlmostEqual(second["continuous"]["cell_mae"], 56 / 6)
