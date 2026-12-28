@@ -1,4 +1,4 @@
-# Historisk återspelning från 1968
+# Historisk återspelning från 1966
 
 Nativity återspelar Sveriges observerade födslar, dödsfall, invandringar och utvandringar efter kön och uppnådd ålder. Ettårsprovet startar om från föregående observerade stock varje år. Den sammanhängande körningen startar en gång och använder sedan sina beräknade stockar. Årliga observationer efter öppningsåret används för jämförelse. Residualer visas som observerat minus beräknat. En negativ beräknad cell stoppar den sammanhängande körningen och ettårsproven fortsätter. [SPEC-031](../specs/031-historical-replay/specks.md) · [ADR-009](../adrs/ADR-009.md).
 
@@ -9,6 +9,8 @@ Nativity återspelar Sveriges observerade födslar, dödsfall, invandringar och 
 | 1997 | Åldersfördelad migration i TAB1212 och åldrar 0–99 samt 100+. | 8 861 684 | −258 | 14,91 |
 | 1974 | TAB1211 före 1997, med separat avstämning av bruttomigrationen. SCB:s befolkningsstatistik bygger helt på registret över totalbefolkningen från årsskiftet 1973/74. Åldrar 0–99 samt 100+. | 8 857 840 | +3 586 | 45,88 |
 | 1968 | De första registeråren och en öppningsstock för 1967 där den äldsta redovisade gruppen är 95+. Samtliga år harmoniseras till 0–94 samt 95+. | 8 858 469 | +2 957 | 63,48 |
+| 1967 | Tryckta bruttoflöden med ålder vid årets slut och observerad öppningsstock från 1966. Åldrar 0–94 samt 95+. | 8 860 364 | +1 062 | 75,21 |
+| 1966 | Tryckta bruttoflöden med observerad öppningsstock från 1965, åldrar 0–94 samt 95+. Migrationens publicerade ålder tolkas här som ålder vid årets slut. | 8 861 936 | −510 | 79,76 |
 
 Den observerade folkmängden var 8 861 426 i december 1999. Ändringen till 95+ bevarar 1967 års öppningsstock utan att tolka tomma äldre åldersrader som noll personer. Det absoluta medelfelet för rikets ettårsbalans var 2 697,83 personer 1968–1973 och 182,76 personer 1974–1990. Båda resultaten redovisar möjliga skillnader i täckning och registrering. [TAB5890:s åldersfotnot](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BE__BE0101__BE0101A/BefolkningR1860N/) · [SCB:s kvalitetsdeklaration för 1997, avsnitt 5 och F](https://www.scb.se/contentassets/9299bfcd87ba4c828a8d46b4db49d67a/be0101_kd_1997_tj_200703.pdf#page=16).
 
@@ -91,6 +93,29 @@ print(f"1958–1960 remaining residuals: {earlier}")
 '@ | python -
 ```
 
+## Arkivsteget 1966–1967
+
+De [frysta ettårsraderna](scb-age-sex-1965-1967.csv) innehåller folkmängden den 31 december 1965–1967 från TAB5890, med ålder 0–94 och 95+, samt födslar, dödsfall och båda bruttoflödena för migration 1966–1967. Födslar läggs i ålder 0 efter barnets kön. Dödsfall förs till årets ålder genom kalenderår minus födelseår. Migration hämtas ur kolumnerna för hela antalet. 1967 års migrations- och registertabeller anger ålder vid årets slut. 1966 års tabeller anger ålder utan uttrycklig referenstid. Körningen behandlar den publicerade åldern som årsslutsålder och jämför med en separat start 1967. Dödsfall och migration från 95 års ålder summeras till den öppna gruppen. [1966, tabell 4.11, 5.12, 7.7 och 7.12](https://share.scb.se/ov9993/data/historisk%20statistik/SOS%201911-%2FBefolkningsstatistik%2FFolkm%C3%A4ngdens%20f%C3%B6r%C3%A4ndringar%20%28SOS%29%201961-1966%2FBefolkning-Folkmangdens-forandringar-1966.pdf) · [1967, del 3, tabell 4.6, 5.6 (delen efter födelseår), 7.8 och 7.13](https://share.scb.se/OV9993/Data/Historisk%20statistik/SOS%201911-/Befolkningsstatistik/Befolkningsf%C3%B6r%C3%A4ndringar/Befolkningsf%C3%B6r%C3%A4ndringar.%20Del%203%2C%20Hela%20riket%20%28SOS%29%201967-1990/Befolkning-Befolkningsforandringar-1967-Del-3.pdf) · [SCB TAB5890 och åldersfotnot](https://statistikdatabasen.scb.se/api/v2/tables/TAB5890/metadata?lang=sv).
+
+De [frysta registerraderna](scb-register-age-groups-1966-1967.csv) behåller de tryckta åldersgränserna för varje riktning. 1967 års tabell har 5–8 för överföring **från** registret och 5–9 **till** registret. Båda läggs hela i jämförelsegruppen 5–9. Inga överföringar tilldelas enskilda åldrar. De tryckta grupperna summerar till respektive köns hela registerflöde, så jämförelsegruppen 90+ har noll registeröverföringar. Åldersgrupperna kontrolleras för ett år i taget. Den sammanhängande registerjusterade balansen förs vidare efter kön.
+
+Öppningsstock, slutstock, vart och ett av de fyra bruttoflödena samt båda registerflödena stämmer med samtliga fyra tidigare slutna könsbalanser och med riksbalanserna. 1967 års åldersstock stämmer cell för cell där serierna möts. Den registerjusterade körningen från december 1965 till december 1967 når den observerade stocken 7 892 774, med noll residual för båda könen båda åren. Åldersgruppernas absoluta residualer finns kvar och summeras nedan över 19 grupper per kön och år.
+
+| År | Kön | Residual före register | Residual efter register | Summa absoluta gruppresidualer före → efter |
+| --- | --- | ---: | ---: | ---: |
+| 1966 | Män | −987 | 0 | 2 459 → 1 540 |
+| 1966 | Kvinnor | −585 | 0 | 1 957 → 1 392 |
+| 1967 | Män | −1 301 | 0 | 3 765 → 2 850 |
+| 1967 | Kvinnor | −594 | 0 | 3 044 → 2 740 |
+
+Den största kvarvarande gruppresidualen finns bland kvinnor 90+ båda åren, +360 år 1966 och −865 år 1967. Den sammanhängande bruttoåterspelningen når december 1999 från båda startåren utan negativa celler. Start 1966 ger ett mindre absolut riksfel och ett större genomsnittligt cellfel än start 1967. Det är två olika mått på överensstämmelse. [SPEC-033](../specs/SPEC-033.md) · [ADR-010](../adrs/ADR-010.md).
+
+Kör från projektroten. JSON innehåller de verifierade räkningarna och gruppresidualerna i `archive_balances` samt båda ålderskörningarna.
+
+```powershell
+python -m nativity.historical_archive
+```
+
 ## Nästa steg mot tidigare år
 
-1967 års tabell 7.8 har båda bruttoflödena efter kön och ålder vid årets slut. Tabell 5.7 redovisar dödsfall efter födelseår och kön. 1966 års motsvarande tabeller är 7.7 och 5.12. De tryckta årsvolymerna redovisar också registeröverföringar i grövre åldersgrupper. Skriv av ettårsraderna, verifiera delsummorna mot de körda könsbalanserna och behåll de grövre registerjusteringarna på den upplösning där de observerats. Undersök därefter 1958–1960 års återstående residualer och tidigare källsteg mot 1950. [SCB:s riksvolymer 1967–1990](https://www.scb.se/hitta-statistik/statistik-efter-amne/befolkning-och-levnadsforhallanden/befolkningens-sammansattning-och-utveckling/befolkningsstatistik/produktrelaterat/Fordjupad-information/aldre-efterfragad-befolkningsstatistik/befolkningsforandringar-1967-1990/) · [Folkmängdens förändringar 1961–1966](https://www.scb.se/hitta-statistik/aldre-statistik/innehall/sveriges-officiella-statistik-sos/befolkningsstatistik-19112001/folkmangdens-forandringar-19611966/).
+Börja med 1965 års arkivvolym och 1964 års observerade öppningsstock. Kontrollera de fyra bruttoflödena och båda registerflödena mot riks- och könsbalansen före ett nytt ålderssteg. Undersök 1966 års referenstid för migration och jämför stockuppgifterna för äldre åldrar kring 1966–1967 med samtida källor. Fortsätt därefter genom de slutna riksbalanserna ned till 1961. Utred residualerna 1958–1960 innan nästa sammanhängande etapp mot 1950. [Folkmängdens förändringar 1961–1966](https://www.scb.se/hitta-statistik/aldre-statistik/innehall/sveriges-officiella-statistik-sos/befolkningsstatistik-19112001/folkmangdens-forandringar-19611966/).

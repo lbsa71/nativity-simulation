@@ -10,6 +10,16 @@
       "role": "non-unit",
       "reason": "Runs the real Python CLI and reads results from a temporary directory.",
       "provenance": "CLI smoke test from the Phase 1 implementation in commit 5bd19fa."
+    },
+    {
+      "path": "docs/scb-age-sex-1965-1967.csv",
+      "role": "config",
+      "trace": true
+    },
+    {
+      "path": "docs/scb-register-age-groups-1966-1967.csv",
+      "role": "config",
+      "trace": true
     }
   ]
 }

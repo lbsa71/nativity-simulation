@@ -1,0 +1,21 @@
+# SPEC-033 Archive extension to 1966
+
+Status: active
+
+## REQ-001 Verify the archive transcription
+
+The 1965 opening stock and the 1966–1967 closing stocks and gross flows MUST match the independently closed balances by year and sex. Verify each gross flow and both directions of register transfer individually. Verify the sum of each sex pair against the national control. Missing values and disagreements MUST stop the archive check. The frozen inputs are `scb-age-sex-1965-1967.csv`, `scb-register-age-groups-1966-1967.csv` and the existing sex and national adjustment controls. Document source tables and age definitions.
+
+[ADR-010#DEC-001](../adrs/ADR-010.md#dec-001-check-each-archived-series)
+
+## REQ-002 Preserve the resolution of register transfers
+
+Keep the bounds of each published transfer direction, including 1967's printed 5–8 inflow and 5–9 outflow. Report one-year balances at the finest common age resolution that leaves each transfer group whole. An uncovered age span can be reported with zero transfers only once the published transfers reconcile with the closed control. Never place transfers into a single-age cell. Show the register-inclusive continuous balance by sex for the two archive years. Check both group placement and the aggregate closure independently.
+
+[ADR-010#DEC-002](../adrs/ADR-010.md#dec-002-apply-transfers-only-at-their-observed-resolution)
+
+## REQ-003 Run the extended gross-flow replay
+
+Reuse the existing replay with the verified archive and later frozen series, and report a continuous run from 1966 through 1999 without the separate register transfers in the archived years. Preserve the existing 1968 entry point and report the 1967 start as a comparison whenever the 1966 age reference is uncertain. Older age groups follow SPEC-031. Report assumptions, actual stop or completion, and residuals. Record the evidence and next backward milestone in the roadmap.
+
+[ADR-010#DEC-003](../adrs/ADR-010.md#dec-003-join-the-series-at-the-observed-1967-stock)

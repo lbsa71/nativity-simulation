@@ -33,6 +33,7 @@
 - [SPEC-030 Synthetic dating-app selection null test](030-dating-app-null/specks.md)
 - [SPEC-031 Historical demographic replay](031-historical-replay/specks.md)
 - [SPEC-032 Individual socioeconomic and personal life-course state](SPEC-032.md)
+- [SPEC-033 Archive extension to 1966](SPEC-033.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.

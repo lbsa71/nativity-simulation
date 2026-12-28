@@ -12,3 +12,4 @@ Record decisions in ADR-NNN.md and link the requirements they govern.
 - [ADR-007 Reproducible research experiments and calibration](ADR-007.md)
 - [ADR-008 Synthetic dating-app selection diagnostic](ADR-008.md)
 - [ADR-009 Observed historical population replay](ADR-009.md)
+- [ADR-010 Archive age extension and register transfers](ADR-010.md)

@@ -1,0 +1,4 @@
+{
+  "spec": ["SPEC-033#REQ-001", "SPEC-033#REQ-003"],
+  "adr": ["ADR-010#DEC-001", "ADR-010#DEC-003"]
+}
