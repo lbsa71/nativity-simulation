@@ -75,6 +75,8 @@ def read_controls(stream: TextIO, *, by_sex: bool) -> dict[tuple[int, str], dict
 # @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-002 @adr ADR-010#DEC-001 @adr ADR-010#DEC-002
 def read_transfers(stream: TextIO) -> dict[tuple[int, str], list[Transfer]]:
     transfers: dict[tuple[int, str], list[Transfer]] = defaultdict(list)
+    # scb-register-age-groups-1966-1967.csv preserves both directions and their printed bounds.
+    # @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-002 @adr ADR-010#DEC-001 @adr ADR-010#DEC-002
     fields = ("year", "sex", "direction", "age_start", "age_end", "count")
     for row in _read_rows(stream, fields):
         year = _count(row.get("year"), "year")
@@ -173,6 +175,10 @@ def audit_archive(
     by_sex: dict[tuple[int, str], dict[str, int]],
     national: dict[tuple[int, str], dict[str, int]],
 ) -> list[dict[str, object]]:
+    # scb-age-sex-1965-1967.csv contains population only in the opening year.
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    if any(cell.flows is not None for cell in archive[1965].cells.values()):
+        raise ValueError("1965 opening stock must have blank flows")
     open_age = min(archive[year].open_age for year in (1965, *ARCHIVE_YEARS))
     carried: dict[str, int] = {}
     report: list[dict[str, object]] = []

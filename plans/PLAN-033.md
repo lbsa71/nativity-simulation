@@ -32,6 +32,8 @@ Review follow-up. Check missing register keys and ensure unreconciled register t
 
 Contract review follow-up. Include the shared age reader, age transitions and replay stopping rules as direct evidence for the archive requirements that use them.
 
+Contract review follow-up. Require stock-only 1965 rows at the archive boundary and point the per-file mappings to the governing column descriptions.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.

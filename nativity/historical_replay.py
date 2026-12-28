@@ -109,6 +109,7 @@ def _read_rows(stream: TextIO, fields: tuple[str, ...]) -> Iterator[dict[str, st
 
 # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
 # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def read_age_series(stream: TextIO) -> dict[int, AgeTable]:
     tables: dict[int, dict[Group, Observation]] = defaultdict(dict)
     open_groups: dict[int, set[Group]] = defaultdict(set)
@@ -167,6 +168,7 @@ def _net(flow: Flow) -> int:
 
 # @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-002 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
 # @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-002 @adr ADR-010#DEC-001 @adr ADR-010#DEC-002
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def _closing_flows(
     table: AgeTable, open_age: int, year: int
 ) -> tuple[Counter[Group], dict[str, int]]:

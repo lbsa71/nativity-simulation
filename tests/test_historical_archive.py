@@ -335,6 +335,14 @@ class HistoricalArchiveTests(unittest.TestCase):
         self.assertEqual(report, self.run_command()[1]["1968_start_gross_replay"])
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    def test_command_rejects_flow_counts_in_the_archive_opening_stock(self) -> None:
+        with patch("sys.stderr", new_callable=StringIO) as stderr:
+            with self.assertRaises(SystemExit) as failure:
+                self.run_command(archive_replacement=("1965,1,0,5,,,,", "1965,1,0,5,0,0,0,0"))
+        self.assertEqual(failure.exception.code, 2)
+        self.assertIn("1965 opening stock must have blank flows", stderr.getvalue())
+
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
     def run_command(
         self,
