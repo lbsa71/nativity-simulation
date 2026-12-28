@@ -27,6 +27,8 @@ from nativity.historical_replay import (
 ARCHIVE_YEARS = (1966, 1967)
 REGISTER_FIELDS = ("registry_in", "registry_out")
 CONTROL_FIELDS = ("opening", *FLOW_FIELDS, *REGISTER_FIELDS, "observed")
+# @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-002 @adr ADR-010#DEC-001 @adr ADR-010#DEC-002
+PUBLISHED_REGISTER_BANDS = tuple((start, start + 4) for start in range(0, 90, 5))
 
 
 # @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-002 @adr ADR-010#DEC-001 @adr ADR-010#DEC-002
@@ -86,6 +88,30 @@ def read_transfers(stream: TextIO) -> dict[tuple[int, str], list[Transfer]]:
                 direction,
                 _count(row.get("count"), "count"),
             )
+        )
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    expected = Counter(
+        (
+            year,
+            sex,
+            direction,
+            start,
+            8 if (year, direction, start) == (1967, "registry_in", 5) else end,
+        )
+        for year in ARCHIVE_YEARS
+        for sex in SEXES
+        for direction in REGISTER_FIELDS
+        for start, end in PUBLISHED_REGISTER_BANDS
+    )
+    actual = Counter(
+        (year, sex, row.direction, row.age_start, row.age_end)
+        for (year, sex), rows in transfers.items()
+        for row in rows
+    )
+    if actual != expected:
+        raise ValueError(
+            "Expected all published register rows. "
+            f"Missing: {sorted(expected - actual)}. Unexpected: {sorted(actual - expected)}."
         )
     return transfers
 

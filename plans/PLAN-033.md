@@ -26,6 +26,8 @@ Review follow-up. Run the independent component perturbations for each archive y
 
 Contract review follow-up. Include the unchanged 1968 replay result as an explicit control in the same JSON report and compare it with the original command.
 
+Contract review follow-up. Reject a missing or duplicate printed register band even when the count is zero. Name the affected fixture fields in the governing requirements.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.

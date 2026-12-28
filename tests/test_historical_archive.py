@@ -67,6 +67,17 @@ class HistoricalArchiveTests(unittest.TestCase):
                         read_transfers(StringIO(content))
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    def test_command_rejects_missing_duplicate_and_unprinted_zero_register_rows(self) -> None:
+        row = "1966,1,registry_in,0,0,0"
+        for invalid in ([], [row, row], ["1966,1,registry_in,1,1,0"]):
+            with self.subTest(invalid=invalid):
+                with patch("sys.stderr", new_callable=StringIO) as stderr:
+                    with self.assertRaises(SystemExit) as failure:
+                        self.run_command(register_replacement=(row, invalid))
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("published register rows", stderr.getvalue())
+
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     def test_control_reader_requires_every_count(self) -> None:
         for field, by_sex in product(CONTROL_FIELDS, (False, True)):
             with self.subTest(field=field, by_sex=by_sex):
@@ -300,6 +311,7 @@ class HistoricalArchiveTests(unittest.TestCase):
         registry_in: int = 0,
         original: bool = False,
         archive_replacement: tuple[str, str] | None = None,
+        register_replacement: tuple[str, list[str]] | None = None,
     ) -> tuple[int, dict[str, Any]]:
         age_fields = "year,sex,age,population,births,deaths,immigration,emigration"
         register = ["year,sex,direction,age_start,age_end,count"]
@@ -349,6 +361,9 @@ class HistoricalArchiveTests(unittest.TestCase):
         if archive_replacement:
             index = archive.index(archive_replacement[0])
             archive[index] = archive_replacement[1]
+        if register_replacement:
+            index = register.index(register_replacement[0])
+            register[index : index + 1] = register_replacement[1]
 
         def open_fixture(path: Path, **_kwargs: str) -> StringIO:
             return StringIO("\n".join(files[path.name]))
@@ -357,6 +372,7 @@ class HistoricalArchiveTests(unittest.TestCase):
             patch("nativity.historical_archive.Path.open", autospec=True, side_effect=open_fixture),
             patch("sys.argv", ["historical_archive"]),
             patch("sys.stdout", new_callable=StringIO) as stdout,
+            patch("nativity.historical_archive.PUBLISHED_REGISTER_BANDS", ((0, 0),)),
         ):
             status = historical_replay.main() if original else main()
         return status, json.loads(stdout.getvalue())

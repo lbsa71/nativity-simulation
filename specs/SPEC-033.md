@@ -8,11 +8,15 @@ The 1965 opening stock and the 1966–1967 closing stocks and gross flows MUST m
 
 Exercise a distinct disagreement for each stock, gross flow and transfer direction in both replay years, including a change to the actual 1965 opening stock. Test missing values in both sets of controls, the archive stock and the archive flows.
 
+The age CSV keys `year`, `sex` and `age` identify the stock `population` and flow columns `births`, `deaths`, `immigration` and `emigration`. The register CSV keys `year`, `sex`, `direction`, `age_start` and `age_end` identify each published row's `count`. Require every published register row, including zeros, and reject duplicates and unprinted bounds.
+
 [ADR-010#DEC-001](../adrs/ADR-010.md#dec-001-check-each-archived-series)
 
 ## REQ-002 Preserve the resolution of register transfers
 
 Keep the bounds of each published transfer direction, including 1967's printed 5–8 inflow and 5–9 outflow. Report register adjustments only in whole-group balances and in the two-year continuous balance by sex. The gross single-age report MUST be unaffected by register transfers. Report one-year balances at the finest common age resolution that leaves each transfer group whole. An uncovered age span can be reported with zero transfers only once the published transfers reconcile with the closed control. Check group placement and aggregate closure independently.
+
+Preserve both `direction` values independently with their original `age_start`, `age_end` and `count` fields in the register CSV.
 
 Reject an inclusive transfer range whose upper bound falls inside an open stock group. Check that moving an entire transfer group changes the corresponding age diagnostics while preserving the sex total. Check separately that a failure of continuous sex closure is reported even with valid published bounds.
 
@@ -23,5 +27,7 @@ Reject an inclusive transfer range whose upper bound falls inside an open stock 
 Reuse the existing replay with the verified archive and later frozen series, and report a continuous run from 1966 through 1999 without the separate register transfers in the archived years. Preserve the existing 1968 entry point and include its result and the 1967 start as comparisons in the extended report. Older age groups follow SPEC-031. Report assumptions, actual stop or completion, and residuals.
 
 Exercise the report on an in-memory archive and later series. Verify all three starts and final residuals with the transfers excluded from the age run, equality with the default 1968 entry point, and the reported stop and exit status when a later negative cell prevents propagation.
+
+Use the `population` column for the observed opening and closing stocks, and the four gross-flow columns for the age trajectories.
 
 [ADR-010#DEC-003](../adrs/ADR-010.md#dec-003-join-the-series-at-the-observed-1967-stock)
