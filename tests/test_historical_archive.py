@@ -345,21 +345,23 @@ class HistoricalArchiveTests(unittest.TestCase):
         self.assertEqual(group["adjusted_residual"], 0)
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
-    def test_command_rejects_a_blank_required_archive_count(self) -> None:
+    def test_command_rejects_blank_and_inconsistent_archive_counts(self) -> None:
         fields = enumerate(("population", "births", "deaths", "immigration", "emigration"), 3)
         open_stock = {1966: 15, 1967: 17}
         for year, sex, age, (column, field) in product((1966, 1967), SEXES, ("0", "1+"), fields):
             population = 2 if age == "0" else open_stock[year]
             births = 3 if age == "0" else 0
             counts = [str(year), sex, age, str(population), str(births), "0", "0", "0"]
-            with self.subTest(year=year, sex=sex, age=age, field=field):
+            for value in ("", str(int(counts[column]) + 1)):
                 row = counts.copy()
-                row[column] = ""
-                with patch("sys.stderr", new_callable=StringIO) as stderr:
-                    with self.assertRaises(SystemExit) as failure:
-                        self.run_command(archive_replacement=(",".join(counts), ",".join(row)))
-                self.assertEqual(failure.exception.code, 2)
-                self.assertIn(field, stderr.getvalue())
+                row[column] = value
+                with self.subTest(year=year, sex=sex, age=age, field=field, value=value):
+                    with patch("sys.stderr", new_callable=StringIO) as stderr:
+                        with self.assertRaises(SystemExit) as failure:
+                            self.run_command(archive_replacement=(",".join(counts), ",".join(row)))
+                    self.assertEqual(failure.exception.code, 2)
+                    diagnostic = "observed" if field == "population" and value else field
+                    self.assertIn(diagnostic, stderr.getvalue().lower())
 
         for sex, (age, population) in product(SEXES, (("0", 5), ("1+", 10))):
             with self.subTest(blank_opening_population_sex=sex, age=age):
