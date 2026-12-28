@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -49,3 +49,5 @@ Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::H
 Decision: Tested each blank archived stock and gross-flow field in the real archive entry point. The same fixture now runs the unchanged original command with default arguments and asserts its 1968 start. All 40 tests pass.
 
 Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls perturbs controls only for 1967; an implementation that skips every 1966 sex/control comparison while validating 1967 passes all supplied tests. tests/test_historical_archive.py::test_control_reader_requires_every_count exercises only by_sex=True; an implementation accepting blank required fields in the national control reader passes, despite REQ-001 requiring missing control values to stop. REQ-002 and REQ-003 have representative tests for their scoped outcomes.
+
+Decision: Every independent count is now perturbed in both archive years and both control levels. The blank count test exercises both readers. All 40 tests and static gates pass.
