@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -45,3 +45,5 @@ Decision: Both missing transfer fields are tested in both directions. The end-to
 Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::HistoricalArchiveTests.test_control_reader_requires_every_count and ::test_missing_transfer_count_is_an_input_error cover missing control/register counts, but no test makes a required archived age-flow value missing. Counterexample: a parser that converts blank 1966 deaths to 0 accepts `1966,1,0,2,3,,0,0`; the supplied fixtures use zero deaths, so all tests can pass although a missing archived value does not stop the check. SPEC-033#REQ-003: tests/test_historical_archive.py::HistoricalArchiveTests.run_command exercises nativity.historical_archive.main only; it does not exercise or preserve the existing 1968 replay entry point. Counterexample: changing the existing historical replay command to begin in 1969 while archive main retains its tested in-process trajectory passes these tests but violates the required preservation of the 1968 entry point.
 
 Decision: Tested each blank archived stock and gross-flow field in the real archive entry point. The same fixture now runs the unchanged original command with default arguments and asserts its 1968 start. All 40 tests pass.
+
+Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls perturbs controls only for 1967; an implementation that skips every 1966 sex/control comparison while validating 1967 passes all supplied tests. tests/test_historical_archive.py::test_control_reader_requires_every_count exercises only by_sex=True; an implementation accepting blank required fields in the national control reader passes, despite REQ-001 requiring missing control values to stop. REQ-002 and REQ-003 have representative tests for their scoped outcomes.
