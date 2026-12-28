@@ -84,6 +84,7 @@ class Payroll:
 
     @property
     def remaining_gross_loss(self) -> Decimal:
+        # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
         return self.forgone_wages - self.parental_compensation
 
 
@@ -121,6 +122,7 @@ class HouseholdBudget(Payroll):
 
     @property
     def gross_cash_after_child_cost(self) -> Decimal | None:
+        # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
         cost = self.direct_child_cost
         if cost is None:
             return None
@@ -145,6 +147,8 @@ class HouseholdYear:
 
 
 def _validate_month(month: int) -> None:
+    # @spec SPEC-034#REQ-001 @adr ADR-011#DEC-001
+    # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
     if not 1 <= month <= 12:
         raise ValueError("month must be 1–12")
 
@@ -177,6 +181,7 @@ def _validate_state(state: PersonState) -> None:
 
 
 def _round_cash(amount: Decimal) -> Decimal:
+    # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
     return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
@@ -240,6 +245,7 @@ def _group_children(children: tuple[ChildMonth, ...]) -> dict[int, list[ChildMon
 
 
 def _sum_complete(costs: Iterable[int | None]) -> int | None:
+    # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
     total = 0
     for cost in costs:
         if cost is None:

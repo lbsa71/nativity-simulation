@@ -50,10 +50,13 @@ class SocioeconomicValidationTests(unittest.TestCase):
         counts = {2022: 50, 2023: 52, 2024: 55}
         groups = ("compulsory", "upper_secondary", "tertiary", "unknown")
         for year, sex, group in product(counts, ("1", "2"), groups):
+            employed = counts[year]
+            if (sex, group) == ("2", "unknown"):
+                employed = {2022: 57, 2023: 54, 2024: 51}[year]
             rows.extend(
                 (
                     f"bas_december,{year},{sex},{group},population,100",
-                    f"bas_december,{year},{sex},{group},employed,{counts[year]}",
+                    f"bas_december,{year},{sex},{group},employed,{employed}",
                 )
             )
         wages = {2023: 32000, 2024: 33000}
@@ -75,6 +78,24 @@ class SocioeconomicValidationTests(unittest.TestCase):
         self.assertEqual(first["holdout"]["population"], 100)
         self.assertEqual(first["holdout"]["sex_population"], 400)
         self.assertEqual(first["holdout"]["employed"], 55)
+        self.assertEqual([row["year"] for row in first["training"]], [2022, 2023])
+        self.assertEqual([row["employed"] for row in first["training"]], [50, 52])
+        self.assertEqual(first["holdout"]["year"], 2024)
+        for cell in report["bas_cells"]:
+            previous, recent = cell["training"]
+            n_22 = previous["employed"] / previous["population"]
+            n_23 = recent["employed"] / recent["population"]
+            n_24 = cell["holdout"]["employed"] / cell["holdout"]["population"]
+            for name, exit_rate in (("exit_06", 0.06), ("exit_12", 0.12)):
+                entry = cell["inferred_entry"][name]
+                self.assertGreaterEqual(entry, 0)
+                self.assertLessEqual(entry, 1)
+                self.assertAlmostEqual(n_22 * (1 - exit_rate) + (1 - n_22) * entry, n_23)
+                self.assertAlmostEqual(
+                    cell["employment_errors_pp"][name],
+                    (cell["predictions"][name] - n_24) * 100,
+                )
+            self.assertAlmostEqual(cell["employment_errors_pp"]["persistence"], (n_23 - n_24) * 100)
         self.assertEqual(first["reproduced_2023_rates"], {"exit_06": 0.52, "exit_12": 0.52})
         self.assertAlmostEqual(report["employment_mae_pp"]["persistence"], 3.0)
         self.assertEqual(report["education_mae_pp"], 0)
@@ -100,5 +121,35 @@ class SocioeconomicValidationTests(unittest.TestCase):
                 self.subTest(message=message),
                 patch.object(Path, "open", return_value=StringIO(content)),
                 self.assertRaisesRegex(ValueError, message),
+            ):
+                load_reference(Path("in-memory.csv"))
+
+    def test_reference_preserves_series_year_sex_group_measure_and_value(self) -> None:
+        # @spec SPEC-034#REQ-003 @adr ADR-011#DEC-003
+        text = self.reference_text()
+        start = "bas_december,2022,2,unknown,employed,57"
+        with patch.object(
+            Path, "open", return_value=StringIO(text.replace(start, start[:-2] + "56"))
+        ):
+            bas, wages = load_reference(Path("in-memory.csv"))
+        cell = bas[2022, "2", Education.UNKNOWN]
+        self.assertEqual(cell, BasCell(2022, "2", Education.UNKNOWN, 56, 100, 400))
+        self.assertEqual(bas[2023, "2", Education.UNKNOWN].employed, 54)
+        self.assertEqual(bas[2022, "1", Education.UNKNOWN].employed, 50)
+        self.assertEqual(wages[2024, "1", "25-34"], WageCell(2024, "1", "25-34", 33000))
+        for column in ("series", "year", "sex", "group", "measure", "value"):
+            altered = (
+                text.replace(column + ",", "other,", 1)
+                if column != "value"
+                else text.replace(
+                    ",value\n",
+                    ",other\n",
+                    1,
+                )
+            )
+            with (
+                self.subTest(column=column),
+                patch.object(Path, "open", return_value=StringIO(altered)),
+                self.assertRaisesRegex(ValueError, "columns"),
             ):
                 load_reference(Path("in-memory.csv"))

@@ -55,6 +55,38 @@ class HouseholdEconomyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wages"):
             simulate_household_year(2024, (Adult("a", opening, (StateChange(1, fte_percent=1),)),))
 
+    def test_payroll_is_attributed_to_each_adult_through_employment_changes(self) -> None:
+        # @spec SPEC-034#REQ-001 @adr ADR-011#DEC-001
+        employed = PersonState(Education.TERTIARY, True, Employment.EMPLOYED, 50, 40_000)
+        adult_a = Adult(
+            "a",
+            employed,
+            changes=(
+                StateChange(2, enrolled=False),
+                StateChange(3, full_time_monthly_sek=44_000),
+                StateChange(
+                    4, employment=Employment.UNEMPLOYED, fte_percent=0, full_time_monthly_sek=0
+                ),
+            ),
+        )
+        adult_b = Adult(
+            "b", PersonState(Education.COMPULSORY, False, Employment.EMPLOYED, 75, 36_000)
+        )
+        account = simulate_household_year(2024, (adult_a, adult_b))
+        a, b = account.persons
+        self.assertEqual((a.person_id, b.person_id), ("a", "b"))
+        self.assertEqual([m.state.enrolled for m in a.months[:4]], [True, False, False, False])
+        self.assertEqual(
+            [m.state.employment for m in a.months[:4]],
+            [Employment.EMPLOYED] * 3 + [Employment.UNEMPLOYED],
+        )
+        self.assertEqual([m.paid_wages for m in a.months[:4]], [20_000, 20_000, 22_000, 0])
+        self.assertEqual([m.paid_wages for m in b.months], [27_000] * 12)
+        self.assertEqual(
+            [m.paid_wages for m in account.months[:4]], [47_000, 47_000, 49_000, 27_000]
+        )
+        self.assertEqual(a.closing.employment, Employment.UNEMPLOYED)
+
     def test_parental_policy_and_paid_days_are_distinct_from_absence(self) -> None:
         # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
         self.assertEqual(income_based_daily_benefit(800_000), 1218)
@@ -81,6 +113,41 @@ class HouseholdEconomyTests(unittest.TestCase):
             simulate_household_year(2024, (invalid,))
         with self.assertRaisesRegex(ValueError, "2024"):
             simulate_household_year(2025, (adult,))
+
+    def test_uncapped_rounding_and_gross_budget_identities(self) -> None:
+        # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
+        self.assertEqual(income_based_daily_benefit(360_100), 766)
+        state = PersonState(Education.TERTIARY, False, Employment.EMPLOYED, 100, 30_000)
+        adult = Adult("a", state, leave=(LeaveMonth(1, 25, Decimal("0.75"), sgi_sek=360_100),))
+        children = (
+            ChildMonth("b", 1, 24, True, extra_direct_cost_sek=60),
+            ChildMonth("c", 1, 12, True),
+        )
+        account = simulate_household_year(2024, (adult,), children)
+        january = account.months[0]
+        self.assertEqual(january.parental_compensation, Decimal("574.50"))
+        self.assertEqual(january.remaining_gross_loss, Decimal("6925.50"))
+        self.assertEqual(january.direct_child_cost, 8510)
+        self.assertEqual(january.gross_cash_after_child_cost, Decimal("17214.50"))
+        for period in (january, account.totals):
+            self.assertEqual(period.scheduled_pay - period.paid_wages, period.forgone_wages)
+            self.assertEqual(
+                period.forgone_wages - period.parental_compensation,
+                period.remaining_gross_loss,
+            )
+            cost, food = period.direct_child_cost, period.child_food_cost
+            assert cost is not None and food is not None
+            self.assertEqual(
+                cost, food + period.other_reference_child_cost + period.extra_direct_child_cost
+            )
+            self.assertEqual(
+                period.gross_cash_after_child_cost,
+                period.paid_wages
+                + period.parental_compensation
+                + period.child_allowance
+                + period.sibling_supplement
+                - cost,
+            )
 
     def test_simultaneous_child_arrivals_and_household_transfers(self) -> None:
         # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
