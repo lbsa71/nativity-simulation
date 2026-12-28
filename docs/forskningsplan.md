@@ -10,6 +10,16 @@ Målet är en empiriskt grundad simulering i hela Sveriges skala. Den ska följa
 - **Körd syntetisk metodkontroll.** Dejtingappstestet återger exakt noll i alla tre grupper efter gemensam justering för barnönskan och stöd före appstart. Det återger även den inplanterade skillnaden på 6,25 procentenheter. Den empiriska partnerhypotesen kräver uppgifter före appstart och en uppföljning som inkluderar fortsatt singlar och separerade. [Kört nollprov](dejtingapp-nollprov.md) · [SPEC-030](../specs/030-dating-app-null/specks.md) · [Empirisk partnerhypotes](forskningssparbarhet.md#urval-och-negativ-kontroll) · [SPEC-012](../specs/SPEC-012.md).
 - **Öppna beslut.** De nitton tidigare forskningsspecifikationerna har konkreta frågor och behåller sin blockerade status tills beslutet finns. Ett senare README-utkast frågar vilka tillståndsvariabler som ska ingå i den första individmodellen och hur de ska uppdateras. Mekaniska datakontroller, syntetiska tester och beskrivande jämförelser kan göras under tiden. [Tidigare beslut](specks-draft-review.md#decisions-requiring-approval) · [SPEC-032](../specs/SPEC-032.md).
 
+## Luckor i den körda modellen
+
+| Dimension | Vad räknas i dag? | Vad behövs i individmodellen? |
+| --- | --- | --- |
+| Inkomst och inkomstbortfall | Bostadsexperimentet antar att 70 procent av partnerbundna utan barn har två inkomster. Konkurrens om bostäder och hushållets fasta åtaganden ger separata syntetiska påslag på timing. [Bostadsexperimentet](phase-1-counterfactuals.md#bostadsmarknad-och-hushållets-fasta-åtaganden). | Egen arbetsinkomst och arbetstid för båda föräldrarna, ledighet och ersättning, disponibel hushållsinkomst efter fasta utgifter samt inkomstbanan efter återgång till arbete. Mät förväntat bortfall före beslutet och observerat bortfall efter födseln. [Kostnadsunderlag](forskningssparbarhet.md#kostnadsunderlaget) · [SPEC-032](../specs/SPEC-032.md). |
+| Missfall, inducerad abort och dödfödsel | Fas 1 använder en samlad syntetisk sannolikhet för levande födsel efter befruktning. SCB-återspelningen använder antal levandefödda barn som indata. [Fas 1](phase-1.md#årssteg) · [Arkivåterspelningen](historisk-aterspelning.md#arkivsteget-19661967). | Pröva vilka graviditetsutfall som kan mätas separat. Val av graviditetstillstånd, riskpopulationer och regler för graviditeter som fortsätter över ett tidssteg ligger i [SPEC-008](../specs/SPEC-008.md). |
+| Tvilling- och trillingfödslar | SCB-återspelningen räknar alla levandefödda barn. Fas 1 kan ge högst ett levandefött barn per modellerad graviditet. [Fas 1](phase-1.md). | Skilj antal förlossningar från antal levandefödda barn. Pröva hur en flerbarnsfödsel ska ändra antalet barn i hushållet och vilken riskgrupp som används inför nästa födsel. |
+
+[Parameteröversikten](forskningssparbarhet.md#parametrar-som-användes) visar de värden och approximationer som faktiskt har körts. Valet av nya tillstånd, datakällor och övergångar ligger kvar i de öppna forskningsbesluten.
+
 ## Etapper, beroenden och kriterier
 
 | Etapp | Leverans och beroenden | Gå vidare eller ompröva när |
