@@ -260,6 +260,7 @@ def main() -> int:
             )
         extended = replay(ages, national, 1966, 1999)
         comparable = replay(ages, national, 1967, 1999)
+        control = replay(ages, national, 1968, 1999)
     except (OSError, KeyError, ValueError) as error:
         parser.error(str(error))
     print(
@@ -271,11 +272,12 @@ def main() -> int:
                 ),
                 "gross_replay": asdict(extended),
                 "1967_start_gross_replay": asdict(comparable),
+                "1968_start_gross_replay": asdict(control),
             },
             indent=2,
         )
     )
-    return int(extended.stopped is not None or comparable.stopped is not None)
+    return int(any(report.stopped is not None for report in (extended, comparable, control)))
 
 
 # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003

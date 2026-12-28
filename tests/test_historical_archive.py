@@ -207,13 +207,14 @@ class HistoricalArchiveTests(unittest.TestCase):
             join_series(archive, later)
 
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
-    def test_command_reports_both_completed_trajectories_and_residuals(self) -> None:
+    def test_command_reports_all_completed_trajectories_and_residuals(self) -> None:
         status, content = self.run_command()
         self.assertEqual(status, 0)
         self.assertIn("Reference date unconfirmed", content["1966_migration_age_basis"])
         for key, start, residual, age_error in (
             ("gross_replay", 1966, -4, 1.0),
             ("1967_start_gross_replay", 1967, -2, 0.5),
+            ("1968_start_gross_replay", 1968, 0, 0.0),
         ):
             with self.subTest(start=start):
                 report = content[key]
@@ -240,7 +241,7 @@ class HistoricalArchiveTests(unittest.TestCase):
     def test_command_reports_a_stopped_trajectory_and_nonzero_status(self) -> None:
         status, content = self.run_command(stop_year=1990)
         self.assertEqual(status, 1)
-        for key in ("gross_replay", "1967_start_gross_replay"):
+        for key in ("gross_replay", "1967_start_gross_replay", "1968_start_gross_replay"):
             report = content[key]
             self.assertEqual(
                 report["stopped"],
@@ -253,10 +254,10 @@ class HistoricalArchiveTests(unittest.TestCase):
             self.assertEqual(report["years"][-1]["one_year"]["residual"], 0)
 
     # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
-    def test_register_transfers_cannot_change_either_gross_age_report(self) -> None:
+    def test_register_transfers_cannot_change_any_gross_age_report(self) -> None:
         _, baseline = self.run_command()
         _, changed = self.run_command(registry_in=7)
-        for key in ("gross_replay", "1967_start_gross_replay"):
+        for key in ("gross_replay", "1967_start_gross_replay", "1968_start_gross_replay"):
             self.assertEqual(baseline[key], changed[key])
         group = changed["archive_balances"][0]["groups"][0]
         self.assertEqual(
@@ -290,6 +291,7 @@ class HistoricalArchiveTests(unittest.TestCase):
         self.assertEqual(report["start_year"], 1968)
         self.assertEqual(report["years"][0]["year"], 1968)
         self.assertEqual(report["years"][-1]["continuous"]["residual"], 0)
+        self.assertEqual(report, self.run_command()[1]["1968_start_gross_replay"])
 
     # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
     def run_command(

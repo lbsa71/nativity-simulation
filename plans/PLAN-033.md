@@ -24,6 +24,8 @@ Review follow-up. Exercise blank archive counts at the command entry point and v
 
 Review follow-up. Run the independent component perturbations for each archive year and check blank values in both sets of controls.
 
+Contract review follow-up. Include the unchanged 1968 replay result as an explicit control in the same JSON report and compare it with the original command.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.

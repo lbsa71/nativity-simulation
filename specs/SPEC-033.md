@@ -20,8 +20,8 @@ Reject an inclusive transfer range whose upper bound falls inside an open stock 
 
 ## REQ-003 Run the extended gross-flow replay
 
-Reuse the existing replay with the verified archive and later frozen series, and report a continuous run from 1966 through 1999 without the separate register transfers in the archived years. Preserve the existing 1968 entry point and report the 1967 start as a comparison whenever the 1966 age reference is uncertain. Older age groups follow SPEC-031. Report assumptions, actual stop or completion, and residuals.
+Reuse the existing replay with the verified archive and later frozen series, and report a continuous run from 1966 through 1999 without the separate register transfers in the archived years. Preserve the existing 1968 entry point and include its result and the 1967 start as comparisons in the extended report. Older age groups follow SPEC-031. Report assumptions, actual stop or completion, and residuals.
 
-Exercise the report on an in-memory archive and later series. Verify both starts, final residuals with the transfers excluded from the age run, the default 1968 entry point, and the reported stop and exit status when a later negative cell prevents propagation.
+Exercise the report on an in-memory archive and later series. Verify all three starts and final residuals with the transfers excluded from the age run, equality with the default 1968 entry point, and the reported stop and exit status when a later negative cell prevents propagation.
 
 [ADR-010#DEC-003](../adrs/ADR-010.md#dec-003-join-the-series-at-the-observed-1967-stock)

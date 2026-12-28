@@ -110,7 +110,7 @@ De [frysta registerraderna](scb-register-age-groups-1966-1967.csv) behåller de 
 
 Den största kvarvarande gruppresidualen finns bland kvinnor 90+ båda åren, +360 år 1966 och −865 år 1967. Den sammanhängande bruttoåterspelningen når december 1999 från båda startåren utan negativa celler. Start 1966 ger ett mindre absolut riksfel och ett större genomsnittligt cellfel än start 1967. Det är två olika mått på överensstämmelse. [SPEC-033](../specs/SPEC-033.md) · [ADR-010](../adrs/ADR-010.md).
 
-Kör från projektroten. JSON innehåller de verifierade räkningarna och gruppresidualerna i `archive_balances` samt båda ålderskörningarna. Resultaten ovan återskapades med de frysta indata och implementationen från Git-commit `d74aa3f`.
+Kör från projektroten. JSON innehåller de verifierade räkningarna och gruppresidualerna i `archive_balances`, de två arkivstarterna och den ordinarie körningen från 1968 som kontroll. Räkningarna och de två arkivresultaten återskapades med de frysta indata och implementationen från Git-commit `d74aa3f`.
 
 ```powershell
 python -m nativity.historical_archive
