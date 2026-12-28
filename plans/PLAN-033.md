@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -125,3 +125,5 @@ Question: FAIL: contract FAIL SPEC-033#REQ-003 requires the reported stop and ex
 Decision: Both return branches reference the selected stop and exit-status requirement locally. The report and archive input error branch also carry their selected references.
 
 Question: FAIL: contract FAIL SPEC-033#REQ-003/ADR-010#DEC-003 lack local authority at nativity/historical_replay.py:read_national_series: it parses the national population and four gross-flow columns used by historical_archive.main’s extended trajectory but cites only SPEC-031. Counterexample: a blank 1968 immigration cell is rejected by _flows/_count during this scoped replay, yet no named in-scope requirement or decision is traced at read_national_series.
+
+Decision: Cited the national series reader, its required value checks, and the shared gross flow and reporting branches to the archive replay requirement. All 46 tests pass.
