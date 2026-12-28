@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: blocked
+Status: done
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -13,3 +13,5 @@ Controller verification: focused suite failed before implementation, then unit a
 Changed files: ["nativity/historical_replay.py","tests/test_historical_replay.py"]
 
 Question: specs/SPEC-032.md: SPEC-032#REQ-001 needs a decision reference.
+
+Decision: The additional README draft now links a reciprocal proposed ADR while remaining blocked for the operator. Repository check passes and the historical replay requirements and implementation are unchanged.
