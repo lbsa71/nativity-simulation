@@ -5,7 +5,7 @@ sha256: cb6471e22ebff173672bb7c720fec1bfeff0d5767560520fb36f55cdb55609ff
 ---
 # SPEC-034 Annual socioeconomic histories and household accounts
 
-Status: ready
+Status: active
 
 ## REQ-001 Annual individual histories
 
