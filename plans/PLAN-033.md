@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -39,3 +39,5 @@ Decision: Source tables and age definitions are verified in the operator notes. 
 Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::test_missing_transfer_count_is_an_input_error tests only a blank registry_in count; a parser that accepts a blank registry_out count still passes every supplied test, despite the requirement that missing values stop the archive check. SPEC-033#REQ-002: tests/test_historical_archive.py::test_compares_at_common_bounds_and_retains_published_bounds verifies reported bounds and group totals, but an implementation that internally assigns the 5–8 inflow wholly to age 5 while retaining the original Transfer object in its report produces the asserted 5–9 aggregate residual and passes; this contradicts the prohibition on placing interval transfers into a single-age cell.
 
 Decision: Both missing transfer fields are tested in both directions. The end-to-end command compares both gross age trajectories after changing the separately controlled register counts. The register report keeps the changed counts and group balance.
+
+Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::HistoricalArchiveTests.test_control_reader_requires_every_count and ::test_missing_transfer_count_is_an_input_error cover missing control/register counts, but no test makes a required archived age-flow value missing. Counterexample: a parser that converts blank 1966 deaths to 0 accepts `1966,1,0,2,3,,0,0`; the supplied fixtures use zero deaths, so all tests can pass although a missing archived value does not stop the check. SPEC-033#REQ-003: tests/test_historical_archive.py::HistoricalArchiveTests.run_command exercises nativity.historical_archive.main only; it does not exercise or preserve the existing 1968 replay entry point. Counterexample: changing the existing historical replay command to begin in 1969 while archive main retains its tested in-process trajectory passes these tests but violates the required preservation of the 1968 entry point.
