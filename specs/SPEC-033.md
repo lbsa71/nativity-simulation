@@ -1,6 +1,6 @@
 # SPEC-033 Archive extension to 1966
 
-Status: active
+Status: done
 
 ## REQ-001 Verify the archive transcription
 
@@ -35,3 +35,5 @@ Exercise the report on an in-memory archive and later series. Verify all three s
 Use the `population` column for the observed opening and closing stocks, and the four gross-flow columns for the age trajectories.
 
 [ADR-010#DEC-003](../adrs/ADR-010.md#dec-003-join-the-series-at-the-observed-1967-stock)
+
+Review: PLAN-033 (REQ-001, REQ-002, REQ-003) Blind PASS ba7ad10d757768e0e7e544a42867caf5b0321be5c4c32606edb38af58fbea5bf SPEC-033#REQ-001–003 and ADR-010#DEC-001–003 are reciprocally linked, fully implemented with local citations, covered by deterministic in-memory tests, documented with mapped frozen inputs, and the controller reports all required gates passing.
