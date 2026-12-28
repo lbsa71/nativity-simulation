@@ -18,6 +18,8 @@ Review follow-up. Exercise each independent control, an invalid bound at the ope
 
 Review follow-up. Perturb the actual 1965 stock and independently exercise group placement and continuous closure failures. The operator documentation and Swedish roadmap are separate deliverables and are checked against the real run by the controller.
 
+Review follow-up. Invalid count checks cover both printed transfer directions. Compare both complete gross reports with different register inputs while confirming that the register groups do reflect the changed observations.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.

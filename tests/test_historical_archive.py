@@ -56,9 +56,13 @@ class HistoricalArchiveTests(unittest.TestCase):
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     def test_missing_transfer_count_is_an_input_error(self) -> None:
-        content = "year,sex,direction,age_start,age_end,count\n1967,1,registry_in,5,8,\n"
-        with self.assertRaisesRegex(ValueError, "count"):
-            read_transfers(StringIO(content))
+        header = "year,sex,direction,age_start,age_end,count\n"
+        for direction in ("registry_in", "registry_out"):
+            for suffix in ("", ","):
+                with self.subTest(direction=direction, count_omitted=not suffix):
+                    content = f"{header}1967,1,{direction},5,8{suffix}\n"
+                    with self.assertRaisesRegex(ValueError, "count"):
+                        read_transfers(StringIO(content))
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     def test_control_reader_requires_every_count(self) -> None:
@@ -245,8 +249,26 @@ class HistoricalArchiveTests(unittest.TestCase):
             self.assertIsNone(report["years"][-1]["continuous"])
             self.assertEqual(report["years"][-1]["one_year"]["residual"], 0)
 
-    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
-    def run_command(self, stop_year: int | None = None) -> tuple[int, dict[str, Any]]:
+    # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
+    def test_register_transfers_cannot_change_either_gross_age_report(self) -> None:
+        _, baseline = self.run_command()
+        _, changed = self.run_command(registry_in=7)
+        for key in ("gross_replay", "1967_start_gross_replay"):
+            self.assertEqual(baseline[key], changed[key])
+        group = changed["archive_balances"][0]["groups"][0]
+        self.assertEqual(
+            group["transfers"],
+            [
+                {"age_start": 0, "age_end": 0, "direction": "registry_in", "count": 7},
+                {"age_start": 0, "age_end": 0, "direction": "registry_out", "count": 8},
+            ],
+        )
+        self.assertEqual(group["adjusted_residual"], 0)
+
+    # @spec SPEC-033#REQ-002 @spec SPEC-033#REQ-003 @adr ADR-010#DEC-002 @adr ADR-010#DEC-003
+    def run_command(
+        self, stop_year: int | None = None, registry_in: int = 0
+    ) -> tuple[int, dict[str, Any]]:
         age_fields = "year,sex,age,population,births,deaths,immigration,emigration"
         register = ["year,sex,direction,age_start,age_end,count"]
         sex_controls = ["year,sex," + ",".join(CONTROL_FIELDS)]
@@ -256,14 +278,22 @@ class HistoricalArchiveTests(unittest.TestCase):
         national = ["year,population,births,deaths,immigration,emigration"]
         for sex in SEXES:
             archive.extend((f"1965,{sex},0,5,,,,", f"1965,{sex},1+,10,,,,"))
+        registry_out = registry_in + 1
         for year, opening, closing in ((1966, 15, 17), (1967, 17, 19)):
             for sex in SEXES:
                 archive.extend((f"{year},{sex},0,2,3,0,0,0", f"{year},{sex},1+,{opening},0,0,0,0"))
                 register.extend(
-                    (f"{year},{sex},registry_in,0,0,0", f"{year},{sex},registry_out,0,0,1")
+                    (
+                        f"{year},{sex},registry_in,0,0,{registry_in}",
+                        f"{year},{sex},registry_out,0,0,{registry_out}",
+                    )
                 )
-                sex_controls.append(f"{year},{sex},{opening},3,0,0,0,0,1,{closing}")
-            national_controls.append(f"{year},{2 * opening},6,0,0,0,0,2,{2 * closing}")
+                sex_controls.append(
+                    f"{year},{sex},{opening},3,0,0,0,{registry_in},{registry_out},{closing}"
+                )
+            national_controls.append(
+                f"{year},{2 * opening},6,0,0,0,{2 * registry_in},{2 * registry_out},{2 * closing}"
+            )
         national.append("1967,38,6,0,0,0")
         for sex in SEXES:
             later.extend((f"1967,{sex},0,2,,,,", f"1967,{sex},1+,17,,,,"))

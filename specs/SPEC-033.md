@@ -12,7 +12,7 @@ Exercise a distinct disagreement for each stock, gross flow and transfer directi
 
 ## REQ-002 Preserve the resolution of register transfers
 
-Keep the bounds of each published transfer direction, including 1967's printed 5–8 inflow and 5–9 outflow. Report one-year balances at the finest common age resolution that leaves each transfer group whole. An uncovered age span can be reported with zero transfers only once the published transfers reconcile with the closed control. Never place transfers into a single-age cell. Show the register-inclusive continuous balance by sex for the two archive years. Check both group placement and the aggregate closure independently.
+Keep the bounds of each published transfer direction, including 1967's printed 5–8 inflow and 5–9 outflow. Report register adjustments only in whole-group balances and in the two-year continuous balance by sex. The gross single-age report MUST be unaffected by register transfers. Report one-year balances at the finest common age resolution that leaves each transfer group whole. An uncovered age span can be reported with zero transfers only once the published transfers reconcile with the closed control. Check group placement and aggregate closure independently.
 
 Reject an inclusive transfer range whose upper bound falls inside an open stock group. Check that moving an entire transfer group changes the corresponding age diagnostics while preserving the sex total. Check separately that a failure of continuous sex closure is reported even with valid published bounds.
 
