@@ -2,6 +2,16 @@
 
 Målet är en empiriskt grundad årsvis simulering av individer och hushåll i hela Sveriges skala. Varje person ska kunna följas genom utbildning, sysselsättning, inkomster, möjliga och bildade partnerskap, boende, flyttar inom och över Sveriges gränser, graviditetsutfall, födslar och dödlighet. Svenska data och studier är förstahandsunderlag. Utländska resultat används för jämförelser och prövning av överförbarhet. Den förklarande frågan är hur långt ändrade villkor räcker när grundläggande barnönskan hålls konstant. Första barn, uppskjutande, partnerurval och fullbordat barnantal är skilda utfall. [Individmodell och första källprov](individmodell.md).
 
+## Arbetshypotes om välfärd, jämlikhet och teknik
+
+Kan den moderna jämlika välfärdsstaten och teknikutvecklingen tillsammans göra att färre barn föds, även om den grundläggande barnönskan är stabil? Det finns flera tänkbara vägar. De kan ha olika betydelse för första barnet och för beslutet om ytterligare ett barn.
+
+- **Välfärd.** Pensioner och omsorg kan ha minskat beroendet av egna barn för ekonomisk trygghet och hjälp på äldre dagar. Barnomsorg, föräldraförsäkring och bidrag kan samtidigt underlätta för hushåll att få de barn de önskar.
+- **Jämlikhet.** Egen försörjning och utbildning kan förändra när människor bildar par och när ett barn ryms i livet. Pröva även om en jämnare fördelning av omsorg och inkomstbortfall gör nästa barn lättare att få. Tillgång till utbildning och arbete och fördelningen av omsorgen behöver mätas var för sig.
+- **Teknik.** Preventivmedel kan minska oplanerade födslar och flytta tidpunkten för planerade födslar. Digitala partnermarknader kan både förbättra matchningen och göra att det tar längre tid att binda sig. Fertilitetsbehandling kan hjälpa en del av dem som försöker senare att få barn.
+
+Pröva mekanismerna var för sig och i samspel under samma övriga villkor. Följ önskan, försök, oplanerade födslar, ålder vid första födseln och fullbordat barnantal separat. En modell som förklarar uppskjutande behöver också prövas mot om födslarna tas igen senare. Låt samma mekanismer möta både historiska uppgångar och nedgångar utanför anpassningen. Val av källor, historiska institutionspaket och kriterier för prövningen ligger i de öppna forskningsbesluten. [Konkurrerande förklaringar](../specs/SPEC-023.md) · [Historiska motprov](../specs/SPEC-028.md) · [Prövning med konstant grundönskan](../specs/SPEC-029.md).
+
 ## Var vi står
 
 - **Körd syntetisk modell.** Fas 1 räknar förväntade årsflöden från en syntetisk befolkning på 100 000. Standardkörningen för A–D balanserar samtliga 524 scenarioår från 1920 till 2050. De tidigare bostads- och timingförsöken ger hypoteser om mekanismerna. [Modell och indata](phase-1.md) · [Kontrafaktiska körningar](phase-1-counterfactuals.md).
