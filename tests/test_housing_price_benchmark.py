@@ -48,6 +48,9 @@ class HousingPriceBenchmarkTests(unittest.TestCase):
         for invalid_index in ("NaN", "inf", "-12", "missing", ""):
             with self.subTest(invalid_index=invalid_index), self.assertRaises(ValueError):
                 read_prices(StringIO(data.replace("0010,2025,100", f"0010,2025,{invalid_index}")))
+        for invalid_header in ("area,period,value\n", "index,year,region\n", "region,year\n"):
+            with self.subTest(header=invalid_header), self.assertRaisesRegex(ValueError, "columns"):
+                read_prices(StringIO(data.replace(header, invalid_header, 1)))
 
     def test_report_contains_observations_and_unweighted_errors_for_both_references(self) -> None:
         # @spec SPEC-035#REQ-001 @adr ADR-012#DEC-001
