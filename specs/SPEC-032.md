@@ -8,6 +8,12 @@ Use [RFC 8174](https://www.rfc-editor.org/info/rfc8174/) for requirement levels.
 
 The individual research model MUST represent education, employment and income, housing, contraceptive status, biological fertility, identity, and social-network state as distinct time-indexed variables alongside demographic and reproductive state. Each changing variable MUST have an explicit transition, while fixed variables MUST be declared immutable. This covers the agent state and update cycle proposed in README §§2 and 15 but not required by SPEC-006 through SPEC-015.
 
-Proposed decision: Add a compositional AgentState with separate demographic, socioeconomic, relationship, reproductive, biological, and network components. Transition modules consume the previous state and societal environment, emit explicit state changes and events, and remain separate from the existing deterministic Phase 1 aggregate model.
+### Draft acceptance criteria
 
-Question: Confirm acceptance criteria and link a reciprocal ADR before resolving.
+- In an approved individual history fixture, initialize each approved state variable. Record its update or explicitly retain its value at each applicable event.
+- Demonstrate a change in one approved socioeconomic variable can be observed independently of partnership, reproductive and demographic states.
+- Identify which state variables have data-supported transitions and which still require an observation or approved assumption.
+
+[ADR-003#DEC-005](../adrs/ADR-003.md#dec-005-proposed-composition-of-individual-state)
+
+Question: Approve the first individual state variables, the update rules or data governing them, and which of education, work and income, housing, contraception, biological fertility, identity and social networks are required in the first version.
