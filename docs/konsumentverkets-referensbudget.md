@@ -11,4 +11,10 @@
 
 PDF-kopiorna ligger i det lokala körningsarkivet. Äldre öppna datamängder finns listade i EU:s datakatalog. Den testade distributionsadressen för gemensamma kostnader 2024 krävde autentisering. CSV-filen är därför ett eget uttag av de publicerade tabellerna. [EU:s datakatalog](https://data.europa.eu/data/datasets/https-konsumentverket-entryscape-net-store-1-resource-427?locale=sv) · [Konsumentverkets publikationskatalog](https://publikationer.konsumentverket.se/privatekonomi/beraknade-hushallskostnader).
 
+Hämta de två verifierade kopiorna till `outputs/konsumentverket` eller kontrollera de lokala kopiorna med samma kommando.
+
+```powershell
+python -m nativity.consumer_budget_archive
+```
+
 Referensbudgeten beskriver vad ett hushåll kan behöva för de uppräknade varorna och tjänsterna. Normen täcker ungefär 40 procent av hushållets kostnader enligt myndigheten. Hyra, bostadslån och transporter ligger utanför. Hushållsel, vatten och hemförsäkring finns bland de gemensamma posterna. För att använda normen i en sparmodell behöver de kostnaderna först stämmas av mot vad som redan ingår i den valda boendeutgiften. Matmetoden och åldersindelningen ändrades till 2026, så nivåskillnaden mellan utgåvorna kan inte användas som ett rent mått på prisförändring. Modellprovet med nya boendeutgifter behåller den tidigare 2024-matbudgeten för att isolera effekten av att byta boendeprofil. [Konsumentverket om 2026 års metodändring](https://www.konsumentverket.se/nyhet/konsumentverkets-hushallskostnader-for-2026-klara/) · [Omkörningen och de observerade utfallen](hushallssparande-bostadspriser.md#omkörning-med-svenska-boendeutgifter).

@@ -1,7 +1,7 @@
 ---
 specks: 1
 import: ./spec.md
-sha256: 2affdf8f68627c8a0eaadbf03c65407c795289b9d9b9706fe76b063cf2a65603
+sha256: 4b5388d38937d605979772d692685d1926f8bc939abdfe4b7bda52bc0c64c555
 ---
 # SPEC-037 Audit housing costs and disposable budget room
 
