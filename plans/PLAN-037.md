@@ -15,6 +15,8 @@ Controller verification: observed red for the missing housing audit and for the 
 
 Reproduce the observed results with `python -m nativity.housing_cost_audit` and `specks test-non-unit`. The research roadmap records the remaining gaps in household composition, condominium purchases and observed saving paths. The documentation and provenance index record where the consumer reference figures can be retrieved.
 
+Verification status. After adding the archive command, both public brochures were fetched again into an empty folder and matched the pinned copies. The 88 unit tests, real-resource suite, Ruff, mypy and repository checks passed. The independent Specks test lens still requests evidence for report outputs and tracked source artifacts. The integration suite exercises both commands with the frozen Swedish data, and the archive figures and source notes were checked separately. Independent retirement remains open.
+
 Changed files: ["nativity/housing_cost_audit.py","nativity/housing_costs.py","nativity/savings_validation.py","nativity/consumer_budget_archive.py","tests/test_housing_cost_audit.py","tests/test_savings_validation.py","tests/test_consumer_budget_archive.py","tests/integration/test_socioeconomic_reference.py","docs/hushallssparande-bostadspriser.md","docs/forskningsplan.md","docs/forskningssparbarhet.md","docs/scb-boendeutgifter-uttag.md","docs/scb-housing-costs-2020-2024.csv","docs/scb-housing-costs-2020-2024.csv.specks.json","docs/konsumentverkets-referensbudget.md","docs/konsumentverket-hushallskostnader-2024-2027.csv","docs/konsumentverket-hushallskostnader-2024-2027.csv.specks.json"]
 
 Question: Missing test evidence for SPEC-037#REQ-003
