@@ -1,5 +1,69 @@
 # Hushållens sparande och priser på gemensamma marknader
 
+## Körning 2020–2034
+
+Den fleråriga modellen använder individmodellens månadsberäkningar och bokför hushållets likvida medel och finansieringsgap varje år. Den skiljer förlorad lön, föräldrapenning, skatt, barnbidrag, flerbarnstillägg, barnomsorg, övrig konsumtion och boendets kassaflöden. När en hyresgäst köper en bostad dras den faktiskt betalda kontantinsatsen av och bolånet förs in som skuld. Från nästa år betalar hushållet ägarkostnad, ränta och amortering. Bostaden värderas till en gemensam prisnivå inom varje kommun; en värdeförändring tillför inga likvida medel. [SPEC-036](../specs/036-savings-housing/specks.md) · [ADR-013](../adrs/ADR-013.md).
+
+```powershell
+python -m nativity.savings_validation > outputs/savings-market-validation.json
+```
+
+### Sparande och kontantinsats
+
+Exemplet nedan visar sju matchade hushåll i Stockholms kommun, genom 2034. De har samma ingångsinkomster, startkapital, vuxna, hyra och marknad. Barnen tillkommer i juli enligt en förutbestämd ordning som innehåller tvillingfödslar. Det ackumulerade kassaflödet är efter konsumtion, boende, ränta och eventuell amortering och före uttag av kontantinsatsen. Skillnaderna anges i **2024 års kronor**. Likvida medel och bostadskapital rapporteras dessutom som separata årsvisa bestånd i JSON.
+
+| Barn i slutet av perioden | Ackumulerat kassaflöde jämfört med 0 barn, tkr i 2024 års priser | Första året med minsta kontantinsats |
+| ---: | ---: | ---: |
+| 0 | 0 | 2022 |
+| 1 | −662 | 2022 |
+| 2 | −1 176 | 2023 |
+| 3 | −1 563 | 2023 |
+| 4 | −1 845 | 2023 |
+| 5 | −2 041 | 2023 |
+| 6+ (sju födslar) | −2 385 | 2023 |
+
+Med exakt sex födslar blir skillnaden **−2 234 tkr** i samma jämförelse. I Stockholm klarar inget av de matchade hushållen hela finansieringen under de satta kreditvillkoren, trots att de sparar ihop minimiinsatsen. I Göteborg och Malmö köper det matchade hushållet utan barn i den endogena körningen 2033 respektive 2031. Bostadsköpet ger en omedelbar skillnad mellan kontosaldo och bostadskapital. Årtalen i den här körningen är utfall under de angivna scenariovillkoren.
+
+### Priser och utfall utanför anpassningen
+
+Kommunernas faktiska medelköpeskillingar 2020–2025 hölls undan för den endogena körningen. Den fick använda 2019 års medelköpeskilling för att förankra reservpris och öppningskapital tillsammans med observerade löner, KPI och räntor. I en separat körning utgör de faktiska priserna en given prisbana för att pröva köpbarhet. Jämförelsemodellerna använder motsvarande kommunserie 2015–2019. Felmåtten nedan avser **kommunerna**, medan det äldre [prisprovet](#första-svenska-prisprovet) avser storstadsregionernas prisindex.
+
+| Prisberäkning | Medelabsolut procentfel på samma 18 observationer |
+| --- | ---: |
+| Endogena priser med bud och begränsat utbud | 13,75 % |
+| Fryst nivå från 2019 | 14,72 % |
+| Fryst årlig tillväxttakt från 2015–2019 | 7,38 % |
+
+| Kommun 2025 | Modellerat pris, mkr | Faktisk medelköpeskilling, mkr | Signerat fel |
+| --- | ---: | ---: | ---: |
+| Stockholm | 7,95 | 8,85 | −10,21 % |
+| Göteborg | 7,85 | 7,15 | +9,74 % |
+| Malmö | 7,76 | 6,28 | +23,57 % |
+
+I Stockholm 2025 stiger det gemensamma priset från 7,95 till **8,16 mkr** när de övriga, nytillkommande budgivarna alla är barnlösa i jämförelsescenariot. Samma startregler, bostadsutbud och kreditvillkor används. När antalet erbjudna bostäder halveras eller fördubblas blir priset **9,01** respektive **7,36 mkr**. Det här visar att de valda förutsättningarna för utbud och konkurrens är avgörande för prisutfallet. Priskörningen har ännu sämre prognosförmåga än den frysta tillväxttakten.
+
+Budgetkontrollen 2024 jämför disponibel inkomst och konsumtionsutrymme per konsumtionsenhet med SCB. Hushållsvärdet viktas med antal personer. Hushåll med minst tre barn poolas som i den publicerade tabellen. De syntetiska hushållen ligger i tre kommuner och har en antagen fördelning av inkomster och boendeformer. SCB-värdena gäller undersökningens svenska urval. Jämförelsen innehåller därför både modellfel och skillnader i sammansättning.
+
+| Sammanboende efter barnantal | Disponibel inkomst, modell / SCB (tkr) | Kvar efter boende, modell / SCB (tkr) |
+| --- | ---: | ---: |
+| 0 | 471,5 / 477,9 ± 17,4 | 366,3 / 357,1 ± 15,8 |
+| 1 | 377,0 / 360,3 ± 19,7 | 294,3 / 240,0 ± 18,3 |
+| 2 | 334,9 / 339,6 ± 14,5 | 260,6 / 235,2 ± 14,3 |
+| 3+ | 284,4 / 275,8 ± 21,1 | 211,8 / 182,4 ± 14,8 |
+
+Budgeten överskattar utrymmet efter boende för alla grupper med barn. Det är en signal att pröva antagandena om boendestorlek, upplåtelseform, hyra och kassaflöden innan vi litar på sparbanornas nivåer. Som separat kreditkontroll var medianlånet bland de tolv syntetiska förstagångsköpen i körningen med observerade priser **5,65 mkr** och medelbelåningsgraden **79,0 %**. FI:s nationella referens för nya lån vid bostadsköp 2024 var **1,865 mkr** respektive **69,0 %**. De tre kommunerna, småhusurvalet och förstagångsköparna begränsar jämförbarheten. [FI, tabell 1](https://www.fi.se/contentassets/575c373535fd43fda657cd17552488be/svenska-bolan-2025--statistik-tidsserier.pdf#page=1).
+
+### Data, prislistor och antaganden
+
+| Del | Källa eller antagande |
+| --- | --- |
+| Köpeskilling och antal köp | Faktiska permanenta småhus utan tomträtt i Stockholms (0180), Göteborgs (1480) och Malmös (1280) kommun. TAB1169 version 2026-06-05, `Fastighetstyp=220` och `ContentsCode=BO0501C1,BO0501C2`. Antalen redovisas bredvid modelltransaktionerna. Modellens utbud kommer från scenariot. [SCB TAB1169](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__BO__BO0501__BO0501B/FastprisSHRegionAr/). |
+| Ränta, löner och prisnivå | TAB5782 version 2026-11-26, hushåll, bostadslån, referenssektor 1, avtal 0300 och 0400. Modellen använder oviktade årsmedel av de tolv månadsräntorna för nya och utestående avtal. Lönerna är observerade heltidsomräknade sektorsövergripande genomsnitt för kvinnor och män. TAB4352 version 2026-01-15 används för KPI. Makrovärden hålls på 2025 års nivå efter dataperioden. [Bolåneräntor](https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__FM__FM5001__FM5001C/RantaT03N/) · [Löner](https://www.scb.se/hitta-statistik/statistik-efter-amne/arbetsmarknad/loner-och-arbetskostnader/lonestrukturstatistik-hela-ekonomin/pong/tabell-och-diagram/genomsnittlig-manadslon-efter-sektor/) · [KPI TAB4352](https://statistikdatabasen2.scb.se/sv/table/TAB4352). |
+| Daterade taxor och barnkostnader | Förskola **1 688 / 1 125 / 563 / 0 kr**, fritidshem **1 125 / 563 / 563 / 0 kr** per månad vid inkomsttaket 56 250 kr år 2024. Kontrollräkningen täcker båda listornas tak. Modellen antar fasta åldersintervall för inskrivning och 25 % reduktion vid 3–5 år som scenario. Mat utan vardagslunch hämtas från Konsumentverkets 2024-referens från ett års ålder. Mat de första sex månaderna sätts till 500 kr/månad i scenariot. 2024 års nivåer räknas upp eller ned med KPI. [Uppsala 2024](https://www.uppsala.se/avgiftskontroll) · [Arboga 2024](https://arboga.se/nyheter/2023-12-12-hojd-avgift-for-forskola-och-fritidshem.html) · [Konsumentverket 2024](https://stpubshop.blob.core.windows.net/publikationer/kostnadsberakningar-hushallskostnader-2024-konsumentverket_a4c.pdf#page=1). |
+| Familj och hushållsekonomi | Två heltidsarbetande vuxna, en förälder med 50 % lönefrånvaro och tolv ersättningsdagar per månad i sex månader per födelsetillfälle. Försäkringsreglerna är 2024 års reala scenario. Skatt antas till 30 % av lön och föräldrapenning, utan ränteavdrag. Ingångskapital 150 000 kr, övrig konsumtion 14 000 kr/mån, hyra 11 500–14 000 kr/mån och ägarens drift 4 500 kr/mån i 2024 års priser. Modellen inkluderar varken avkastning på sparande, andra inflyttande vuxna eller framtida löneeffekt av ledigheten. |
+| Kredit och bostadsutbud | Den historiska bolånetaksreferensen är 85 % belåning. Modellen håller 15 % som minsta egna insats under hela experimentet. Utöver det antas en buffert på 50 000 kr i 2024 års priser, högst 4,5 gånger utbetald bruttolön i bolån, minst 6 % i stresstest eller aktuell ränta +2 procentenheter, och 2 % amortering på ursprungligt lånebelopp. Fyra försäljningstillfällen och tolv nya bakgrundshushåll per kommun och år, med antagna kapital- och inkomstprofiler. Reservpris 80 % av 2019 års lokala köpeskilling, KPI-justerat. Säljare, ombildningar och flyttkedjor ingår inte. [FI:s historiska bolånetak](https://www.fi.se/contentassets/64c18672c934453b82c17425cd055fae/fi-lantagarbaserade-atgarder-vid-hog-inflation-och-stigande-rantor.pdf#page=6). |
+| Konsumtionsutrymme och sparande | Jämförelsen använder TAB4479-versionen nedan och SCB:s konsumtionsvikter. Ägarens amortering ingår i boendets kassautgift men minskar skulden i balansräkningen. SCB:s boendeutgifter korrigeras för skatteeffekt; den korrigeringen saknas här. Det saknas fortfarande observerade fleråriga spar- och kreditövergångar för exakt 4, 5 och 6+ barn. Inkomstnivåerna räcker inte för att härleda sådana övergångar. [SCB:s definition av ägarens boendeutgifter](https://www.scb.se/hitta-statistik/statistik-efter-amne/hushallens-ekonomi/hushallens-utgifter/hushallens-boendeutgifter/pong/statistiknyhet/hushallens-boendeutgifter-2024/) · [Fryst samlad referensfil](scb-savings-market-reference.csv). |
+
 ## Första svenska prisprovet
 
 SCB:s fastighetsprisindex för permanenta småhus bygger på genomförda köp. [Det frysta uttaget](scb-small-house-price-2015-2025.csv) innehåller 33 observationer för Stor-Stockholm, Stor-Göteborg och Stor-Malmö. Anpassningen använder 2015–2019. De 18 observationerna 2020–2025 hålls undan. En referens behåller nivån 2019. Den andra fortsätter i den takt som index växte mellan 2015 och 2019. [Exakt API-uttag, TAB1149 version 2026-06-05](https://statistikdatabasen.scb.se/api/v2/tables/TAB1149/data?lang=sv&valueCodes%5BRegion%5D=0010%2C0020%2C0030&valueCodes%5BContentsCode%5D=BO0501N9&valueCodes%5BTid%5D=2015%2C2016%2C2017%2C2018%2C2019%2C2020%2C2021%2C2022%2C2023%2C2024%2C2025) · [SPEC-035](../specs/035-housing-price-benchmark/specks.md) · [ADR-012](../adrs/ADR-012.md).
@@ -43,4 +107,4 @@ För en region och bostadstyp behöver varje hushåll ha en budget för boende o
 
 Jämför samma startstock och familjehistorier i båda fallen. Håll utbud och kreditvillkor fasta i den första jämförelsen av köpkraftsförändring. Pröva sedan andra utbudsvillkor och separata segment. Om två grupper söker helt olika bostäder ska deras bud i det separata motprovet inte påverka varandras priser. För en annan knapp resurs behöver pris- eller kömekanismen följa dess egna villkor. En reglerad avgift kan täcka en begränsad plats, och ökad efterfrågan kan då ge kö eller ändrat nyttjande. [Fas 1:s tidigare pristrycksscenario](phase-1-counterfactuals.md#bostadsmarknad-och-hushållets-fasta-åtaganden).
 
-För nästa implementation krävs en avstämd sparbalans och en dokumenterad regional pris- och utbudsserie. Jämför det förklarande prissteget mot båda körda referenserna ovan. Pröva dessutom kontantinsats och flyttning på oberoende data. Val av marknadsindelning, långsiktiga kredit- och utbudsreaktioner samt åtkomst till länkade observationer ligger kvar som forskningsbeslut.
+Den implementerade sparbalansen och det första förklarande prissteget är körda. Innan modellen används för långsiktiga slutsatser behöver utbud och köarprofil gemensamma lokala källor. Pröva också kontantinsats, flyttning och senare lönebanor på länkade och oberoende data. Val av marknadsindelning, långsiktiga kredit- och utbudsreaktioner samt tillgång till observationer efter exakt barnantal ligger kvar som forskningsbeslut.

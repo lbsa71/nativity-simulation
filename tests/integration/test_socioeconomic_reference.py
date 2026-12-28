@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import unittest
+from itertools import pairwise
 
 
 class SocioeconomicReferenceTests(unittest.TestCase):
@@ -80,3 +81,52 @@ class SocioeconomicReferenceTests(unittest.TestCase):
         )
         self.assertAlmostEqual(report["level_mape"], 15.27, places=2)
         self.assertAlmostEqual(report["growth_mape"], 9.83, places=2)
+
+    def test_savings_command_matches_observations_and_reconciles_every_path(self) -> None:
+        # @spec SPEC-036#REQ-001 @adr ADR-013#DEC-001
+        # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+        completed = subprocess.run(
+            [sys.executable, "-m", "nativity.savings_validation"],
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+        )
+        report = json.loads(completed.stdout)
+        holdout = report["holdout"]
+        self.assertEqual(holdout["coverage"], [18, 18])
+        self.assertEqual(
+            {
+                row["municipality"]: row["observed"]
+                for row in holdout["rows"]
+                if row["year"] == 2025
+            },
+            {"Stockholm": 8_850_000, "Göteborg": 7_154_000, "Malmö": 6_284_000},
+        )
+        self.assertEqual(
+            report["budget_diagnostic_2024"]["SBMB3+"]["room"]["observed_tsek_per_unit"], 182.4
+        )
+        self.assertEqual(
+            report["mortgage_diagnostic_2024"]["observed_median_mortgage_sek"], 1_865_000
+        )
+        self.assertEqual(report["tariff_verified_2024"]["preschool"], [1688, 1125, 563, 0])
+        for mode in ("endogenous_paths", "observed_price_paths"):
+            for paths in report[mode].values():
+                self.assertEqual(list(paths), ["0", "1", "2", "3", "4", "5", "6+"])
+                for path in paths.values():
+                    years = path["yearly"]
+                    self.assertEqual(len(years), 15)
+                    for row in years:
+                        opening = row["account"]["opening"]
+                        closing = row["closing"]
+                        self.assertEqual(
+                            closing["cash"] - closing["shortfall"],
+                            opening["cash"]
+                            - opening["shortfall"]
+                            + row["cash_flow_before_purchase"]
+                            - row["deposit_paid"],
+                        )
+                        self.assertEqual(
+                            row["net_worth"], closing["cash"] - closing["shortfall"] + row["equity"]
+                        )
+                    for prev, following in pairwise(years):
+                        self.assertEqual(following["account"]["opening"], prev["closing"])
