@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -99,3 +99,5 @@ Decision: Each individual opening flow and all eight actual year-sex transfer di
 Question: FAIL: tests FAIL @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001: tests/test_historical_archive.py::test_command_rejects_a_blank_required_archive_count tests only a 1966 row; an implementation that accepts a blank 1965 opening `population` while rejecting later blanks passes, despite required complete archived stock cells. tests/test_historical_archive.py::test_command_rejects_missing_duplicate_and_unprinted_zero_register_rows patches the published bounds to only `(0,0)`; an implementation that validates only that key and omits actual published age groups passes. @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002: tests/test_historical_archive.py::test_compares_at_common_bounds_and_retains_published_bounds constructs `Transfer` objects directly, so a `read_transfers` implementation that rewrites CSV inflow `5–8` to `5–9` passes while violating preservation of printed bounds. @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003: tests/test_historical_archive.py::test_join_preserves_archived_flows_and_checks_cells supplies only sex `1`; an implementation that compares 1967 archive/later stock only for sex `1` passes although a mismatching sex `2` stock cell must reject the join.
 
 Decision: Tested blank age stock counts in 1965, 1966 and 1967; the full 144 published register keys and preservation of inflow 5–8 in the actual reader; and unchanged-total age stock mismatches for both sexes at the join. All 45 tests pass.
+
+Question: FAIL: contract FAIL SPEC-033#REQ-001 requires rejection of absent archive CSV keys, but nativity/historical_replay.py::_read_rows (the `if missing:` branch) is cited only to SPEC-031/ADR-009, with no SPEC-033#REQ-001 or ADR-010#DEC-001 authority. Concrete counterexample: remove the `population` header from the archive CSV; this consequential rejection executes an uncovered branch. ULTRA-SDD rejects the missing local authority even though the check behaves correctly.
