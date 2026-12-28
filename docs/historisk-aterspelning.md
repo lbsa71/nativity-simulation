@@ -44,6 +44,53 @@ Uttagen använder SCB:s JSON-stat i PxWeb API v2 med `lang=sv` och de angivna `v
 
 Årtalsintervallen skrivs som kommaseparerade årskoder i API-anropet. De frysta åldersraderna har en stock för vart och ett av 33 år och fyra bruttoflöden för de 32 återspelningsåren. Samtliga 33 summerade stockar stämmer med riksserien. Åldersraden `tot` används inte som en extra cell. För 1967 används den publicerade 95-årsraden som öppen grupp och de ej redovisade äldre raderna utelämnas. För senare år samlas eventuella stockrader från 100 år och uppåt i `100+`. Flöden för öppningsåret behövs inte i åldersuttaget.
 
+## Avstämning före 1968 med tryckta registeruppgifter
+
+SCB redovisade överföringar till och från boken över obefintliga separat. Lägg dem som två egna flöden. Då balanserar riket varje år 1961–1967 från en enda öppningsstock i december 1960. I december 1967 blir slutstocken 7 892 774. För 1958–1960 återstår residualerna +472, −2 128 och −683 personer när samma överföringar ingår. Alla tre avvikelserna lämnas synliga.
+
+För 1966 och 1967 transkriberades också de fyra bruttoflödena efter kön från årsvolymerna. Samtliga summerar till TAB4365. För 1966 är residualerna före registeröverföringarna −987 för män och −585 för kvinnor. För 1967 är de −1 301 och −594. De tryckta registeröverföringarna förklarar alla fyra residualer exakt. Könsstockarna kommer från TAB5890. [Folkmängdens förändringar 1966, tabell 4.11, 5.1, 7.7 och 7.10](https://share.scb.se/ov9993/data/historisk%20statistik/SOS%201911-%2FBefolkningsstatistik%2FFolkm%C3%A4ngdens%20f%C3%B6r%C3%A4ndringar%20%28SOS%29%201961-1966%2FBefolkning-Folkmangdens-forandringar-1966.pdf) · [Befolkningsförändringar 1967, del 3, tabell 4.6, 5.6, 7.8 och 7.11](https://share.scb.se/OV9993/Data/Historisk%20statistik/SOS%201911-/Befolkningsstatistik/Befolkningsf%C3%B6r%C3%A4ndringar/Befolkningsf%C3%B6r%C3%A4ndringar.%20Del%203%2C%20Hela%20riket%20%28SOS%29%201967-1990/Befolkning-Befolkningsforandringar-1967-Del-3.pdf).
+
+Kör om från projektroten med de frysta [rikstalen](scb-national-1958-1967-adjustments.csv) och [könstalen](scb-sex-1966-1967-adjustments.csv).
+
+```powershell
+@'
+import csv
+
+def rows(path):
+    with open(path, newline="", encoding="utf-8") as file:
+        return [{key: int(value) for key, value in row.items()} for row in csv.DictReader(file)]
+
+def change(row):
+    return row["births"] - row["deaths"] + row["immigration"] - row["emigration"]
+
+def register(row):
+    return row["registry_in"] - row["registry_out"]
+
+national = {row["year"]: row for row in rows("docs/scb-national-1958-1967-adjustments.csv")}
+population = national[1961]["opening"]
+for year in range(1961, 1968):
+    row = national[year]
+    population += change(row) + register(row)
+    assert population == row["observed"], year
+print(f"1961–1967: 7/7 national balances, final stock {population}")
+
+by_sex = rows("docs/scb-sex-1966-1967-adjustments.csv")
+for year in (1966, 1967):
+    pair = [row for row in by_sex if row["year"] == year]
+    assert {row["sex"] for row in pair} == {1, 2}
+    for field in ("opening", "births", "deaths", "immigration", "emigration", "registry_in", "registry_out", "observed"):
+        assert sum(row[field] for row in pair) == national[year][field], (year, field)
+    for row in pair:
+        assert row["opening"] + change(row) + register(row) == row["observed"], row
+print("1966–1967: 4/4 year-sex balances")
+
+earlier = [row["observed"] - row["opening"] - change(row) - register(row)
+           for year, row in national.items() if year < 1961]
+assert earlier == [472, -2128, -683]
+print(f"1958–1960 remaining residuals: {earlier}")
+'@ | python -
+```
+
 ## Nästa steg mot tidigare år
 
-Pröva först 1967 års samtida riksvolym och serien för 1961–1966. Fastställ om båda bruttoflödena publiceras per kön och med tillräckligt jämförbar ålder för att kunna åldra stocken ett år. Om en källa bara har femåriga åldersgrupper eller ålder vid händelsen behövs en dokumenterad metod för att jämföra den med årets slut. Kör under tiden den upplösning som faktiskt stöds. Gå därefter vidare mot 1950, med folkräkningarna som kontrollpunkter och separat kontroll av vilka döds- och födelseserier som kan kopplas till stocken. [SCB:s riksvolymer 1967–1990](https://www.scb.se/hitta-statistik/statistik-efter-amne/befolkning-och-levnadsforhallanden/befolkningens-sammansattning-och-utveckling/befolkningsstatistik/produktrelaterat/Fordjupad-information/aldre-efterfragad-befolkningsstatistik/befolkningsforandringar-1967-1990/) · [Folkmängdens förändringar 1961–1966](https://www.scb.se/hitta-statistik/aldre-statistik/innehall/sveriges-officiella-statistik-sos/befolkningsstatistik-19112001/folkmangdens-forandringar-19611966/).
+1967 års tabell 7.8 har båda bruttoflödena efter kön och ålder vid årets slut. Tabell 5.7 redovisar dödsfall efter födelseår och kön. 1966 års motsvarande tabeller är 7.7 och 5.12. De tryckta årsvolymerna redovisar också registeröverföringar i grövre åldersgrupper. Skriv av ettårsraderna, verifiera delsummorna mot de körda könsbalanserna och behåll de grövre registerjusteringarna på den upplösning där de observerats. Undersök därefter 1958–1960 års återstående residualer och tidigare källsteg mot 1950. [SCB:s riksvolymer 1967–1990](https://www.scb.se/hitta-statistik/statistik-efter-amne/befolkning-och-levnadsforhallanden/befolkningens-sammansattning-och-utveckling/befolkningsstatistik/produktrelaterat/Fordjupad-information/aldre-efterfragad-befolkningsstatistik/befolkningsforandringar-1967-1990/) · [Folkmängdens förändringar 1961–1966](https://www.scb.se/hitta-statistik/aldre-statistik/innehall/sveriges-officiella-statistik-sos/befolkningsstatistik-19112001/folkmangdens-forandringar-19611966/).
