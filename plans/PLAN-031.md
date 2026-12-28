@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: blocked
+Status: done
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -31,3 +31,5 @@ Question: FAIL: tests FAIL SPEC-031#REQ-001 requires explicit rejection of blank
 Decision: The tests provide each gross-flow field explicitly with an empty value and check an all-blank flow row in a replay year. Mutations interpreting empty fields as zero or skipping the entire required row both failed the new tests. The 26 unit tests and static gates pass.
 
 Question: FAIL: tests FAIL SPEC-031#REQ-001 is not meaningfully covered for omitted CSV fields or blank replay-row codes: tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_duplicate_and_missing_cells_and_flow_values only truncates a final row/cell, not a required header; an otherwise valid CSV lacking the `emigration` header can be accepted while all tests pass. tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_blank_opening_stock_fields only blanks codes in an opening-stock row; `2002,,3+,36,0,0,0,0` is an untested blank required replay-row code. Additionally, tests/test_historical_replay.py::HistoricalReplayTests.test_module_writes_the_report_on_both_exit_paths is cited only to SPEC-031#REQ-003 and ADR-009#DEC-002, but its `open_age`, `one_year`, and `stopped` assertions govern SPEC-031#REQ-001/ADR-009#DEC-001 and SPEC-031#REQ-002/ADR-009#DEC-001/DEC-002; the local authority is missing for those distinct asserted behaviors.
+
+Decision: The readers now validate every required header before parsing data. A test removing each heading failed before this change and passes now for both CSV inputs. Blank-code tests cover both opening and later rows. The module-dispatch test includes the citations for all three requirements. All 27 unit tests, static checks and the main historical run pass.
