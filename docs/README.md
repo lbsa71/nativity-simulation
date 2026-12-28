@@ -8,6 +8,7 @@
 - [Spårbarhet för forskningsunderlag, partnerhypotes och svenska datakällor](forskningssparbarhet.md)
 - [Forskningsplan för Nativity](forskningsplan.md)
 - [Årsvis individ- och hushållsmodell med svenska källor och validering](individmodell.md)
+- [Hushållens sparande, prislistor och kört bostadsprisprov](hushallssparande-bostadspriser.md)
 - [Kört syntetiskt nollprov för dejtingappar och barnönskan](dejtingapp-nollprov.md)
 - [Svensk befolkningsbalans · körd källkontroll](scb-befolkningsbalans.md)
 - [Historisk återspelning från 1966 · körda etapper bakåt](historisk-aterspelning.md)
