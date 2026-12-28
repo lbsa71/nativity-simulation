@@ -14,7 +14,6 @@
     {
       "path": "tests/integration/test_socioeconomic_reference.py",
       "role": "non-unit",
-      "trace": true,
       "reason": "Runs the real validation command and reads the committed Swedish reference file.",
       "provenance": "PLAN-034 held-out Swedish aggregate validation."
     },

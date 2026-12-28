@@ -11,7 +11,11 @@ from nativity.household_economy import (
     StateChange,
     simulate_household_year,
 )
-from nativity.household_policy import child_transfers, income_based_daily_benefit
+from nativity.household_policy import (
+    child_transfers,
+    income_based_daily_benefit,
+    reference_child_costs,
+)
 
 
 class HouseholdEconomyTests(unittest.TestCase):
@@ -239,3 +243,25 @@ class HouseholdEconomyTests(unittest.TestCase):
         self.assertIsNone(result.totals.gross_cash_after_child_cost)
         self.assertEqual(result.totals.other_reference_child_cost, 5720)
         self.assertEqual(result.totals.child_allowance, 2500)
+
+    def test_reference_costs_match_all_published_age_bands(self) -> None:
+        # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
+        # Konsumentverket 2024, monthly food with all meals at home and other individual costs.
+        food = (
+            (None,) * 6
+            + (1090,) * 6
+            + (1220,) * 12
+            + (1630,) * 48
+            + (2380,) * 48
+            + (2990,) * 48
+            + (3600,) * 48
+        )
+        other = (
+            (2860,) * 12 + (2800,) * 36 + (2000,) * 36 + (2160,) * 48 + (2270,) * 48 + (2720,) * 36
+        )
+        expected = list(zip(food, other, strict=True))
+        self.assertEqual(len(expected), 216)
+        self.assertEqual([reference_child_costs(age) for age in range(216)], expected)
+        for invalid_age in (-1, 216):
+            with self.subTest(age=invalid_age), self.assertRaisesRegex(ValueError, "child age"):
+                reference_child_costs(invalid_age)
