@@ -10,10 +10,12 @@ from pathlib import Path
 from statistics import mean
 from typing import TextIO
 
-# @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+# @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
 type Group = tuple[str, int]
-type Flow = tuple[int, int, int, int]
 SEXES = ("1", "2")
+
+# @spec SPEC-031#REQ-002 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
+type Flow = tuple[int, int, int, int]
 FLOW_FIELDS = ("births", "deaths", "immigration", "emigration")
 
 
@@ -134,7 +136,7 @@ def read_age_series(stream: TextIO) -> dict[int, AgeTable]:
     return observations
 
 
-# @spec SPEC-031#REQ-003 @adr ADR-009#DEC-002
+# @spec SPEC-031#REQ-001 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
 def read_national_series(stream: TextIO) -> dict[int, Observation]:
     observations: dict[int, Observation] = {}
     for row in _read_rows(stream, ("year", "population", *FLOW_FIELDS)):
@@ -153,7 +155,7 @@ def _stock(table: AgeTable, open_age: int) -> Counter[Group]:
     return stock
 
 
-# @spec SPEC-031#REQ-002 @adr ADR-009#DEC-002
+# @spec SPEC-031#REQ-002 @spec SPEC-031#REQ-003 @adr ADR-009#DEC-001 @adr ADR-009#DEC-002
 def _net(flow: Flow) -> int:
     births, deaths, immigration, emigration = flow
     return births - deaths + immigration - emigration
@@ -198,6 +200,7 @@ def replay(
     start_year: int,
     end_year: int,
 ) -> Report:
+    # @spec SPEC-031#REQ-001 @adr ADR-009#DEC-001
     if start_year > end_year:
         raise ValueError("Start year must be at or before end year")
     for year in range(start_year - 1, end_year + 1):
@@ -205,6 +208,7 @@ def replay(
             raise ValueError(f"Missing observations for {year}")
 
     open_age = min(age_data[year].open_age for year in range(start_year - 1, end_year + 1))
+    # @spec SPEC-031#REQ-002 @adr ADR-009#DEC-002
     previous = carried = _stock(age_data[start_year - 1], open_age)
     stopped = None
     results: list[YearResult] = []
@@ -266,6 +270,7 @@ def main() -> int:
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(asdict(result), indent=2))
+    # @spec SPEC-031#REQ-002 @adr ADR-009#DEC-002
     return int(result.stopped is not None)
 
 
