@@ -2,6 +2,7 @@ import json
 import unittest
 from collections import Counter
 from io import StringIO
+from itertools import product
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -67,12 +68,13 @@ class HistoricalArchiveTests(unittest.TestCase):
 
     # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
     def test_control_reader_requires_every_count(self) -> None:
-        header = "year,sex," + ",".join(CONTROL_FIELDS)
-        for field in CONTROL_FIELDS:
-            with self.subTest(field=field):
+        for field, by_sex in product(CONTROL_FIELDS, (False, True)):
+            with self.subTest(field=field, by_sex=by_sex):
+                header = ("year,sex," if by_sex else "year,") + ",".join(CONTROL_FIELDS)
+                key = "1967,1" if by_sex else "1967"
                 counts = ",".join("" if col == field else "0" for col in CONTROL_FIELDS)
                 with self.assertRaisesRegex(ValueError, field):
-                    read_controls(StringIO(f"{header}\n1967,1,{counts}\n"), by_sex=True)
+                    read_controls(StringIO(f"{header}\n{key},{counts}\n"), by_sex=by_sex)
 
     # @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002
     def test_rejects_a_transfer_interval_that_splits_the_open_age(self) -> None:
@@ -148,18 +150,18 @@ class HistoricalArchiveTests(unittest.TestCase):
                 ),
             ],
         )
-        for field in CONTROL_FIELDS:
-            with self.subTest(field=field, balance="sex"):
+        for field, year in product(CONTROL_FIELDS, (1966, 1967)):
+            with self.subTest(field=field, balance="sex", year=year):
                 altered = dict(by_sex)
-                control = by_sex[1967, "2"]
-                altered[1967, "2"] = control | {field: control[field] + 1}
-                with self.assertRaisesRegex(ValueError, f"1967 sex 2.*{field}"):
+                control = by_sex[year, "2"]
+                altered[year, "2"] = control | {field: control[field] + 1}
+                with self.assertRaisesRegex(ValueError, f"{year} sex 2.*{field}"):
                     audit_archive(archive, transfers, altered, national)
-            with self.subTest(field=field, balance="national"):
+            with self.subTest(field=field, balance="national", year=year):
                 altered = dict(national)
-                control = national[1967, ""]
-                altered[1967, ""] = control | {field: control[field] + 1}
-                with self.assertRaisesRegex(ValueError, f"1967 national.*{field}"):
+                control = national[year, ""]
+                altered[year, ""] = control | {field: control[field] + 1}
+                with self.assertRaisesRegex(ValueError, f"{year} national.*{field}"):
                     audit_archive(archive, transfers, by_sex, altered)
 
         # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001

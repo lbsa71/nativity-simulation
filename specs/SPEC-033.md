@@ -6,7 +6,7 @@ Status: active
 
 The 1965 opening stock and the 1966–1967 closing stocks and gross flows MUST match the independently closed balances by year and sex. Verify each gross flow and both directions of register transfer individually. Verify the sum of each sex pair against the national control. Missing values and disagreements MUST stop the archive check. The frozen inputs are `scb-age-sex-1965-1967.csv`, `scb-register-age-groups-1966-1967.csv` and the existing sex and national adjustment controls.
 
-Exercise a distinct disagreement for each stock, gross flow and transfer direction, including a change to the actual 1965 opening stock. Test missing values in the controls, archive stock and archive flows.
+Exercise a distinct disagreement for each stock, gross flow and transfer direction in both replay years, including a change to the actual 1965 opening stock. Test missing values in both sets of controls, the archive stock and the archive flows.
 
 [ADR-010#DEC-001](../adrs/ADR-010.md#dec-001-check-each-archived-series)
 
