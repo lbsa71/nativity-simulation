@@ -19,7 +19,7 @@ Verify per-cell pooling and explicit rejection of blank required codes and count
 
 From: FR-002
 
-Verify cell placement after aging and flow application in addition to the resulting population totals.
+Verify cell placement after aging and flow application in addition to the resulting population totals. Births and immigration add to the stock. Deaths and emigration subtract.
 
 [ADR-009#DEC-001](../../adrs/ADR-009.md#dec-001-harmonize-at-the-coarsest-observed-open-age) · [ADR-009#DEC-002](../../adrs/ADR-009.md#dec-002-keep-replay-modes-and-source-residuals-visible)
 
