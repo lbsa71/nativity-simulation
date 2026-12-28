@@ -5,7 +5,7 @@ sha256: f21fb115e34b09e26f506757854b1f67baf5d9c14375bae120ff054ed65d6746
 ---
 # SPEC-031 Historical demographic replay
 
-Status: active
+Status: done
 
 ## REQ-001 Harmonize the observation window
 
@@ -30,3 +30,5 @@ From: FR-003
 Verify the reported residual and mean absolute cell error for each year of a multi-year fixture.
 
 [ADR-009#DEC-002](../../adrs/ADR-009.md#dec-002-keep-replay-modes-and-source-residuals-visible)
+
+Review: PLAN-031 (REQ-001, REQ-002, REQ-003) Blind PASS 0b63cf3c77e8a9561d11f36447303aa51dd31f0036f50ff355443241a78eeebb REQ-001–003 match ADR-009, implementation, focused unit evidence, reciprocal links, pinned spec, affected docs, and the controller’s successful suite result.
