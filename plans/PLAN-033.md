@@ -16,6 +16,8 @@ Changed files: ["nativity/historical_archive.py","tests/test_historical_archive.
 
 Review follow-up. Exercise each independent control, an invalid bound at the open age, and both outcomes of the command using in-memory files and distinct adjusted and gross residuals.
 
+Review follow-up. Perturb the actual 1965 stock and independently exercise group placement and continuous closure failures. The operator documentation and Swedish roadmap are separate deliverables and are checked against the real run by the controller.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.

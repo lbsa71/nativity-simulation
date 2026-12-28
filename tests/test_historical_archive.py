@@ -157,6 +157,33 @@ class HistoricalArchiveTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, f"1967 national.*{field}"):
                     audit_archive(archive, transfers, by_sex, altered)
 
+        # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+        bad_opening = archive[1965].cells | {("1", 0): Observation(6, None)}
+        with self.assertRaisesRegex(ValueError, "1966 sex 1.*opening"):
+            audit_archive(archive | {1965: AgeTable(3, bad_opening)}, transfers, by_sex, national)
+
+        # @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002
+        moved = transfers | {
+            (1966, "1"): [Transfer(2, 2, "registry_in", 2), Transfer(2, 2, "registry_out", 1)]
+        }
+        misplaced = audit_archive(archive, moved, by_sex, national)[0]
+        self.assertEqual(misplaced["adjusted_continuous_population"], 27)
+        groups = misplaced["groups"]
+        assert isinstance(groups, list)
+        self.assertEqual([row["adjusted_residual"] for row in groups], [2, -2, 0])
+
+        # @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002
+        bad_closing = archive[1966].cells | {("1", 0): Observation(7, flows[0])}
+        adjusted_controls = by_sex | {(1966, "1"): by_sex[1966, "1"] | {"observed": 28}}
+        adjusted_national = national | {(1966, ""): national[1966, ""] | {"observed": 55}}
+        with self.assertRaisesRegex(ValueError, "1966 sex 1.*carried"):
+            audit_archive(
+                archive | {1966: AgeTable(3, bad_closing)},
+                transfers,
+                adjusted_controls,
+                adjusted_national,
+            )
+
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     def test_join_preserves_archived_flows_and_checks_cells(self) -> None:
         earlier = AgeTable(
