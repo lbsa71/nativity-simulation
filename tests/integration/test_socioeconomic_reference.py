@@ -1,0 +1,58 @@
+import json
+import subprocess
+import sys
+import unittest
+
+
+class SocioeconomicReferenceTests(unittest.TestCase):
+    def test_command_compares_frozen_published_swedish_2024_cells(self) -> None:
+        # @spec SPEC-034#REQ-003 @adr ADR-011#DEC-003
+        completed = subprocess.run(
+            [sys.executable, "-m", "nativity.socioeconomic_validation"],
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+        )
+        report = json.loads(completed.stdout)
+        # Sweden, ages 20–64, December 2024. SCB TAB6666's employed and population columns.
+        official_bas = {
+            ("1", "compulsory"): (225943, 347342),
+            ("1", "upper_secondary"): (1188795, 1426945),
+            ("1", "tertiary"): (993745, 1148091),
+            ("1", "unknown"): (67860, 131953),
+            ("2", "compulsory"): (129141, 239775),
+            ("2", "upper_secondary"): (877216, 1103886),
+            ("2", "tertiary"): (1285470, 1479322),
+            ("2", "unknown"): (36447, 102972),
+        }
+        self.assertEqual(
+            {
+                (row["holdout"]["sex"], row["holdout"]["education"]): (
+                    row["holdout"]["employed"],
+                    row["holdout"]["population"],
+                )
+                for row in report["bas_cells"]
+            },
+            official_bas,
+        )
+        for row in report["bas_cells"]:
+            self.assertEqual(row["holdout"]["year"], 2024)
+            self.assertEqual([cell["year"] for cell in row["training"]], [2022, 2023])
+
+        # Sweden, all occupations and sectors. SCB TAB5844 full-time monthly wages in SEK.
+        official_wages = {
+            ("1", "25-34"): 38800,
+            ("1", "35-44"): 45200,
+            ("2", "25-34"): 36000,
+            ("2", "35-44"): 40800,
+        }
+        self.assertEqual(
+            {
+                (row["holdout"]["sex"], row["holdout"]["age"]): row["holdout"]["monthly_sek"]
+                for row in report["wage_cells"]
+            },
+            official_wages,
+        )
+        self.assertAlmostEqual(report["employment_mae_pp"]["persistence"], 0.7551882984311185)
+        self.assertAlmostEqual(report["education_mae_pp"], 0.349939157266129)
+        self.assertEqual(report["wage_mae_sek"], 1550)

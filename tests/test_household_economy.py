@@ -52,8 +52,11 @@ class HouseholdEconomyTests(unittest.TestCase):
             simulate_household_year(2024, (Adult("a", opening, (StateChange(13),)),))
         with self.assertRaisesRegex(ValueError, "duplicate .*month"):
             simulate_household_year(2024, (Adult("a", opening, (StateChange(1), StateChange(1))),))
-        with self.assertRaisesRegex(ValueError, "wages"):
-            simulate_household_year(2024, (Adult("a", opening, (StateChange(1, fte_percent=1),)),))
+        for month in range(1, 13):
+            earlier = (StateChange(1, enrolled=True),) if month > 1 else ()
+            invalid = Adult("a", opening, earlier + (StateChange(month, fte_percent=1),))
+            with self.subTest(month=month), self.assertRaisesRegex(ValueError, "wages"):
+                simulate_household_year(2024, (invalid,))
 
     def test_payroll_is_attributed_to_each_adult_through_employment_changes(self) -> None:
         # @spec SPEC-034#REQ-001 @adr ADR-011#DEC-001
@@ -155,6 +158,13 @@ class HouseholdEconomyTests(unittest.TestCase):
             [child_transfers(count) for count in range(7)],
             [(0, 0), (1250, 0), (2500, 150), (3750, 730), (5000, 1740), (6250, 2990), (7500, 4240)],
         )
+        for count in range(5, 25):
+            prior_allowance, prior_supplement = child_transfers(count - 1)
+            allowance, supplement = child_transfers(count)
+            with self.subTest(eligible_children=count):
+                self.assertEqual(
+                    (allowance - prior_allowance, supplement - prior_supplement), (1250, 1250)
+                )
         children = (
             ChildMonth("a", 9, 0, False, food_override_sek=500, extra_direct_cost_sek=30),
             ChildMonth("b", 9, 0, False, food_override_sek=500),

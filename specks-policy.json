@@ -12,6 +12,12 @@
       "provenance": "CLI smoke test from the Phase 1 implementation in commit 5bd19fa."
     },
     {
+      "path": "tests/integration/test_socioeconomic_reference.py",
+      "role": "non-unit",
+      "reason": "Runs the real validation command and reads the committed Swedish reference file.",
+      "provenance": "PLAN-034 held-out Swedish aggregate validation."
+    },
+    {
       "path": "docs/scb-age-sex-1965-1967.csv",
       "role": "config",
       "trace": true
