@@ -5,6 +5,7 @@
 Den fleråriga modellen använder individmodellens månadsberäkningar och bokför hushållets likvida medel och finansieringsgap varje år. Den skiljer förlorad lön, föräldrapenning, skatt, barnbidrag, flerbarnstillägg, barnomsorg, övrig konsumtion och boendets kassaflöden. När en hyresgäst köper en bostad dras den faktiskt betalda kontantinsatsen av och bolånet förs in som skuld. Från nästa år betalar hushållet ägarkostnad, ränta och amortering. Bostaden värderas till en gemensam prisnivå inom varje kommun; en värdeförändring tillför inga likvida medel. [SPEC-036](../specs/036-savings-housing/specks.md) · [ADR-013](../adrs/ADR-013.md).
 
 ```powershell
+New-Item -ItemType Directory -Force outputs | Out-Null
 python -m nativity.savings_validation > outputs/savings-market-validation.json
 ```
 

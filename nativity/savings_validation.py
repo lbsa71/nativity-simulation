@@ -63,6 +63,13 @@ _RESERVE_SHARE = Decimal("0.80")
 _INFANT_FOOD = 500
 _PRESCHOOL_FEE_FACTOR = Decimal("0.75")
 _ANNUAL_ENTRANTS = 12
+# @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+_EVIDENCE_LIMITS = {
+    "published_budget_groups": ("0", "1", "2", "3+"),
+    "saving_paths_by_exact_parity_observed": False,
+    "mortgage_access_by_exact_parity_observed": False,
+    "mortgage_observation_population": "Swedish borrowers with new mortgages for home purchases",
+}
 
 type Key = tuple[str, str, int, str]
 type Reference = dict[Key, Decimal]
@@ -634,6 +641,7 @@ def report(data: Reference) -> dict[str, object]:
         "holdout": _housing_holdout(data, central),
         "budget_diagnostic_2024": _budget_comparison(data, playback),
         "mortgage_diagnostic_2024": _mortgage_comparison(data, playback),
+        "evidence_limits": _EVIDENCE_LIMITS,
         "assumptions": {
             "frozen_after": _YEARS[-1],
             "matched_birth_schedules": {

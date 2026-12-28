@@ -77,3 +77,17 @@ class SavingsMarketTests(unittest.TestCase):
             clear_market({"b": offer, "a": offer}, 1, 900_000, Decimal("0.15")).winners,
             ("a",),
         )
+
+    def test_existing_owners_and_unfunded_households_cannot_bid(self) -> None:
+        # @spec SPEC-036#REQ-002 @adr ADR-013#DEC-002
+        book = Budget(440_000, 440_000, 0, 110_000, 0, 0, 0, 0, 100_000)
+        owner = Balance(
+            cash=400_000, mortgage=700_000, purchase_price=950_000, original_mortgage=750_000
+        )
+        unfunded = Balance(shortfall=1_000)
+        for balance in (owner, unfunded):
+            with self.subTest(balance=balance):
+                self.assertEqual(
+                    eligible_offer(balance, book, 35_000, Decimal("0.04"), CreditRules()),
+                    Offer(0, 0),
+                )

@@ -13,6 +13,7 @@ from nativity.savings_validation import (
     annual_budget,
     childcare_fee,
     matched_families,
+    report,
     run_city,
     verify_tariffs,
 )
@@ -43,6 +44,8 @@ class SavingsValidationTests(unittest.TestCase):
                 "persons_error": 50,
             }.items():
                 data["budget", group, 2024, metric] = Decimal(value)
+        data["mortgage", "SE", 2024, "median_sek"] = Decimal(1_865_000)
+        data["mortgage", "SE", 2024, "mean_ltv_pct"] = Decimal(69)
         return data
 
     def test_full_charge_fee_uses_rank_and_public_rounding(self) -> None:
@@ -148,10 +151,21 @@ class SavingsValidationTests(unittest.TestCase):
         self.assertGreater(second.account.interest, 0)
         self.assertGreater(second.account.amortization, 0)
         self.assertLess(second.account.housing_running_cost, first.account.housing_running_cost)
+        serialized = json.loads(json.dumps(_household_output(endogenous)))["0"]["yearly"]
+        for result, original in zip(serialized, (first, second), strict=True):
+            self.assertEqual(
+                result["account"]["budget"]["paid_wages"], original.account.budget.paid_wages
+            )
+            self.assertEqual(
+                result["account"]["housing_running_cost"], original.account.housing_running_cost
+            )
+            self.assertEqual(result["equity"], result["quote"] - result["closing"]["mortgage"])
 
     def test_comparison_reports_all_price_cells_and_budget_uncertainty(self) -> None:
         # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
         data = self.reference()
+        data["sales", "0180", 2020, "mean_sek"] = Decimal(8_200_000)
+        data["sales", "0180", 2021, "mean_sek"] = Decimal(700_000)
         cities = {
             city: run_city(data, city, Scenario(listings=60), end=2025)
             for city in ("0180", "1480", "1280")
@@ -165,6 +179,11 @@ class SavingsValidationTests(unittest.TestCase):
                 2_000_000 * (2_000_000 / 1_800_000) ** ((row["year"] - 2019) / 4),
             )
             self.assertEqual(row["model_error"], row["model_price"] - row["observed"])
+            self.assertAlmostEqual(
+                row["model_error_pct"], 100 * row["model_error"] / row["observed"]
+            )
+        self.assertLess(report["rows"][0]["model_error_pct"], 0)
+        self.assertGreater(report["rows"][1]["model_error_pct"], 0)
         for name in ("model", "level", "growth"):
             expected = (
                 sum(abs(row[f"{name}_error"]) / row["observed"] for row in report["rows"])
@@ -175,8 +194,18 @@ class SavingsValidationTests(unittest.TestCase):
         budget = json.loads(json.dumps(_budget_comparison(data, cities)))
         self.assertEqual(list(budget), ["SBUB64", "SBMB1", "SBMB2", "SBMB3+"])
         for row in budget.values():
+            self.assertEqual(row["swedish_observed_persons_error"], 50)
+            self.assertEqual(row["income"]["published_margin_tsek"], 20)
             self.assertEqual(row["room"]["observed_tsek_per_unit"], 230)
             self.assertEqual(row["room"]["published_margin_tsek"], 15)
             self.assertAlmostEqual(
                 row["room"]["error_tsek_per_unit"], row["room"]["simulated_tsek_per_unit"] - 230
             )
+
+    def test_report_explicitly_marks_unobserved_savings_and_credit_paths(self) -> None:
+        # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+        outcome = json.loads(json.dumps(report(self.reference())))
+        limits = outcome["evidence_limits"]
+        self.assertEqual(limits["published_budget_groups"], ["0", "1", "2", "3+"])
+        self.assertFalse(limits["saving_paths_by_exact_parity_observed"])
+        self.assertFalse(limits["mortgage_access_by_exact_parity_observed"])
