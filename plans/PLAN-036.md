@@ -1,6 +1,6 @@
 # PLAN-036 Linked savings and small-house affordability
 
-Status: blocked
+Status: done
 Lane: Household budgets and local housing markets
 Milestone: Linked savings and municipal transaction validation
 Implements: SPEC-036#REQ-001, SPEC-036#REQ-002, SPEC-036#REQ-003
@@ -23,3 +23,5 @@ Question: FAIL: tests FAIL SPEC-036#REQ-001 (@adr ADR-013#DEC-001): tests/test_s
 Decision: Added checks of paid earnings, housing spending and equity in serialized multi-year paths; tested bidding exclusions for owners and unfunded households; exercised both signs of endogenous percentage errors and all published uncertainty fields. The JSON report and unit tests now explicitly expose the lack of observed parity-specific saving and mortgage paths. All 77 unit tests and four real-resource checks pass.
 
 Question: FAIL: tests FAIL SPEC-036#REQ-001 / ADR-013#DEC-001: tests/test_savings_validation.py::SavingsValidationTests.test_matched_output_keeps_openings_and_birth_and_residence_counts only asserts a shared nominal 150000 opening balance with CPI fixed at 1; it does not demonstrate real opening comparability under differing CPI/opening-year inputs. A ledger that always emits 150000 nominal SEK despite a changed CPI basis passes. SPEC-036#REQ-002 / ADR-013#DEC-002: tests/test_savings_market.py::SavingsMarketTests.test_cash_credit_supply_and_other_bids_constrain_purchase supplies one payment-capacity value but never varies it or asserts its binding effect; an eligible_offer implementation that ignores payment capacity passes these assertions. tests/test_savings_market.py::SavingsMarketTests.test_cash_credit_supply_and_other_bids_constrain_purchase checks a zero-capacity clear_market call only, not a multiyear market report; run_city could carry a prior quote as a transaction during a later no-listing period and all supplied tests pass. SPEC-036#REQ-003 / ADR-013#DEC-003: tests/test_savings_validation.py::SavingsValidationTests.test_comparison_reports_all_price_cells_and_budget_uncertainty checks published budget fields and room-error arithmetic but no expected simulated budget level, person-basis pooling, or income error. An implementation that reports zero simulated income/room for every category while calculating the asserted room error from zero passes.
+
+Decision: Added isolated tests for shifted CPI at entry, a cash-flow-bound mortgage offer, quote and transaction separation across a multi-year no-sale run, and a known person-weighted 3+ median and signed income error. All 81 unit tests pass; Swedish reference files and results are unchanged.
