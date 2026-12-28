@@ -2,18 +2,22 @@ import json
 import unittest
 from dataclasses import replace
 from decimal import Decimal
+from io import StringIO
 
+from nativity.savings_market import Balance
 from nativity.savings_validation import (
     Conditions,
     Family,
     Reference,
     Scenario,
     _budget_comparison,
+    _constraint,
     _household_output,
     _housing_holdout,
     annual_budget,
     childcare_fee,
     matched_families,
+    read_reference,
     report,
     run_city,
     verify_tariffs,
@@ -94,6 +98,10 @@ class SavingsValidationTests(unittest.TestCase):
         low = run_city(data, city, Scenario(), observed={2020: 2_000_000}, end=2020)
         high = run_city(changed, city, Scenario(), observed={2020: 5_000_000}, end=2020)
         self.assertLess(low.paths["0"][0].deposit_required, high.paths["0"][0].deposit_required)
+        self.assertEqual(high.paths["0"][0].price_constraint, "deposit")
+        self.assertEqual(
+            _constraint(Balance(cash=200_000), 900_000, 187_500, 150_000, Decimal("0.15")), "credit"
+        )
         self.assertEqual(first.paths["2"][1].account.opening, first.paths["2"][0].closing)
 
     def test_matched_output_keeps_openings_and_birth_and_residence_counts(self) -> None:
@@ -153,6 +161,14 @@ class SavingsValidationTests(unittest.TestCase):
         self.assertGreater(second.account.amortization, 0)
         self.assertLess(second.account.housing_running_cost, first.account.housing_running_cost)
         serialized = json.loads(json.dumps(_household_output(endogenous)))["0"]["yearly"]
+        self.assertIn("0", endogenous.allocation[2020])
+        self.assertEqual(endogenous.allocation, replay.allocation)
+        self.assertEqual(serialized[0]["rent_sek"], 12 * 14_000)
+        self.assertEqual(serialized[0]["owner_running_cost_sek"], 0)
+        self.assertEqual(serialized[1]["rent_sek"], 0)
+        self.assertEqual(serialized[1]["owner_running_cost_sek"], 12 * 4500)
+        self.assertEqual(serialized[0]["price_constraint"], "affordable")
+        self.assertEqual(serialized[1]["price_constraint"], "owner")
         for result, original in zip(serialized, (first, second), strict=True):
             self.assertEqual(
                 result["account"]["budget"]["paid_wages"], original.account.budget.paid_wages
@@ -210,6 +226,33 @@ class SavingsValidationTests(unittest.TestCase):
         self.assertEqual(limits["published_budget_groups"], ["0", "1", "2", "3+"])
         self.assertFalse(limits["saving_paths_by_exact_parity_observed"])
         self.assertFalse(limits["mortgage_access_by_exact_parity_observed"])
+        self.assertEqual(outcome["assumptions"]["preschool_placement_age_months"], [12, 71])
+        self.assertEqual(
+            outcome["assumptions"]["weekday_lunch_removed_from_home_food_from_age_months"], 12
+        )
+        self.assertEqual(outcome["assumptions"]["opening_cash_2024_sek"], 150_000)
+        self.assertEqual(
+            outcome["assumptions"]["annual_new_background_households_per_municipality"], 12
+        )
+        self.assertEqual(outcome["assumptions"]["credit"]["deposit_share"], "0.15")
+        self.assertIn("0", outcome["endogenous_paths"]["0180"])
+        self.assertEqual(len(outcome["endogenous_allocation"]["0180"]["2020"]), 4)
+
+    def test_reference_parser_keeps_national_drivers_and_local_sales_distinct(self) -> None:
+        # @spec SPEC-036#REQ-003 @adr ADR-013#DEC-003
+        source = self.reference()
+        header = "series,group,year,measure,value\n"
+        fixture = header + "".join(
+            f"{','.join(map(str, key))},{value}\n" for key, value in source.items()
+        )
+        self.assertEqual(read_reference(StringIO(fixture)), source)
+        for invalid in (
+            fixture.replace("cpi,SE,2020,index", "cpi,0180,2020,index"),
+            fixture.replace("sales,0180,2020,mean_sek", "sales,SE,2020,mean_sek"),
+            fixture.replace("cpi,SE,2020,index", "cpi,SE,2020,mean_sek"),
+        ):
+            with self.assertRaisesRegex(ValueError, "unexpected"):
+                read_reference(StringIO(invalid))
 
     def test_openings_are_equal_in_2024_kronor_across_different_cpi_scales(self) -> None:
         # @spec SPEC-036#REQ-001 @adr ADR-013#DEC-001

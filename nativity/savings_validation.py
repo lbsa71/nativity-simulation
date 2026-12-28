@@ -307,6 +307,7 @@ class CityOutcome:
     price: dict[int, int | None]
     transactions: dict[int, int]
     buyers_at_ask: dict[int, int]
+    allocation: dict[int, tuple[str, ...]]
     paths: dict[str, list[HouseholdOutcome]]
     budget_cells: list[tuple[int, float, float]]
     loan_sizes_2024: list[int]
@@ -377,6 +378,7 @@ def run_city(
     paths: dict[str, list[HouseholdOutcome]] = {family.name: [] for family in matched}
     price: dict[int, int | None] = {}
     transactions, buyers_at_ask = {}, {}
+    allocation = {}
     budget_cells: list[tuple[int, float, float]] = []
     loan_sizes_2024: list[int] = []
     loan_to_values_2024: list[float] = []
@@ -417,6 +419,7 @@ def run_city(
         )
         price[year] = sale.price
         transactions[year], buyers_at_ask[year] = len(sale.winners), sale.bidders_at_ask
+        allocation[year] = sale.winners
         quote = ask if observed is not None else (sale.price or quote)
         balances = {name: book.closing for name, book in accounts.items()}
         deposits: dict[str, int] = {}
@@ -461,6 +464,7 @@ def run_city(
         price,
         transactions,
         buyers_at_ask,
+        allocation,
         paths,
         budget_cells,
         loan_sizes_2024,
@@ -512,6 +516,10 @@ def _household_output(outcome: CityOutcome) -> dict[str, object]:
     def row(entry: HouseholdOutcome) -> dict[str, object]:
         data = asdict(entry)
         data["price_scale"] = str(entry.price_scale)
+        data["rent_sek"] = 0 if entry.account.opening.owner else entry.account.housing_running_cost
+        data["owner_running_cost_sek"] = (
+            entry.account.housing_running_cost if entry.account.opening.owner else 0
+        )
         data["disposable_income"] = entry.account.budget.disposable
         data["remaining_gross_leave_loss"] = (
             entry.account.budget.forgone_wages - entry.account.budget.parental_compensation
@@ -654,8 +662,13 @@ def report(data: Reference) -> dict[str, object]:
             "other_consumption_per_month_2024_sek": _OTHER_PER_MONTH,
             "food_under_six_months_per_month_2024_sek": _INFANT_FOOD,
             "preschool_fee_factor_ages_three_to_five": str(_PRESCHOOL_FEE_FACTOR),
+            "preschool_placement_age_months": [12, 71],
+            "after_school_placement_age_months": [72, 119],
+            "weekday_lunch_removed_from_home_food_from_age_months": 12,
             "base_year_reserve_price_share": str(_RESERVE_SHARE),
             "annual_new_background_households_per_municipality": _ANNUAL_ENTRANTS,
+            "background_opening_cash_share_of_cpi_adjusted_city_anchor": ["0.05", "0.175"],
+            "background_wage_multiple_of_national_reference": ["0.80", "1.405"],
             "annual_listings_per_municipality": Scenario().listings,
             "credit": {name: str(value) for name, value in asdict(Scenario().credit).items()},
         },
@@ -665,6 +678,8 @@ def report(data: Reference) -> dict[str, object]:
             for city, result in six_births.items()
         },
         "endogenous_prices": {city: result.price for city, result in central.items()},
+        "endogenous_allocation": {city: result.allocation for city, result in central.items()},
+        "observed_price_allocation": {city: result.allocation for city, result in playback.items()},
         "endogenous_buyers_at_ask": {
             city: result.buyers_at_ask for city, result in central.items()
         },
