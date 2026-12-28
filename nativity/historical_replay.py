@@ -271,8 +271,10 @@ def replay(
 
 
 # @spec SPEC-031#REQ-003 @adr ADR-009#DEC-002
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     parser.add_argument("--start-year", type=int, default=1968)
     parser.add_argument("--end-year", type=int, default=1999)
     parser.add_argument("--age-data", type=Path, default=Path("docs/scb-age-sex-1967-1999.csv"))
@@ -294,5 +296,6 @@ def main() -> int:
 
 
 # @spec SPEC-031#REQ-003 @adr ADR-009#DEC-002
+# @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
 if __name__ == "__main__":
     raise SystemExit(main())
