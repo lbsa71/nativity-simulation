@@ -1,6 +1,6 @@
 # PLAN-035 Swedish housing-price reference
 
-Status: blocked
+Status: done
 Lane: Household budgets and local housing markets
 Milestone: Freeze and compare transaction prices
 Implements: SPEC-035#REQ-001
@@ -18,3 +18,5 @@ Question: FAIL: tests FAIL SPEC-035#REQ-001 (from FR-001; ADR-012#DEC-001) is no
 Decision: The unit tests verify signed growth errors, every report group and all four unweighted aggregates against independent calculations. The separate non-unit command test checks all 18 published holdout indices and both observed benchmark errors. Both suites and static gates pass.
 
 Question: FAIL: tests FAIL SPEC-035#REQ-001 (from FR-001; ADR-012#DEC-001): `tests/test_housing_price_benchmark.py::test_report_contains_observations_and_unweighted_errors_for_both_references` verifies comparison-row years and observations only, not either reference’s predictions or signed index/relative errors. A `price_report` that emits each row as `{"year": year, "observed": value}` while retaining correctly calculated aggregate fields passes this test but violates the required reported alongside predictions and signed errors. `tests/test_housing_price_benchmark.py::test_reader_rejects_bad_cells_and_requires_complete_region_years` exercises zero as the sole invalid index value; a reader accepting `NaN` (or an infinite/non-numeric numeric representation) as an index passes all supplied cases yet violates ADR-012’s rejection of invalid values.
+
+Decision: The report test recomputes both predictions and every signed index and relative error in all 18 rows. The reader tests negative, zero, blank, NaN, infinity and invalid text values. The observed SCB command test remains in the non-unit suite. All 65 unit tests and static gates pass.
