@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: blocked
+Status: done
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -43,3 +43,5 @@ Question: FAIL: tests FAIL SPEC-031#REQ-001 requires exercising omitted row fiel
 Decision: The omitted-field test now removes the delimiter as well as the value, so DictReader yields None for emigration. A mutation defaulting actual omitted fields to zero fails the test. Present blank fields and missing headers remain covered independently. The 27 unit tests and static checks pass.
 
 Question: FAIL: contract FAIL SPEC-031#REQ-002: nativity/historical_replay.py `_net` defines the consequential flow application signs (`births - deaths + immigration - emigration`) but cites only @adr ADR-009#DEC-002; the governing aging/flow-application authority ADR-009#DEC-001 is missing. Counterexample: reversing emigration’s sign would change every implied cell while the local citations would still appear valid.
+
+Decision: The existing shared flow sign equation now cites both ADR-009 decisions and the two relevant requirements locally. The spec and ADR record the explicit signs. Added local citations for window preparation and the stop status as well. All 27 unit tests and static checks still pass.
