@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: done
+Status: blocked
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -73,3 +73,5 @@ Decision: The shared command fixture and its independent archived count construc
 Question: FAIL: tests FAIL SPEC-033#REQ-001: tests/test_historical_archive.py::test_missing_transfer_count_is_an_input_error covers only a blank register count; it does not demonstrate that missing register identity/bound fields (year, sex, direction, age_start, age_end) stop the check as required by “Treat missing fields ... as input errors.” Counterexample: an implementation accepting `1967,1,registry_in,,8,0` (or a blank direction) while rejecting blank count remains green. SPEC-033#REQ-002: tests/test_historical_archive.py::test_ages_and_adjusts_both_years_against_separate_controls demonstrates an uncovered group reported with zero transfers after a reconciled fixture, but no test exercises the required boundary that an uncovered span may be reported as zero only once published transfers reconcile with the closed control. Counterexample: an implementation always emits an uncovered zero-transfer group despite unreconciled published transfers remains green.
 
 Decision: Tested all blank transfer identity and bound fields. Both invalid register directions now have a test that verifies there is no group calculation before reconciliation. All 42 tests and static gates pass.
+
+Question: INCONCLUSIVE: contract INCONCLUSIVE SPEC-033#REQ-001 and REQ-003 cannot be fully verified: nativity/historical_archive.py main delegates archive validation to read_age_series and trajectory completion, residuals, and negative-cell stopping to replay, both imported from unsupplied nativity/historical_replay.py. Concrete unresolved counterexamples are a blank 1965 population cell and a later flow producing a negative cell; the supplied source cannot show that either stops processing or reports the required status/residuals. | contract INCONCLUSIVE SPEC-033#REQ-001 and REQ-003 cannot be fully traced: nativity/historical_archive.py imports read_age_series, _stock, _closing_flows, _advance, replay, and related types from unsupplied nativity/historical_replay.py. Their behavior governs rejection of missing archive cells/keys and the promised 1966–1999 gross replay, stops, residuals, and 1968-entry equality. Concrete unresolved counterexample: a blank births cell at docs/scb-age-sex-1965-1967.csv row 1966/sex 1/age 0 must stop under REQ-001, but whether read_age_series rejects or normalizes it is not supplied. REQ-002’s visible transfer bounds and grouping logic is consistent, but missing dependency evidence prevents a contract verdict.
