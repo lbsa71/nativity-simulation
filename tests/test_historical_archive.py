@@ -1,12 +1,19 @@
+import json
 import unittest
 from collections import Counter
 from io import StringIO
+from pathlib import Path
+from typing import Any
+from unittest.mock import patch
 
 from nativity.historical_archive import (
+    CONTROL_FIELDS,
     Transfer,
     audit_archive,
     compare_groups,
     join_series,
+    main,
+    read_controls,
     read_transfers,
     verify_counts,
 )
@@ -52,6 +59,20 @@ class HistoricalArchiveTests(unittest.TestCase):
         content = "year,sex,direction,age_start,age_end,count\n1967,1,registry_in,5,8,\n"
         with self.assertRaisesRegex(ValueError, "count"):
             read_transfers(StringIO(content))
+
+    # @spec SPEC-033#REQ-001 @adr ADR-010#DEC-001
+    def test_control_reader_requires_every_count(self) -> None:
+        header = "year,sex," + ",".join(CONTROL_FIELDS)
+        for field in CONTROL_FIELDS:
+            with self.subTest(field=field):
+                counts = ",".join("" if col == field else "0" for col in CONTROL_FIELDS)
+                with self.assertRaisesRegex(ValueError, field):
+                    read_controls(StringIO(f"{header}\n1967,1,{counts}\n"), by_sex=True)
+
+    # @spec SPEC-033#REQ-002 @adr ADR-010#DEC-002
+    def test_rejects_a_transfer_interval_that_splits_the_open_age(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Invalid transfer bounds"):
+            compare_groups("1", Counter(), Counter(), [Transfer(75, 84, "registry_in", 1)], 80)
 
     # @spec SPEC-033#REQ-001 @spec SPEC-033#REQ-002 @adr ADR-010#DEC-001 @adr ADR-010#DEC-002
     def test_ages_and_adjusts_both_years_against_separate_controls(self) -> None:
@@ -122,9 +143,19 @@ class HistoricalArchiveTests(unittest.TestCase):
                 ),
             ],
         )
-        national[1967, ""]["emigration"] += 1
-        with self.assertRaisesRegex(ValueError, "1967 national.*emigration"):
-            audit_archive(archive, transfers, by_sex, national)
+        for field in CONTROL_FIELDS:
+            with self.subTest(field=field, balance="sex"):
+                altered = dict(by_sex)
+                control = by_sex[1967, "2"]
+                altered[1967, "2"] = control | {field: control[field] + 1}
+                with self.assertRaisesRegex(ValueError, f"1967 sex 2.*{field}"):
+                    audit_archive(archive, transfers, altered, national)
+            with self.subTest(field=field, balance="national"):
+                altered = dict(national)
+                control = national[1967, ""]
+                altered[1967, ""] = control | {field: control[field] + 1}
+                with self.assertRaisesRegex(ValueError, f"1967 national.*{field}"):
+                    audit_archive(archive, transfers, by_sex, altered)
 
     # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
     def test_join_preserves_archived_flows_and_checks_cells(self) -> None:
@@ -140,3 +171,100 @@ class HistoricalArchiveTests(unittest.TestCase):
         later[1967] = AgeTable(1, {("1", 0): Observation(9, None), ("1", 1): Observation(10, None)})
         with self.assertRaisesRegex(ValueError, "1967 stock cells differ"):
             join_series(archive, later)
+
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
+    def test_command_reports_both_completed_trajectories_and_residuals(self) -> None:
+        status, content = self.run_command()
+        self.assertEqual(status, 0)
+        self.assertIn("Reference date unconfirmed", content["1966_migration_age_basis"])
+        for key, start, residual, age_error in (
+            ("gross_replay", 1966, -4, 1.0),
+            ("1967_start_gross_replay", 1967, -2, 0.5),
+        ):
+            with self.subTest(start=start):
+                report = content[key]
+                self.assertEqual(report["start_year"], start)
+                self.assertEqual(report["end_year"], 1999)
+                self.assertEqual(report["open_age"], 1)
+                self.assertIsNone(report["stopped"])
+                self.assertEqual([row["year"] for row in report["years"]], list(range(start, 2000)))
+                self.assertEqual(report["years"][-1]["observed_population"], 230)
+                self.assertEqual(
+                    report["years"][-1]["continuous"],
+                    {
+                        "implied_population": 230 - residual,
+                        "residual": residual,
+                        "cell_mae": age_error,
+                    },
+                )
+        self.assertEqual(
+            [row["adjusted_continuous_population"] for row in content["archive_balances"]],
+            [17, 17, 19, 19],
+        )
+
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
+    def test_command_reports_a_stopped_trajectory_and_nonzero_status(self) -> None:
+        status, content = self.run_command(stop_year=1990)
+        self.assertEqual(status, 1)
+        for key in ("gross_replay", "1967_start_gross_replay"):
+            report = content[key]
+            self.assertEqual(
+                report["stopped"],
+                {
+                    "year": 1990,
+                    "cells": [{"age": 0, "sex": sex, "implied": -1} for sex in SEXES],
+                },
+            )
+            self.assertIsNone(report["years"][-1]["continuous"])
+            self.assertEqual(report["years"][-1]["one_year"]["residual"], 0)
+
+    # @spec SPEC-033#REQ-003 @adr ADR-010#DEC-003
+    def run_command(self, stop_year: int | None = None) -> tuple[int, dict[str, Any]]:
+        age_fields = "year,sex,age,population,births,deaths,immigration,emigration"
+        register = ["year,sex,direction,age_start,age_end,count"]
+        sex_controls = ["year,sex," + ",".join(CONTROL_FIELDS)]
+        national_controls = ["year," + ",".join(CONTROL_FIELDS)]
+        archive = [age_fields]
+        later = [age_fields]
+        national = ["year,population,births,deaths,immigration,emigration"]
+        for sex in SEXES:
+            archive.extend((f"1965,{sex},0,5,,,,", f"1965,{sex},1+,10,,,,"))
+        for year, opening, closing in ((1966, 15, 17), (1967, 17, 19)):
+            for sex in SEXES:
+                archive.extend((f"{year},{sex},0,2,3,0,0,0", f"{year},{sex},1+,{opening},0,0,0,0"))
+                register.extend(
+                    (f"{year},{sex},registry_in,0,0,0", f"{year},{sex},registry_out,0,0,1")
+                )
+                sex_controls.append(f"{year},{sex},{opening},3,0,0,0,0,1,{closing}")
+            national_controls.append(f"{year},{2 * opening},6,0,0,0,0,2,{2 * closing}")
+        national.append("1967,38,6,0,0,0")
+        for sex in SEXES:
+            later.extend((f"1967,{sex},0,2,,,,", f"1967,{sex},1+,17,,,,"))
+        for year in range(1968, 2000):
+            opening = 19 + 3 * (year - 1968)
+            deaths = 4 if year == stop_year else 0
+            for sex in SEXES:
+                later.extend(
+                    (f"{year},{sex},0,3,3,{deaths},0,0", f"{year},{sex},1+,{opening},0,0,0,0")
+                )
+            national.append(f"{year},{2 * (opening + 3)},6,{2 * deaths},0,0")
+
+        files = {
+            "scb-age-sex-1965-1967.csv": archive,
+            "scb-register-age-groups-1966-1967.csv": register,
+            "scb-sex-1966-1967-adjustments.csv": sex_controls,
+            "scb-national-1958-1967-adjustments.csv": national_controls,
+            "scb-age-sex-1967-1999.csv": later,
+            "scb-national-1967-1999.csv": national,
+        }
+
+        def open_fixture(path: Path, **_kwargs: str) -> StringIO:
+            return StringIO("\n".join(files[path.name]))
+
+        with (
+            patch("nativity.historical_archive.Path.open", autospec=True, side_effect=open_fixture),
+            patch("sys.argv", ["historical_archive"]),
+            patch("sys.stdout", new_callable=StringIO) as stdout,
+        ):
+            status = main()
+        return status, json.loads(stdout.getvalue())

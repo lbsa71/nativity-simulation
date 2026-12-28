@@ -14,6 +14,8 @@ Controller verification: the focused archive test failed before implementation. 
 
 Changed files: ["nativity/historical_archive.py","tests/test_historical_archive.py"]
 
+Review follow-up. Exercise each independent control, an invalid bound at the open age, and both outcomes of the command using in-memory files and distinct adjusted and gross residuals.
+
 Question: Unavailable requirement SPEC-033#REQ-001
 
 Decision: Reproduced the Windows separator mismatch in the Specks evidence index. A temporary package copy normalizes the spec path at lookup. The archive data, tests and acceptance criteria are unchanged.

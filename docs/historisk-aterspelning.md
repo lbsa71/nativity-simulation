@@ -99,7 +99,7 @@ De [frysta ettårsraderna](scb-age-sex-1965-1967.csv) innehåller folkmängden d
 
 De [frysta registerraderna](scb-register-age-groups-1966-1967.csv) behåller de tryckta åldersgränserna för varje riktning. 1967 års tabell har 5–8 för överföring **från** registret och 5–9 **till** registret. Båda läggs hela i jämförelsegruppen 5–9. Inga överföringar tilldelas enskilda åldrar. De tryckta grupperna summerar till respektive köns hela registerflöde, så jämförelsegruppen 90+ har noll registeröverföringar. Åldersgrupperna kontrolleras för ett år i taget. Den sammanhängande registerjusterade balansen förs vidare efter kön.
 
-Öppningsstock, slutstock, vart och ett av de fyra bruttoflödena samt båda registerflödena stämmer med samtliga fyra tidigare slutna könsbalanser och med riksbalanserna. 1967 års åldersstock stämmer cell för cell där serierna möts. Den registerjusterade körningen från december 1965 till december 1967 når den observerade stocken 7 892 774, med noll residual för båda könen båda åren. Åldersgruppernas absoluta residualer finns kvar och summeras nedan över 19 grupper per kön och år.
+Öppningsstock, slutstock, vart och ett av de fyra bruttoflödena samt båda registerflödena stämmer med samtliga fyra tidigare slutna könsbalanser och med riksbalanserna. Summerade ettårsflöden stämmer även med alla 156 tryckta åldersgruppssummor för in- och utvandring efter kön i de två årsvolymerna. 1967 års åldersstock stämmer cell för cell där serierna möts. Den registerjusterade körningen från december 1965 till december 1967 når den observerade stocken 7 892 774, med noll residual för båda könen båda åren. Åldersgruppernas absoluta residualer finns kvar och summeras nedan över 19 grupper per kön och år.
 
 | År | Kön | Residual före register | Residual efter register | Summa absoluta gruppresidualer före → efter |
 | --- | --- | ---: | ---: | ---: |
@@ -110,7 +110,7 @@ De [frysta registerraderna](scb-register-age-groups-1966-1967.csv) behåller de 
 
 Den största kvarvarande gruppresidualen finns bland kvinnor 90+ båda åren, +360 år 1966 och −865 år 1967. Den sammanhängande bruttoåterspelningen når december 1999 från båda startåren utan negativa celler. Start 1966 ger ett mindre absolut riksfel och ett större genomsnittligt cellfel än start 1967. Det är två olika mått på överensstämmelse. [SPEC-033](../specs/SPEC-033.md) · [ADR-010](../adrs/ADR-010.md).
 
-Kör från projektroten. JSON innehåller de verifierade räkningarna och gruppresidualerna i `archive_balances` samt båda ålderskörningarna.
+Kör från projektroten. JSON innehåller de verifierade räkningarna och gruppresidualerna i `archive_balances` samt båda ålderskörningarna. Resultaten ovan återskapades med de frysta indata och implementationen från Git-commit `d74aa3f`.
 
 ```powershell
 python -m nativity.historical_archive
