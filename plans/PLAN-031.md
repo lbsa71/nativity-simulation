@@ -1,6 +1,6 @@
 # PLAN-031 Extend the observed Swedish replay to 1968
 
-Status: done
+Status: blocked
 
 Implements: SPEC-031#REQ-001, SPEC-031#REQ-002, SPEC-031#REQ-003
 
@@ -27,3 +27,5 @@ Decision: Added exact pooled cell and aged population assertions, blank field ch
 Question: FAIL: tests FAIL SPEC-031#REQ-001 requires explicit rejection of blank required flow counts, but tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_duplicate_and_missing_cells_and_flow_values only tests an omitted final CSV field, not a present blank flow cell. Counterexample: a replay-year row `2001,1,1,12,,0,0,0` with blank births could be accepted as zero or ignored while every supplied test still passes. REQ-002 and REQ-003 have representative tests for cell placement, replay modes/stopping, and multi-year residual/MAE reporting.
 
 Decision: The tests provide each gross-flow field explicitly with an empty value and check an all-blank flow row in a replay year. Mutations interpreting empty fields as zero or skipping the entire required row both failed the new tests. The 26 unit tests and static gates pass.
+
+Question: FAIL: tests FAIL SPEC-031#REQ-001 is not meaningfully covered for omitted CSV fields or blank replay-row codes: tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_duplicate_and_missing_cells_and_flow_values only truncates a final row/cell, not a required header; an otherwise valid CSV lacking the `emigration` header can be accepted while all tests pass. tests/test_historical_replay.py::HistoricalReplayTests.test_rejects_blank_opening_stock_fields only blanks codes in an opening-stock row; `2002,,3+,36,0,0,0,0` is an untested blank required replay-row code. Additionally, tests/test_historical_replay.py::HistoricalReplayTests.test_module_writes_the_report_on_both_exit_paths is cited only to SPEC-031#REQ-003 and ADR-009#DEC-002, but its `open_age`, `one_year`, and `stopped` assertions govern SPEC-031#REQ-001/ADR-009#DEC-001 and SPEC-031#REQ-002/ADR-009#DEC-001/DEC-002; the local authority is missing for those distinct asserted behaviors.
