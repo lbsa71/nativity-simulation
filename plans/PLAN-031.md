@@ -18,6 +18,8 @@ Check each required header on both CSV inputs and blank codes in replay-year row
 
 Remove the last delimiter together with its value in the omitted-field fixture, so the CSV reader receives a short row.
 
+Contract review follow-up. Cite the signed closing-age balance and the national check directly at the shared flow equation.
+
 Changed files: ["nativity/historical_replay.py","tests/test_historical_replay.py"]
 
 Question: specs/SPEC-032.md: SPEC-032#REQ-001 needs a decision reference.
