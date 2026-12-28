@@ -5,7 +5,7 @@ sha256: 9c3bf3185b3cf16a8b118a661bb88c98e669e5b3b6bb0645fd1792b71ac65069
 ---
 # SPEC-035 Historical housing-price benchmark
 
-Status: ready
+Status: active
 
 ## REQ-001 Frozen transaction price benchmark
 
