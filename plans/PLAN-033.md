@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -91,3 +91,5 @@ Question: FAIL: tests FAIL SPEC-033#REQ-001 is not meaningfully demonstrated for
 Decision: Mutate the actual register inflow and outflow rows in both years with unchanged closed control totals, and verify that no groups are calculated for the failing balance.
 
 Question: FAIL: tests FAIL SPEC-033#REQ-001 is not fully demonstrated. In tests/test_historical_archive.py::HistoricalArchiveTests.test_command_rejects_flow_counts_in_the_archive_opening_stock, the sole 1965 failure fixture populates all four flow columns; it does not independently prove each 1965 flow must be blank. Counterexample: an implementation that rejects a nonblank 1965 births field but silently accepts `1965,1,0,5,,1,,` passes this test while violating the requirement that all four fields be blank. Also, tests/test_historical_archive.py::HistoricalArchiveTests.test_ages_and_adjusts_both_years_against_separate_controls perturbs transfer rows only for sex 1 in its `unreconciled_direction` loop. Counterexample: a checker that reconciles `registry_in` and `registry_out` only for sex 1 accepts a changed 1967 sex-2 `registry_out` count despite SPEC-033#REQ-001 requiring each direction to be verified by year and sex.
+
+Decision: Each individual opening flow and all eight actual year-sex transfer directions are now exercised. All 43 tests pass.
