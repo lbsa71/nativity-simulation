@@ -1,6 +1,6 @@
 # PLAN-033 Verify and replay the 1966–1967 age tables
 
-Status: blocked
+Status: done
 Lane: demographic replay
 Milestone: archive age extension
 Implements: SPEC-033#REQ-001, SPEC-033#REQ-002, SPEC-033#REQ-003
@@ -87,3 +87,5 @@ Question: FAIL: contract FAIL SPEC-033#REQ-001 / ADR-010#DEC-001 require a stock
 Decision: The archive now rejects any populated 1965 flow fields, including zeros. Shared readers cite the gross replay role. The pinned Specks mapping schema accepts exactly spec and adr arrays, so affected columns are named in the linked requirements and traced readers. All 43 tests pass and the real replay reached 1999.
 
 Question: FAIL: tests FAIL SPEC-033#REQ-001 is not meaningfully demonstrated for transfer-direction disagreements in both replay years: tests/test_historical_archive.py::HistoricalArchiveTests.test_ages_and_adjusts_both_years_against_separate_controls perturbs registry_in and registry_out only for (1966, "1"). A checker that skips reconciliation of either 1967 transfer direction while accepting the unchanged fixture would pass all supplied tests, despite violating REQ-001.
+
+Decision: Mutate the actual register inflow and outflow rows in both years with unchanged closed control totals, and verify that no groups are calculated for the failing balance.
