@@ -58,6 +58,27 @@ class HouseholdEconomyTests(unittest.TestCase):
             with self.subTest(month=month), self.assertRaisesRegex(ValueError, "wages"):
                 simulate_household_year(2024, (invalid,))
 
+    def test_employment_bounds_apply_to_opening_and_changed_states(self) -> None:
+        # @spec SPEC-034#REQ-001 @adr ADR-011#DEC-001
+        employed = PersonState(Education.TERTIARY, False, Employment.EMPLOYED, 100, 40_000)
+        invalid = (
+            (Employment.EMPLOYED, -1, 40_000),
+            (Employment.EMPLOYED, 0, 40_000),
+            (Employment.EMPLOYED, 101, 40_000),
+            (Employment.EMPLOYED, 100, 0),
+            (Employment.EMPLOYED, 100, -1),
+            (Employment.UNEMPLOYED, 0, 40_000),
+            (Employment.OUTSIDE_WORKFORCE, 1, 0),
+        )
+        for employment, fte, salary in invalid:
+            opening = PersonState(Education.TERTIARY, False, employment, fte, salary)
+            change = StateChange(
+                2, employment=employment, fte_percent=fte, full_time_monthly_sek=salary
+            )
+            for adult in Adult("a", opening), Adult("a", employed, (change,)):
+                with self.subTest(adult=adult), self.assertRaisesRegex(ValueError, "wages"):
+                    simulate_household_year(2024, (adult,))
+
     def test_payroll_is_attributed_to_each_adult_through_employment_changes(self) -> None:
         # @spec SPEC-034#REQ-001 @adr ADR-011#DEC-001
         employed = PersonState(Education.TERTIARY, True, Employment.EMPLOYED, 50, 40_000)
@@ -89,6 +110,20 @@ class HouseholdEconomyTests(unittest.TestCase):
             [m.paid_wages for m in account.months[:4]], [47_000, 47_000, 49_000, 27_000]
         )
         self.assertEqual(a.closing.employment, Employment.UNEMPLOYED)
+
+    def test_no_leave_reconciles_every_payroll_and_annual_cash_flow(self) -> None:
+        # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002
+        state = PersonState(Education.TERTIARY, False, Employment.EMPLOYED, 81, 30_001)
+        result = simulate_household_year(2024, (Adult("a", state),))
+        for month in (*result.persons[0].months, *result.months):
+            self.assertEqual(month.scheduled_pay, Decimal("24300.81"))
+            self.assertEqual(month.paid_wages, month.scheduled_pay)
+            self.assertEqual(month.forgone_wages, 0)
+            self.assertEqual(month.parental_compensation, 0)
+        self.assertEqual(result.totals.scheduled_pay, Decimal("291609.72"))
+        self.assertEqual(result.totals.paid_wages, result.totals.scheduled_pay)
+        self.assertEqual(result.totals.remaining_gross_loss, 0)
+        self.assertEqual(result.totals.gross_cash_after_child_cost, result.totals.paid_wages)
 
     def test_parental_policy_and_paid_days_are_distinct_from_absence(self) -> None:
         # @spec SPEC-034#REQ-002 @adr ADR-011#DEC-002

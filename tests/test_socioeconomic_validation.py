@@ -159,6 +159,22 @@ class SocioeconomicValidationTests(unittest.TestCase):
         self.assertEqual(bas[2023, "2", Education.UNKNOWN].employed, 54)
         self.assertEqual(bas[2022, "1", Education.UNKNOWN].employed, 50)
         self.assertEqual(wages[2024, "1", "25-34"], WageCell(2024, "1", "25-34", 33000))
+        bad_keys = (
+            "not_bas,2022,2,unknown,employed",
+            "bas_december,2019,2,unknown,employed",
+            "bas_december,2022,3,unknown,employed",
+            "bas_december,2022,2,other_education,employed",
+            "bas_december,2022,2,unknown,other_measure",
+        )
+        for key in bad_keys:
+            with (
+                self.subTest(key=key),
+                patch.object(Path, "open", return_value=StringIO(text.replace(start, f"{key},57"))),
+                self.assertRaisesRegex(
+                    ValueError, "unexpected reference key|unexpected or duplicate"
+                ),
+            ):
+                load_reference(Path("in-memory.csv"))
         for column in ("series", "year", "sex", "group", "measure", "value"):
             altered = (
                 text.replace(column + ",", "other,", 1)
