@@ -40,6 +40,8 @@
 - [SPEC-037 Audit housing costs and disposable budget room](037-housing-cost-audit/specks.md)
 - [SPEC-038 Configurable synthetic life-course flow](038-synthetic-flow/specks.md)
 - [SPEC-039 Language and justification in the synthetic flow](SPEC-039.md)
+- [SPEC-040 Experimental family paths](SPEC-040.md)
+- [SPEC-041 Inspect a synthetic population offline](SPEC-041.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.
