@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Hur gammal vill jag vara när barnet är tonåring?](foraldrarnas-alder.md)
+
 - [Sveriges födelsetal och senare återhämtning](alder-och-aterhamtning.md)
 
 - [När försvinner effekten av tillfällig barnönskan?](kvarstaende-effekt.md)

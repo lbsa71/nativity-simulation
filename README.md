@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Hur gammal vill jag vara när barnet är tonåring?](docs/foraldrarnas-alder.md) I svenska ESS ligger den upplevda övre åldersgränsen cirka fem år högre för män. Sambandet med ideal pensionsålder är svagt och varierar. Pröva tidspress och framtida familjeliv separat från biologin.
+
 [Sveriges födelsetal och senare återhämtning](docs/alder-och-aterhamtning.md) Med 2016 års födelsetal i varje ålder skulle 2024 års befolkning ha gett omkring 8 300 fler födda. I stället föddes 18 974 färre. Nästa prövning gäller uppskjutande, första barn och syskon var för sig med observerad åldersstruktur.
 
 [När försvinner effekten av tillfällig barnönskan?](docs/kvarstaende-effekt.md) Efter en tillfällig skillnad i barnönskan klarade födelsetalen och andelen som blev mödrar före 45 toleranserna från år 120 i 32 nya par. Folkmängden skilde sig fortfarande vid år 240.
