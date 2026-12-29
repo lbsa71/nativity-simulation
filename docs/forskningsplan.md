@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+**[Lokal uppföljning över generationer](livslopp.md)** fungerar nu med SQLite. Skilj teknisk kapacitet från empirisk giltighet. Innan en rikskörning behöver vi pröva ingående hushåll, överlevnad, pensioner och hur tidsstegen påverkar tillväxten. Prioritera en profilerad jämförelse med fasta frön och åldersspecifika referenser.
+
 **[Livslopp och familjevägar](familjeliv.md)** har prövats i 70 syntetiska körningar. Utan separationer ökade födda i alla tio fröpar, främst genom fler syskon. Solobehandling var ovanlig i grundfallet. Nästa prövning kräver ingående familjer och åldersstruktur. Håll senare års skilsmässor, barn som berörs av separation och födda efter behandling utanför kalibreringen. Beslut om empiriska antaganden kvarstår.
 
 **Körbart syntetiskt experiment.** [Flödesmodellen](flodesmodell.md) kopplar de fyra diagrammen till person- och hushållshändelser. Befolkningsbalans och graviditetsutfall har stämts av och fyra tidsupplösningar har provats. Nästa prövning gäller ingående familjer och åldersstruktur, tid till första försök samt oberoende svenska jämförelser. Ett fungerande flöde avgör inte vilka av de 91 pilarna som har stöd.

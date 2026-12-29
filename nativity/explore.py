@@ -1,6 +1,7 @@
 """Read-only, compact snapshots and a per-person event index for local replay."""
 
 import json
+from collections.abc import Container, Iterator
 from dataclasses import asdict
 from typing import Any, cast
 
@@ -29,6 +30,56 @@ FIELDS = (
 PAIRED = {"matches", "marriages", "separations", "divorces", "attempts", "moves", "purchases"}
 
 
+# @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
+WOMEN = (
+    "Maja Liv Sanna Nora Alva Linn Vera Moa Emma Saga Klara Elsa Alma Frida Ida Ebba Sara Tina "
+    "Freja Elin Malin Hanna Ellen Astrid Karin"
+).split()
+MEN = (
+    "Olle Isak Erik Adam Jens Lars Sam Nils Emil Noah Leo Max Hugo Anton Aron Tage Filip Elias "
+    "Ivar Oscar Carl Joel Viktor Axel Bo"
+).split()
+SURNAMES = (
+    "Lind Berg Ström Ali Söder Ek Dahl Wall Nordin Falk Karlsson Nguyen Jansson Ahl Lindgren "
+    "Lund Holm Sjöberg Nilsson Bergman Persson Öberg Rosén Hansson"
+).split()
+
+
+def display_name(pid: int, female: bool, seed: int) -> str:
+    # @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
+    given = WOMEN if female else MEN
+    return (
+        given[(pid * 13 + seed) % len(given)]
+        + " "
+        + SURNAMES[(pid * 17 + pid // 19) % len(SURNAMES)]
+    )
+
+
+def snapshot(p: Person) -> list[Any]:
+    # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
+    return [round(v) if isinstance(v, float) else v for v in (getattr(p, k) for k in FIELDS)]
+
+
+def event_rows(
+    e: dict[str, Any], residents: Container[int]
+) -> Iterator[tuple[int, int, str, int, str]]:
+    # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
+    pid, t, kind = e["person"], e["tick"], e["event"]
+    peer = e.get("partner", 0)
+    if kind == "separations" and e.get("married"):
+        kind = "divorces"
+    detail = e.get("route") or e.get("zone") or ("blended" if e.get("blended") else "")
+    yield pid, t, kind, peer, detail
+    if kind in PAIRED and peer:
+        yield peer, t, kind, pid, detail
+    if kind in {"deaths", "emigrants"} and peer:
+        yield peer, t, "partner_" + kind, pid, ""
+    if kind == "born":
+        for parent in (e["mother"], e["father"]):
+            if parent in residents:
+                yield parent, t, "child", pid, detail
+
+
 class Archive:
     def __init__(self, stride: int):
         # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
@@ -48,28 +99,9 @@ class Archive:
             female=p.female,
             entered=tick,
             exit=None,
+            name=display_name(p.id, p.female, self.data["scenario"]["seed"]),
             events=[],
         )
-
-    def index_event(self, e: dict[str, Any]) -> None:
-        # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
-        pid, t, kind = e["person"], e["tick"], e["event"]
-        who = self.people[pid]
-        peer = e.get("partner", 0)
-        if kind == "separations" and e.get("married"):
-            kind = "divorces"
-        detail = e.get("route") or e.get("zone") or ("blended" if e.get("blended") else "")
-        who["events"].append([t, kind, peer, detail])
-        if kind in PAIRED and peer:
-            self.people[peer]["events"].append([t, kind, pid, detail])
-        if kind in {"deaths", "emigrants"}:
-            who["exit"] = t
-            if peer:
-                self.people[peer]["events"].append([t, "partner_" + kind, pid, ""])
-        if kind == "born":
-            for parent in (who["mother"], who["father"]):
-                if parent and self.people[parent]["exit"] is None:
-                    self.people[parent]["events"].append([t, "child", pid, detail])
 
     def observe(self, w: World) -> None:
         # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
@@ -80,16 +112,14 @@ class Archive:
         for event in w.log:
             if event["event"] in ("born", "immigrants"):
                 self.enter(w.people[cast(int, event["person"])], w.index)
-            self.index_event(event)
+            # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
+            for pid, t, kind, peer, detail in event_rows(event, w.people):
+                self.people[pid]["events"].append([t, kind, peer, detail])
+                if kind in {"deaths", "emigrants"}:
+                    self.people[pid]["exit"] = t
         if w.index % self.stride and w.index != w.cfg.years * w.cfg.ticks:
             return
-        states = {
-            p.id: [
-                round(getattr(p, k)) if isinstance(getattr(p, k), float) else getattr(p, k)
-                for k in FIELDS
-            ]
-            for p in w.people.values()
-        }
+        states = {p.id: snapshot(p) for p in w.people.values()}
         self.data["frames"].append(dict(tick=w.index, states=states))
 
 

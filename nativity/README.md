@@ -1,5 +1,7 @@
 # Simulation code
 
+[SQLite runs](../docs/livslopp.md) stream through storage.py. Use livslopp.py to read one archive in the shared viewer. Projection and fictional names live in explore.py.
+
 [Local life viewer](../docs/familjeliv.md) uses explore.py for snapshots and viewer.html for navigation. The optional family settings live in flow_people.py.
 
 For the [synthetic individual flow](../docs/flodesmodell.md), start with World.tick in flow_events.py. The graph lives in flow_graph.py, resident and household state in flow_people.py, and reporting in flow.py.

@@ -591,9 +591,16 @@
           </div>
         </div>
         <div id="list"></div>
+        <div id="pager" hidden>
+          <div class="row between" style="padding: 12px 16px">
+            <button class="link" id="back">Föregående</button><small id="page"></small
+            ><button class="link" id="forward">Nästa</button>
+          </div>
+        </div>
       </aside>
       <div>
         <div class="row between wrap small" style="padding: 0 6px 12px" id="overview"></div>
+        <div id="notice" role="alert"></div>
         <div id="person"></div>
       </div>
     </main>
@@ -614,7 +621,9 @@
   </dialog>
   <script>
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
-    const { frames: shots, people, fields, scenario: cfg } = __ARCHIVE__;
+    // @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
+    const { frames: shots, people: initial, fields, scenario: cfg, sqlite, cohorts } = __ARCHIVE__;
+    let people = initial;
     const $ = (id) => document.getElementById(id);
     const last = shots.length - 1,
       ids = Object.keys(people).map(Number);
@@ -633,21 +642,9 @@
     const place = (z) => (z === "city" ? "Stad" : "Land");
     const status = (s) =>
       s.married ? "Gift" : s.partner ? (cfg.family ? "Sambo" : "I par") : "Utan partner";
-    const women =
-      "Maja Liv Sanna Nora Alva Linn Vera Moa Emma Saga Klara Elsa Alma Frida Ida Ebba Sara Tina Freja Elin Malin Hanna Ellen Astrid Karin".split(
-        " ",
-      );
-    const men =
-      "Olle Isak Erik Adam Jens Lars Sam Nils Emil Noah Leo Max Hugo Anton Aron Tage Filip Elias Ivar Oscar Carl Joel Viktor Axel Bo".split(
-        " ",
-      );
-    const families =
-      "Lind Berg Ström Ali Söder Ek Dahl Wall Nordin Falk Karlsson Nguyen Jansson Ahl Lindgren Lund Holm Sjöberg Nilsson Bergman Persson Öberg Rosén Hansson".split(
-        " ",
-      );
-    const first = (id) => (people[id].female ? women : men)[(id * 13 + (cfg.seed % 25) + 25) % 25];
-    const personName = (id) =>
-      first(id) + " " + families[(id * 17 + Math.floor(id / 19)) % families.length];
+    // @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
+    const first = (id) => people[id].name.split(" ")[0];
+    const personName = (id) => people[id].name;
 
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
     function face(id, size = 42) {
@@ -867,8 +864,8 @@
       const exit = $("filter").value === "exit";
       $("zone").disabled = exit;
       if (exit) $("zone").value = "";
-      filtered = ids.filter(matches);
-      $("count").textContent = fmt(filtered.length) + " personer";
+      filtered = sqlite ? response.ids : ids.filter(matches);
+      $("count").textContent = fmt(sqlite ? response.count : filtered.length) + " personer";
       $("random").disabled = !filtered.length;
       $("list").innerHTML =
         filtered
@@ -881,7 +878,65 @@
     }
 
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    // @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
+    let page = 0,
+      response,
+      pending,
+      revision = 0;
+    async function fetchSelection(id = selected, random = false) {
+      const token = ++revision;
+      pending?.abort();
+      pending = new AbortController();
+      const f = frame;
+      const exit = $("filter").value === "exit";
+      $("zone").disabled = exit;
+      if (exit) $("zone").value = "";
+      const params = new URLSearchParams({ tick: current(), id, page, random: Number(random) });
+      for (const key of inputs) params.set(key, $(key).value);
+      $("list").setAttribute("aria-busy", "true");
+      try {
+        const result = await fetch("/page?" + params, { signal: pending.signal });
+        if (!result.ok) throw Error("selection");
+        const data = await result.json();
+        if (token !== revision) return;
+        response = data;
+        page = data.page;
+        people = data.people;
+        selected = data.selected;
+        for (const shot of shots) {
+          const past = data.series[shot.tick];
+          shot.states = past ? { [selected]: past } : {};
+        }
+        Object.assign(shots[f].states, data.states);
+        $("page").textContent = data.pages ? page + 1 + " / " + data.pages : "0 / 0";
+        $("back").disabled = page === 0;
+        $("forward").disabled = page + 1 >= data.pages;
+        $("pager").hidden = data.pages <= 1;
+        $("notice").textContent = "";
+        paint();
+      } catch (error) {
+        if (token === revision) {
+          pause();
+          $("notice").textContent =
+            "Kunde inte läsa körningen. Kontrollera att Livslopp körs och ladda om sidan.";
+        }
+      } finally {
+        if (token === revision) $("list").removeAttribute("aria-busy");
+      }
+    }
+    function turnPage(direction) {
+      pause();
+      page += direction;
+      $("list").scrollTop = 0;
+      fetchSelection(0);
+    }
+    $("back").onclick = () => turnPage(-1);
+    $("forward").onclick = () => turnPage(1);
     function draw() {
+      if (sqlite) fetchSelection();
+      else paint();
+    }
+    function paint() {
       $("time").value = frame;
       $("prev").disabled = !frame;
       $("next").disabled = frame === last;
@@ -889,18 +944,19 @@
         part = t % cfg.ticks;
       const living = Object.keys(shots[frame].states).map(Number);
       const pairs = living.filter((i) => state(i).partner > i);
-      const married = pairs.filter((i) => state(i).married).length;
-      const minors = living.filter((i) => age(i) < 18).length;
+      const stats = shots[frame];
+      const married = stats.married ?? pairs.filter((i) => state(i).married).length;
+      const minors = stats.minors ?? living.filter((i) => age(i) < 18).length;
       const summary = [
-        fmt(living.length - minors) + " vuxna",
+        fmt((stats.population ?? living.length) - minors) + " vuxna",
         fmt(minors) + " barn under 18",
-        fmt(pairs.length) + " par",
+        fmt(stats.pairs ?? pairs.length) + " par",
       ];
       if (cfg.family) summary.push(fmt(married) + " av paren gifta");
       $("overview").innerHTML = summary.map((s) => "<span>" + s + "</span>").join("");
       $("year").innerHTML = year(t) + (part ? ` <small>+${part}/${cfg.ticks}</small>` : "");
       $("time").setAttribute("aria-valuetext", $("year").textContent);
-      $("population").textContent = fmt(Object.keys(shots[frame].states).length);
+      $("population").textContent = fmt(stats.population ?? living.length);
       showList();
       showPerson();
     }
@@ -936,6 +992,7 @@
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
     function select(id) {
       pause();
+      if (sqlite) return fetchSelection(id);
       selected = id;
       showList();
       showPerson();
@@ -947,12 +1004,21 @@
       if (button?.dataset.id) select(Number(button.dataset.id));
       if (button?.dataset.t) jump(shots.findIndex((f) => f.tick >= Number(button.dataset.t)));
     });
-    $("random").onclick = () => select(filtered[Math.floor(Math.random() * filtered.length)]);
+    $("random").onclick = () => {
+      pause();
+      if (sqlite) return fetchSelection(0, true);
+      select(filtered[Math.floor(Math.random() * filtered.length)]);
+    };
     const inputs = ["zone", "filter", "search", "cohort"];
     inputs.forEach(
       (k) =>
         ($(k).oninput = () => {
           pause();
+          if (sqlite) {
+            page = 0;
+            $("list").scrollTop = 0;
+            return fetchSelection(0);
+          }
           showList();
           if (!filtered.includes(selected)) {
             selected = filtered[0] || 0;
@@ -963,7 +1029,12 @@
         }),
     );
     $("reset").onclick = () => {
+      pause();
       inputs.forEach((k) => ($(k).value = ""));
+      if (sqlite) {
+        page = 0;
+        return fetchSelection(0);
+      }
       showList();
       select(filtered.includes(selected) ? selected : filtered[0] || 0);
     };
@@ -984,12 +1055,16 @@
       $("about").showModal();
     };
     $("close").onclick = () => $("about").close();
-    for (const y of [...new Set(ids.map((i) => people[i].cohort))].sort((a, b) => a - b))
+    for (const y of cohorts ?? [...new Set(ids.map((i) => people[i].cohort))].sort((a, b) => a - b))
       $("cohort").add(new Option(String(y), y));
     if (!cfg.family)
       for (const option of $("filter").options)
         if (["married", "divorces", "solo", "soloChild", "children_separated"].includes(option.value))
           option.disabled = true;
+    if (sqlite) {
+      $("description").textContent += " Livslopp läser denna SQLite-fil lokalt. Namnen är syntetiska.";
+      $("type").textContent += " · SQLite";
+    }
     const residents = ids.filter((i) => state(i));
     selected =
       residents.find(
@@ -1001,6 +1076,7 @@
     if (cfg.family?.solo === 1)
       selected =
         residents.find((i) => historyOf(i).some((e) => e[1] === "child" && routes[e[3]])) || selected;
+    selected = selected || 0;
     draw();
     if (selected) select(selected);
   </script>

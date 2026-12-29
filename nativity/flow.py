@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import sqlite3
 from collections import Counter, defaultdict
 from collections.abc import Callable
+from contextlib import ExitStack
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -12,6 +14,7 @@ from .explore import Archive, render
 from .flow_events import World
 from .flow_graph import EDGES, NAMES
 from .flow_people import MOTIVES, Config, Person
+from .storage import record
 
 # @spec SPEC-038#REQ-003 @adr ADR-015#DEC-003
 type Record = dict[str, Any]
@@ -157,7 +160,10 @@ def main() -> None:
     parser.add_argument("--template", action="store_true", help="Print a runnable JSON scenario")
     parser.add_argument("--history", type=Path)
     # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
-    parser.add_argument("--explore", type=Path, help="Standalone HTML life viewer")
+    # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
+    viewer = parser.add_mutually_exclusive_group()
+    viewer.add_argument("--explore", type=Path, help="Standalone HTML life viewer")
+    viewer.add_argument("--sqlite", type=Path, help="Create a new SQLite life archive")
     parser.add_argument(
         "--stride", type=int, help="Ticks between viewer snapshots (default one year)"
     )
@@ -180,11 +186,11 @@ def main() -> None:
     try:
         paths = [
             file.resolve()
-            for file in (args.output, args.config, args.history, args.explore)
+            for file in (args.output, args.config, args.history, args.explore, args.sqlite)
             if file
         ]
-        if args.stride is not None and not args.explore:
-            raise ValueError("--stride requires --explore")
+        if args.stride is not None and not (args.explore or args.sqlite):
+            raise ValueError("--stride requires --explore or --sqlite")
         if len(set(paths)) != len(paths):
             raise ValueError("config, output, history and explorer must be distinct files")
         data = json.loads(args.config.read_text(encoding="utf-8-sig")) if args.config else {}
@@ -198,22 +204,23 @@ def main() -> None:
                 k: float(v) for k, v in (s.split(":") for s in args.cohorts.split(","))
             }
         cfg = Config.parse(json.dumps(data))
-        archive = (
-            Archive(cfg.ticks if args.stride is None else args.stride) if args.explore else None
-        )
-        observe_world = archive.observe if archive else None
-        for path in (args.history, args.output, args.explore):
+        # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
+        stride = cfg.ticks if args.stride is None else args.stride
+        archive = Archive(stride) if args.explore else None
+        for path in (args.history, args.output, args.explore, args.sqlite):
             if path:
                 path.parent.mkdir(parents=True, exist_ok=True)
-        if args.history:
-            with args.history.open("w", encoding="utf-8") as f:
+        with ExitStack() as stack:
+            sink = stack.enter_context(record(args.sqlite, stride)) if args.sqlite else archive
+            writer = None
+            if args.history:
+                f = stack.enter_context(args.history.open("w", encoding="utf-8"))
 
                 def emit(row: Record) -> None:
                     f.write(json.dumps(row) + "\n")
 
-                result = run(cfg, emit, observer=observe_world)
-        else:
-            result = run(cfg, observer=observe_world)
+                writer = emit
+            result = run(cfg, writer, observer=sink.observe if sink else None)
         if args.explore and archive:
             template = Path(__file__).with_name("viewer.html").read_text(encoding="utf-8")
             args.explore.write_text(render(archive.data, template), encoding="utf-8")
@@ -230,7 +237,7 @@ def main() -> None:
                 indent=2,
             )
         )
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, sqlite3.Error) as exc:
         parser.error(str(exc))
 
 

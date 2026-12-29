@@ -2,6 +2,12 @@
   "version": 1,
   "rules": [
     {
+      "path": "tests/integration/test_livslopp_db.py",
+      "role": "non-unit",
+      "reason": "Creates and reads real temporary SQLite archives for parity and completeness.",
+      "provenance": "PLAN-042 compares indexed life histories with the standalone projection."
+    },
+    {
       "path": "nativity/viewer.html",
       "role": "source"
     },

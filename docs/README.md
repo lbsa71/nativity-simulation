@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Livslopp med SQLite, släktlinjer och lokal kapacitet](livslopp.md)
+
 - [Livslopp, familjehändelser och två hem efter en separation](familjeliv.md)
 
 - [Kör och ändra individmodellens flöde, diagram och tidssteg](flodesmodell.md)

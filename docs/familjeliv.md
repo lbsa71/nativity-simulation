@@ -22,7 +22,7 @@ De 35 åren 2024–2058 ger ett slutläge vid ingången till 2059. Avstämning f
 - Ändra scenario, frö, tidssteg eller mekanism genom att göra en ny körning. Detaljvyn kan öppnas hur många gånger som helst utan Python, server eller nätverk.
 - `--ticks 4` beräknar kvartal. `--stride 1` sparar varje steg. Utelämna stride för årsvisa lägen. Start och slut sparas alltid. Händelser indexeras även mellan lägena. Ett årtal anger stegets kalenderår. Budgeten beräknas före födslar och eventuella sena separationer.
 - `--output` sparar sammanställningen. `--history` kan dessutom spara fullständiga personrader och modellens händelser för analys. `--explore` använder en valfri observatör i [flow.py](../nativity/flow.py), [ett kompakt arkiv](../nativity/explore.py) och [en HTML-mall](../nativity/viewer.html). Inga externa anrop. Undvik att lägga verkliga personuppgifter i filen.
-- Exemplet blir ungefär 1,8 MB. Kostnaden växer med antalet sparade personlägen och händelser. För riksskala bör körningen i stället skriva till ett lokalt index på person och tid, exempelvis SQLite. Börja med urval och läs endast vald historik. Ett API för flera användare eller styrning under pågående körning är ett separat steg. Behåll batchkörningen som reproducerbar referens.
+- Exemplet blir ungefär 1,8 MB. Kostnaden växer med antalet sparade personlägen och händelser. Använd [Livslopp med SQLite](livslopp.md) för längre körningar. Styrning under pågående körning är ett separat steg.
 
 ## Vad familjemodellen antar
 
