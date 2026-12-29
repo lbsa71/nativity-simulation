@@ -1,5 +1,6 @@
 """One tick of synthetic family formation, pregnancy and life-course events."""
 
+from heapq import heappop, heappush
 from math import ceil, exp, inf, log1p
 from random import Random
 
@@ -44,15 +45,57 @@ class World(Population):
             previous = self.rng
             self.solo_treatments()
             self.rng = previous
-        if not self.cfg.split_first:
-            self.separate()
-        self.time = self.cfg.start + self.index / self.cfg.ticks
-        self.rng = Random(f"{self.cfg.seed}/{self.index}/outcome")
-        for p in list(self.people.values()):
-            if p.pregnancy and p.pregnancy.due <= self.index:
-                self.resolve(p, p.pregnancy)
+        # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
+        if self.cfg.clock == "continuous":
+            self.outcomes()
+            if not self.cfg.split_first:
+                self.separate()
+        else:
+            if not self.cfg.split_first:
+                self.separate()
+            self.time = self.cfg.start + self.index / self.cfg.ticks
+            self.rng = Random(f"{self.cfg.seed}/{self.index}/outcome")
+            for p in list(self.people.values()):
+                if p.pregnancy and p.pregnancy.due <= self.index:
+                    self.resolve(p, p.pregnancy)
         for _ in range(incoming):
             self.event(self.create(self.time - self.rng.randrange(18, 46)), "immigrants")
+
+    def outcomes(self) -> None:
+        """Process pregnancy completions and reopen any remaining exposure in this interval."""
+        # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
+        start = self.time
+        end = self.cfg.start + self.index / self.cfg.ticks
+        queue: list[tuple[float, int]] = []
+
+        def enqueue(person: Person) -> None:
+            # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
+            preg = person.pregnancy
+            if preg and preg.end_at is not None and preg.end_at <= end + 1e-10:
+                heappush(queue, (min(end, preg.end_at), person.id))
+
+        for person in self.people.values():
+            enqueue(person)
+        outcomes = Random(f"{self.cfg.seed}/{self.index}/outcome")
+        fertility = self.rng
+        while queue:
+            at, pid = heappop(queue)
+            p = self.people[pid]
+            assert p.pregnancy is not None
+            self.time = at
+            self.rng = outcomes
+            self.resolve(p, p.pregnancy)
+            if at >= end - 1e-10 or at - p.born >= 50:
+                continue
+            self.time = start
+            self.rng = fertility
+            if p.partner:
+                self.decide(p, self.people[p.partner], at - start)
+            elif self.cfg.family:
+                self.solo_treatments(p, at - start)
+            enqueue(p)
+        self.time = end
+        self.rng = outcomes
 
     def risk_seen(self, p: Person) -> float:
         # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
@@ -62,17 +105,18 @@ class World(Population):
             + 0.3 * self.observed_splits[p.zone]
         )
 
-    def solo_treatments(self) -> None:
+    def solo_treatments(self, only: Person | None = None, resume: float = 0.0) -> None:
         # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
         settings = self.cfg.family
         if not settings or not settings["solo"]:
             return
-        self.rng = Random(f"{self.cfg.seed}/{self.index}/treatment")
-        for p in self.people.values():
+        if only is None:
+            self.rng = Random(f"{self.cfg.seed}/{self.index}/treatment")
+        for p in self.people.values() if only is None else [only]:
             if not p.female or p.partner or p.pregnancy or not 25 <= self.time - p.born < 43:
                 continue
             # One possible cycle per tick. No automatic attribution to a later partner.
-            left = max(0.0, 2016.25 - self.time, p.last_birth + 0.5 - self.time)
+            left = max(resume, 2016.25 - self.time, p.last_birth + 0.5 - self.time)
             if left >= self.dt:
                 continue
             readiness = bounded(p.drive + p.wish["F"] - p.wish["G"])
@@ -80,7 +124,7 @@ class World(Population):
             if rate < 1:
                 rate *= readiness
             at = left + delay(rate, self.rng.random())
-            if at >= self.dt:
+            if at >= self.dt or (self.cfg.clock == "continuous" and self.time + at - p.born >= 43):
                 continue
             route = "ivf" if self.rng.random() < settings["ivf_share"] else "iui"
             self.event(p, route + "_starts", parity=p.parity, at=self.time + at)
@@ -261,10 +305,12 @@ class World(Population):
                 readiness += self.cfg.family["shared_child"]
         return bounded(readiness)
 
-    def decide(self, p: Person, q: Person) -> None:
+    def decide(self, p: Person, q: Person, resume: float = 0.0) -> None:
         # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
-        offset = max(0.0, p.relation_since - self.time, p.last_birth + 0.5 - self.time)
-        if offset >= self.dt:
+        # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
+        offset = max(resume, p.relation_since - self.time, p.last_birth + 0.5 - self.time)
+        limit = min(self.dt, p.born + 50 - self.time) if self.cfg.clock == "continuous" else self.dt
+        if offset >= limit:
             return
         self.events["eligible"] += 1
         a, b = self.readiness(p), self.readiness(q)
@@ -274,7 +320,7 @@ class World(Population):
             self.events["joint_intentions"] += 1
             if not p.trying:
                 offset += delay(self.cfg.rates["attempt"] * joint, self.rng.random())
-                if offset >= self.dt:
+                if offset >= limit:
                     p.protected = q.protected = True
                     return
                 p.trying = q.trying = True
@@ -287,7 +333,7 @@ class World(Population):
         if 0 < rate < 1:
             rate *= exp(-(((self.time - p.born - 27) / 13) ** 2))
         offset += delay(rate, self.rng.random())
-        if offset >= self.dt:
+        if offset >= limit:
             return
         self.conceive(p, q, route, offset)
 
@@ -308,6 +354,10 @@ class World(Population):
         # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
         father = q.id if q else 0
         p.pregnancy = Pregnancy(self.index, due, father, route, result, home, planned, wants)
+        # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
+        if self.cfg.clock == "continuous":
+            p.pregnancy.conceived_at = self.time + offset
+            p.pregnancy.end_at = self.time + offset + months / 12
         p.trying = p.intention = False
         if q:
             q.trying = q.intention = False
@@ -361,7 +411,7 @@ class World(Population):
         self.events["siblings"] += count - int(p.parity == 0)
         self.events[preg.route + "_born"] += count
         # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
-        if not p.partner:
+        if not p.partner or (self.cfg.clock == "continuous" and p.relation_since > self.time):
             self.events["unpartnered_born"] += count
         # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
         father = self.people.get(preg.father)

@@ -157,6 +157,8 @@ def main() -> None:
     # @spec SPEC-038#REQ-003 @adr ADR-015#DEC-003
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path)
+    # @spec SPEC-045#REQ-002 @adr ADR-019#DEC-002
+    parser.add_argument("--clock", choices=["step", "continuous"])
     parser.add_argument("--describe", action="store_true")
     parser.add_argument("--template", action="store_true", help="Print a runnable JSON scenario")
     parser.add_argument("--history", type=Path)
@@ -211,6 +213,8 @@ def main() -> None:
         for key in ("population", "start", "years", "ticks", "seed"):
             if getattr(args, key) is not None:
                 data[key] = getattr(args, key)
+        if args.clock:
+            data["clock"] = args.clock
         if args.cohorts is not None:
             data["cohorts"] = {
                 k: float(v) for k, v in (s.split(":") for s in args.cohorts.split(","))

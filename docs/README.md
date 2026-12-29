@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Kontinuerliga graviditetstider och omkörda scenarier](handelseklocka.md)
+
 - [Namn efter årskull, tradition och vigsel](namn.md)
 - [Befolkningstillväxt, graviditetsutfall och tidssteg](tillvaxt-tidssteg.md)
 

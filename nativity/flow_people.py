@@ -95,6 +95,8 @@ class Config:
     norm_next: float = 0.0
     # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
     family: Signals | None = None
+    # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
+    clock: str = "step"
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -115,6 +117,8 @@ class Config:
                 raise ValueError("population, start, years and ticks must be positive integers")
         if type(self.seed) is not int or type(self.split_first) is not bool:
             raise ValueError("invalid seed or split_first")
+        if self.clock not in ("step", "continuous"):
+            raise ValueError("clock must be step or continuous")
         if self.agreement not in ("both", "mean"):
             raise ValueError("agreement must be both or mean")
         if not self.cohorts or any(
@@ -165,6 +169,9 @@ class Pregnancy:
     home: bool
     planned_cs: bool
     wants_eda: bool
+    # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
+    conceived_at: float | None = None
+    end_at: float | None = None
 
 
 @dataclass(slots=True)
@@ -290,7 +297,9 @@ class Population:
             rng.random(),
             self.net.start("wish"),
             self.net.start("birth"),
-            self.cfg.start + (self.index - 1) // self.cfg.ticks if mother else int(born),
+            self.cfg.start + (self.index - 1) // self.cfg.ticks
+            if mother and self.cfg.clock == "step"
+            else int(born),
         )
         self.next_id += 1
         if mother:
@@ -313,6 +322,9 @@ class Population:
         self.events[kind] += 1
         self.regional[p.zone][kind] += 1
         if self.record:
+            # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
+            if self.cfg.clock == "continuous":
+                details.setdefault("at", self.time)
             self.log.append(
                 dict(
                     person=p.id,

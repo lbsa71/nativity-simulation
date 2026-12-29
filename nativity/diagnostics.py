@@ -51,7 +51,11 @@ class Probe(World):
         if self.annual_outcome:
             pregnancy.due = rounded_tick(pregnancy.due, self.cfg.ticks)
         duration = 0.75 if pregnancy.result == "live" else 0.25
-        self.slack += (pregnancy.due - self.index + 1) * self.dt - offset - duration
+        # @spec SPEC-045#REQ-002 @adr ADR-019#DEC-002
+        if pregnancy.end_at is not None and self.annual_outcome:
+            pregnancy.end_at = self.cfg.start + pregnancy.due / self.cfg.ticks
+        if pregnancy.end_at is None or self.annual_outcome:
+            self.slack += (pregnancy.due - self.index + 1) * self.dt - offset - duration
         self.pregnancies += 1
 
 
@@ -117,12 +121,13 @@ def diagnose(cfg: Config, annual_outcome: bool = False, stop_two: bool = False) 
     )
 
 
-def trial(job: tuple[int, int, str, int, int]) -> dict[str, str | float]:
+def trial(job: tuple[int, int, str, int, int, str]) -> dict[str, str | float]:
     # @spec SPEC-044#REQ-001 @adr ADR-018#DEC-003
-    seed, ticks, case, n, years = job
+    seed, ticks, case, n, years, clock = job
     closed = case in {"closed", "spread", "stop_two"}
     cfg = Config(
         population=n,
+        clock=clock,
         years=years,
         ticks=ticks,
         seed=seed,
@@ -134,7 +139,9 @@ def trial(job: tuple[int, int, str, int, int]) -> dict[str, str | float]:
     )
     # @spec SPEC-044#REQ-002 @adr ADR-018#DEC-003
     results = diagnose(cfg, annual_outcome=case == "round", stop_two=case == "stop_two")
-    return dict(seed=seed, ticks=ticks, case=case, population=n, years=years, **results)
+    return dict(
+        seed=seed, ticks=ticks, case=case, population=n, years=years, clock=clock, **results
+    )
 
 
 def main() -> None:
@@ -142,6 +149,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--clock", choices=["step", "continuous"], default="step")
     parser.add_argument("--seeds", type=int, default=6)
     parser.add_argument("--population", type=int, default=160)
     parser.add_argument("--years", type=int, default=90)
@@ -157,7 +165,7 @@ def main() -> None:
         (4, "stop_two"),
     ]
     jobs = [
-        (seed, ticks, case, args.population, args.years)
+        (seed, ticks, case, args.population, args.years, args.clock)
         for seed in range(71, 71 + args.seeds)
         for ticks, case in cases
     ]
