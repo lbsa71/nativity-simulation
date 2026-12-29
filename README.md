@@ -1,5 +1,7 @@
 # nativity-simulation
 
+**[Sverige 2024 i Livslopp och beslutet om nästa barn](docs/sverigestart.md)** · Följ ett hushåll från årsskiftet, jämför med SCB och se hur paus, stopp och omprövning påverkar födelserna. [Kontinuerlig graviditetstid och 48 omkörningar](docs/handelseklocka.md).
+
 **[Varför växer befolkningen och varför spelar tidssteget roll?](docs/tillvaxt-tidssteg.md)** · 48 motprov och en kontroll med identiska väntetider. [Historiska namn och familjenamn i Livslopp](docs/namn.md).
 
 **[Kör Livslopp med SQLite](docs/livslopp.md)** · Följ generationer från ett lokalt arkiv. Se uppmätt kapacitet och körkommandon.

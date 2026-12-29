@@ -1,6 +1,15 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/sverige-tva-ar.csv","role":"config","trace":true},
+    {"path":"tests/integration/test_opening.py","role":"non-unit",
+      "reason":"Tests Swedish opening stocks with committed SCB inputs.",
+      "provenance":"PLAN-046 real data checks."},
+    {"path":"nativity/se2024.csv","role":"config","trace":true},
+    {"path":"docs/scb-mothers-2024.csv","role":"config","trace":true},
+    {"path":"docs/sverige-foersta.csv","role":"config","trace":true},
+    {"path":"docs/sverige-utfall.csv","role":"config","trace":true},
+    {"path":"examples/sverige.json","role":"config","trace":true},
     {"path":"docs/klocka-45.csv","role":"config","trace":true},
     {"path":"nativity/scb-names.json","role":"config","trace":true},
     {"path":"examples/namn.json","role":"config","trace":true},

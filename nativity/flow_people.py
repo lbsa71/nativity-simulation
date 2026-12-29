@@ -27,6 +27,18 @@ FAMILY = dict(
 )
 
 # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
+# @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+STOPPING = dict(
+    stop0=0.04,
+    stop1=0.12,
+    stop2=0.46,
+    stop3=0.64,
+    stop4=0.70,
+    pause=0.15,
+    reopen=0.015,
+    sensitivity=0.25,
+)
+# @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
 ANNUAL = dict(
     meet=0.65,
     split=0.06,
@@ -97,6 +109,10 @@ class Config:
     family: Signals | None = None
     # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
     clock: str = "step"
+    # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
+    opening: str | None = None
+    # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+    stopping: Signals | None = None
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -117,10 +133,24 @@ class Config:
                 raise ValueError("population, start, years and ticks must be positive integers")
         if type(self.seed) is not int or type(self.split_first) is not bool:
             raise ValueError("invalid seed or split_first")
+        # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+        if self.stopping is not None:
+            if not isinstance(self.stopping, dict):
+                raise ValueError("stopping must be an object")
+            validate(self.stopping, set(STOPPING), 0, 1)
+            self.stopping = STOPPING | self.stopping
         if self.clock not in ("step", "continuous"):
             raise ValueError("clock must be step or continuous")
         if self.agreement not in ("both", "mean"):
             raise ValueError("agreement must be both or mean")
+        # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
+        if self.opening is not None and (
+            self.opening != "SE2024"
+            or self.start != 2024
+            or self.family is None
+            or self.cohorts != {1992: 1, 1996: 2, 2000: 1}
+        ):
+            raise ValueError("SE2024 requires start 2024, family settings and no cohort override")
         if not self.cohorts or any(
             type(y) is not int or not 0 <= self.start - y <= 110 for y in self.cohorts
         ):
@@ -221,6 +251,10 @@ class Person:
     # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
     shared_care: bool = False
     maintenance: float = 0
+    # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+    plan: str = "open"
+    reviewed: int = -1
+    resume_at: float | None = None
 
     @property
     def household(self) -> int:
@@ -274,6 +308,18 @@ class Population:
 
     def seed_population(self) -> None:
         # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
+        # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
+        if self.cfg.opening:
+            from .sweden import seed
+
+            seed(self)
+            for child in self.people.values():
+                for pid in (child.mother, child.father):
+                    if pid:
+                        self.log.append(
+                            dict(person=pid, tick=0, event="initial_child", partner=child.id)
+                        )
+            return
         total = sum(self.cfg.cohorts.values())
         exact = {y: self.cfg.population * w / total for y, w in sorted(self.cfg.cohorts.items())}
         allocation = {y: int(v) for y, v in exact.items()}

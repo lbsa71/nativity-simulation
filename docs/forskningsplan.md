@@ -1,6 +1,10 @@
 # Forskningsplan för Nativity
 
-**[Tillväxt och tidssteg](tillvaxt-tidssteg.md)** har prövats över 90 år i 48 körningar. Årsavrundade graviditetsutfall förklarar en stor del av skillnaden i medelvärde. Prioritera interna händelsetider och separat rapportintervall före kalibrering. Kontrollera därefter startfamiljer, åldrar, första barn, tid mellan födslar och beslutet att fortsätta efter varje barn. [Namn i Livslopp](namn.md) har kontrollerats separat och påverkar inte födelserisker.
+**[Sverige vid ingången av 2024 och beslutet om nästa barn](sverigestart.md)** är kört enligt SPEC-046 och SPEC-047. I åtta par av tjugoårsprov gav stopp, paus och omprövning i snitt 26,2 procent färre födda. Dessa sannolikheter är experimentella. År 2024 användes för att förbättra starten. År 2025 prövades separat. Modellen missar förändringens riktning och slår inte en enkel upprepning av 2024 års verkliga födelsetal.
+
+**Nästa körbara steg** är att isolera dödlighet och migration med en svensk återspelning och mäta den senare uppgången i födslar med samma startfamiljer. Dela därefter upp försök, graviditeter utan föregående försök och födda efter ålder och tidigare barnantal. Kräv lägre fel än oförändrade födelsetal på separata testår och kontrollera att förbättringen även syns i åldersgrupperna. Behåll val av svenska beslutsparametrar öppet tills det finns oberoende stöd.
+
+[Kontinuerlig graviditetstid](handelseklocka.md) är införd enligt SPEC-045. I 48 omkörningar av [de tidigare scenarierna](tillvaxt-tidssteg.md) minskade skillnaden i genomsnittlig slutbefolkning mellan år och månad från 265 till 139. Rapporteringsintervallet kan nu varieras separat. Övriga händelser är fortfarande känsliga för tidsstegen. [Namn i Livslopp](namn.md) har kontrollerats separat och påverkar inte födelserisker.
 
 **[Lokal uppföljning över generationer](livslopp.md)** fungerar nu med SQLite. Skilj teknisk kapacitet från empirisk giltighet. Innan en rikskörning behöver vi pröva ingående hushåll, överlevnad, pensioner och hur tidsstegen påverkar tillväxten. Prioritera en profilerad jämförelse med fasta frön och åldersspecifika referenser.
 

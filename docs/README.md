@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Svensk startbefolkning, nästa barn och utfallsprov 2024–2025](sverigestart.md)
+
 - [Kontinuerliga graviditetstider och omkörda scenarier](handelseklocka.md)
 
 - [Namn efter årskull, tradition och vigsel](namn.md)

@@ -681,7 +681,14 @@
  ${n % 4 === 0 ? '<g stroke="#313d41" stroke-width="1.8" fill="none"><circle cx="39" cy="48" r="8"/><circle cx="61" cy="48" r="8"/><path d="M47 47h6"/></g>' : ""}</svg>`;
     }
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    // @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
     const labels = {
+      // @spec SPEC-047#REQ-002 @adr ADR-021#DEC-002
+      plan_open: "Öppen för nästa barn",
+      plan_stop: "Beslut att avstå från nästa barn",
+      plan_pause: "Valde att vänta ett år",
+      plan_resume: "Öppen för barn igen",
+      initial_child: "Barn vid starten",
       matches: "Blev ett par",
       separations: cfg.family ? "Sambor gick isär" : "Separation",
       divorces: "Skilsmässa",
@@ -708,12 +715,13 @@
       pregnancy_exit: "Graviditet vid utträde",
       deliveries: "Förlossning",
     };
-    const routes = { ivf: "IVF", iui: "insemination" };
+    const routes = { ivf: "IVF", iui: "insemination", opening: "graviditet vid start" };
     function highlights(id) {
       const list = historyOf(id).filter(
         (e) =>
           full ||
-          (!["attempts", "deliveries", "pregnancy_exit"].includes(e[1]) && !e[1].endsWith("_conceptions")),
+          (!["plan_open", "attempts", "deliveries", "pregnancy_exit"].includes(e[1]) &&
+            !e[1].endsWith("_conceptions")),
       );
       if (!people[id].entered) list.unshift([0, "start", 0, ""]);
       return (
@@ -811,6 +819,8 @@
             .filter(Boolean)
             .join(" · ")
         : labels[ended[1]] + " " + year(ended[0] - 1);
+      // @spec SPEC-047#REQ-002 @adr ADR-021#DEC-002
+      const decision = historyOf(id).findLast((e) => e[1].startsWith("plan_"));
       const kin = [];
       function add(who, role) {
         if (who)
@@ -821,11 +831,13 @@
       add(s?.partner, "Partner");
       add(p.mother, "Mor");
       add(p.father, "Far");
-      for (const e of historyOf(id)) if (e[1] === "child") add(e[2], "Barn");
+      for (const e of historyOf(id)) if (["initial_child", "child"].includes(e[1])) add(e[2], "Barn");
       $("person").innerHTML =
         `<section class="panel"><div class="row profile">${face(id, 100)}<div class="fill">
    <div class="label">Person #${id} · Årskull ${p.cohort}</div><h1>${personName(id)}</h1><p class="meta">${meta}</p>
-   ${p.source ? "<small>Tilltalsnamn · " + p.source + "</small>" : ""}</div></div>
+   ${p.source ? "<small>Tilltalsnamn · " + p.source + "</small>" : ""}
+   ${decision ? "<p>Senaste beslut · " + labels[decision[1]] + "</p>" : ""}
+   </div></div>
    <div class="row family wrap"><h3>Familj</h3>${kin.join("") || '<span class="small">Inga registrerade familjeband här ännu.</span>'}</div></section>
    <div class="sections"><section class="panel block"><div class="row between"><h2>Livshändelser</h2><button class="link" id="toggle">${full ? "Höjdpunkter" : "Visa alla"}</button></div><div id="events">${highlights(id)}</div></section>
    <section class="panel block"><h2>Ekonomi</h2>${finances(id, s)}</section></div>`;
@@ -1074,6 +1086,9 @@
       for (const option of $("filter").options)
         if (["married", "divorces", "solo", "soloChild", "children_separated"].includes(option.value))
           option.disabled = true;
+    if (cfg.opening === "SE2024")
+      $("description").textContent +=
+        " Ålder, kön och hushåll utgår från SCB 2023. Familjeband och tidigare födslar är uppskattade. Barn före start kan sakna egen personpost. Fältet cohorts används inte i detta startläge.";
     if (sqlite) {
       $("description").textContent += " Livslopp läser denna SQLite-fil lokalt. Namnen är syntetiska.";
       $("type").textContent += " · SQLite";

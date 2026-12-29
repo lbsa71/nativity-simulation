@@ -46,6 +46,8 @@
 - [SPEC-043 Dated synthetic names](SPEC-043.md)
 - [SPEC-044 Explain population growth and time steps](SPEC-044.md)
 - [SPEC-045 Reproductive clock](SPEC-045.md)
+- [SPEC-046 Swedish opening population](SPEC-046.md)
+- [SPEC-047 Next child decisions](SPEC-047.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.

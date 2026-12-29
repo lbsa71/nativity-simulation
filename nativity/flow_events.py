@@ -36,6 +36,14 @@ class World(Population):
         self.rng = Random(f"{self.cfg.seed}/{self.index}/work")
         self.economy()
         self.preferences()
+        # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+        if self.cfg.stopping:
+            for person in self.people.values():
+                if (
+                    18 <= self.time - person.born < (50 if person.female else 60)
+                    and not person.pregnancy
+                ):
+                    self.review(person)
         self.rng = Random(f"{self.cfg.seed}/{self.index}/fertility")
         for p in self.people.values():
             if p.female and 18 <= self.time - p.born < 50 and p.partner and not p.pregnancy:
@@ -97,6 +105,38 @@ class World(Population):
         self.time = end
         self.rng = outcomes
 
+    def review(self, p: Person) -> None:
+        """One choice per parity, not a fresh chance to stop every tick."""
+        # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+        rule = self.cfg.stopping
+        if not rule:
+            return
+        if p.reviewed == p.parity:
+            if p.resume_at is not None and self.time >= p.resume_at:
+                p.plan, p.resume_at = "open", None
+                self.event(p, "plan_resume", parity=p.parity)
+            return
+        p.reviewed = p.parity
+        rng = Random(f"{self.cfg.seed}/plans/{p.id}/{p.parity}")
+        base = rule["stop" + str(min(p.parity, 4))]
+        strain = bounded(0.5 - p.available / 45000) - 0.5
+        experience = p.experience - 0.5 if p.parity else 0
+        delta = rule["sensitivity"] * (p.wish["G"] - p.wish["F"] + strain + experience)
+        stop = bounded(base + delta) if 0 < base < 1 else base
+        p.resume_at = None
+        if rng.random() < stop:
+            p.plan = "stop"
+            if rule["reopen"]:
+                p.resume_at = self.time + delay(rule["reopen"], rng.random())
+        elif rng.random() < rule["pause"]:
+            p.plan = "pause"
+            p.resume_at = self.time + 1.0
+        else:
+            p.plan = "open"
+        if p.plan != "open":
+            p.trying = p.intention = False
+        self.event(p, "plan_" + p.plan, parity=p.parity)
+
     def risk_seen(self, p: Person) -> float:
         # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
         return bounded(
@@ -114,6 +154,9 @@ class World(Population):
             self.rng = Random(f"{self.cfg.seed}/{self.index}/treatment")
         for p in self.people.values() if only is None else [only]:
             if not p.female or p.partner or p.pregnancy or not 25 <= self.time - p.born < 43:
+                continue
+            # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+            if p.plan != "open":
                 continue
             # One possible cycle per tick. No automatic attribution to a later partner.
             left = max(resume, 2016.25 - self.time, p.last_birth + 0.5 - self.time)
@@ -315,7 +358,11 @@ class World(Population):
         self.events["eligible"] += 1
         a, b = self.readiness(p), self.readiness(q)
         joint = min(a, b) if self.cfg.agreement == "both" else (a + b) / 2
-        p.intention = q.intention = p.trying or joint >= 0.36
+        # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+        consent = p.plan == q.plan == "open"
+        if not consent:
+            p.trying = q.trying = False
+        p.intention = q.intention = consent and (p.trying or joint >= 0.36)
         if p.intention:
             self.events["joint_intentions"] += 1
             if not p.trying:
@@ -427,6 +474,8 @@ class World(Population):
                     parent.first_age = self.time - parent.born
                 parent.parity += count
                 parent.last_birth = self.time
+                # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
+                self.review(parent)
         for _ in range(count):
             child = self.create(self.time, p, preg.father)
             self.event(child, "born", mother=p.id, father=preg.father, route=preg.route)

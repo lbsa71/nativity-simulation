@@ -1,5 +1,7 @@
 # Simulation code
 
+[Swedish opening population](../docs/sverigestart.md) uses swedish_tables.py to prepare SCB data, sweden.py to build households and sweden_check.py to compare decisions in flow_events.py. Run with examples/sverige.json.
+
 [Naming](../docs/namn.md) uses naming.py and the local SCB tables. [Population and clock comparisons](../docs/tillvaxt-tidssteg.md) are isolated in diagnostics.py.
 
 [SQLite runs](../docs/livslopp.md) stream through storage.py. Use livslopp.py to read one archive in the shared viewer. Projection and fictional names live in explore.py.

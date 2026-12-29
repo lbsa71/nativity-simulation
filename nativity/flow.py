@@ -124,6 +124,8 @@ def run(
 ) -> Record:
     # @spec SPEC-038#REQ-003 @adr ADR-015#DEC-003
     w = World(cfg)
+    # @spec SPEC-046#REQ-002 @adr ADR-020#DEC-002
+    opening = observe(w) if cfg.opening else None
     # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
     w.record = write is not None or observer is not None
     if observer:
@@ -145,6 +147,7 @@ def run(
         synthetic=True,
         scenario=asdict(cfg),
         weights=w.net.weights,
+        opening=opening,
         names=NAMES,
         motives=MOTIVES,
         totals=dict(totals),
