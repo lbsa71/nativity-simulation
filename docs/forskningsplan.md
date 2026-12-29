@@ -1,6 +1,8 @@
 # Forskningsplan för Nativity
 
-[Vad ändras när vi känner till mammornas tidigare barn?](starthistorik.md) HFD ger en bättre startfördelning. År 2024 har modellen ändå 32 % för få kvinnoår med två barn. För många tredjebarn per kvinnoår döljer felet i totalen. Nästa prov bör följa ettbarnsmödrar från första födseln till nästa försök.
+[Från första barnet till nästa försök, graviditet och födsel](nastaforsok.md) Startåret förbättras när pågående försök och graviditeter fördelas efter barnantal. År två återkommer underskottet på andrabarn. Nästa prov bör skilja gemensam beredskap från väntan på ett försök när båda är öppna för barn.
+
+[Vad ändras när vi känner till mammornas tidigare barn?](starthistorik.md) HFD ger en bättre startfördelning. År 2024 har modellen ändå 32 % för få kvinnoår med två barn. För många tredjebarn per kvinnoår döljer felet i totalen. Uppföljningen finns i SPEC-065.
 
 [Hur mycket av syskonvågen återstår när första barnet är givet?](forstfodda.md) Med svenska förstfödslar per år och ålder minskar modellens syskonökning från 25 209 till 5 935. I treårsmedel blir förändringen −609 mot Sveriges −9 646. Startfamiljerna följs upp i SPEC-064.
 

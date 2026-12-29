@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Från första barnet till nästa försök, graviditet och födsel](nastaforsok.md)
+
 - [Vad ändras när vi känner till mammornas tidigare barn?](starthistorik.md)
 
 - [Hur mycket av syskonvågen återstår när första barnet är givet?](forstfodda.md)

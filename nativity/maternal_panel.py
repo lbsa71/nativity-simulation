@@ -3,6 +3,7 @@
 import argparse
 import csv
 from collections import Counter
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import ExitStack
 from functools import lru_cache, partial
@@ -33,7 +34,9 @@ def design() -> list[Job]:
     ]
 
 
-def simulate(job: Job, folder: Path) -> tuple[list[Row], ...]:
+def simulate(
+    job: Job, folder: Path, *, observer: Callable[[Population], None] | None = None
+) -> tuple[list[Row], ...]:
     # @spec SPEC-064#REQ-002 @adr ADR-038#DEC-002
     seed, arm, mode, rule = job
     start = ARMS[arm][0]
@@ -84,13 +87,24 @@ def simulate(job: Job, folder: Path) -> tuple[list[Row], ...]:
             # @spec SPEC-064#REQ-001 @adr ADR-038#DEC-001
             seed_sweden(self, rebuild)
 
+        def tick(self) -> None:
+            # @spec SPEC-065#REQ-001 @adr ADR-039#DEC-001
+            super().tick()
+            if observer:
+                observer(self)
+
     def create(cfg: Config) -> TracedWorld:
         # @spec SPEC-064#REQ-002 @adr ADR-038#DEC-002
         if cfg.ancestry:
             raise ValueError("Requires unlinked Swedish opening")
-        return (
+        # @spec SPEC-065#REQ-002 @adr ADR-039#DEC-002
+        world = (
             RebuiltLive(cfg, targets(), SIZE / OPENINGS[start]) if mode == "live" else Rebuilt(cfg)
         )
+
+        if observer:
+            observer(world)
+        return world
 
     years, cells = run((seed, arm, mode), factory=create)
     for row in years + cells:

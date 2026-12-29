@@ -1,5 +1,7 @@
 # Vad ändras när vi känner till mammornas tidigare barn?
 
+[Uppföljning av pågående försök, graviditeter och nästa födsel](nastaforsok.md)
+
 **Startbefolkningen går att förbättra kraftigt. Den svenska nedgången i andra och tredje barn återstår att förklara.** När vi låser förstfödslarna till Sveriges år och åldrar och rekonstruerar familjehistoriken minskar modellens ökning av alla syskon från 5 935 till 2 251 mellan 2016 och 2024. Sverige hade 11 886 färre. Skillnaden mellan modellversionerna är mindre än två standardfel. Med treårsmedel blir överensstämmelsen sämre.
 
 Den mest användbara ledtråden kommer från en annan kontroll. När första barn föds direkt i simuleringen ser antalet tredje barn 2024 nästan rätt ut. Två stora fel tar ut varandra.

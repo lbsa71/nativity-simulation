@@ -65,6 +65,7 @@
 - [SPEC-062 Time since the previous birth](SPEC-062.md)
 - [SPEC-063 Swedish first births as external input](SPEC-063.md)
 - [SPEC-064 Swedish histories before the opening date](SPEC-064.md)
+- [SPEC-065 From previous child to next delivery](SPEC-065.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.

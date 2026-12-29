@@ -1,5 +1,7 @@
 # Simulation code
 
+[Progression after a birth](../docs/nastaforsok.md) uses progression.py for event histories, progression_panel.py for opening scenarios, progression_times.py for the attempt clock and progression_report.py for paired controls. Only the diagnostic panel changes the opening.
+
 [Swedish opening histories](../docs/starthistorik.md) use maternal_hfd.py for the local sampling bank, maternal_opening.py for age-specific parity and family links, maternal_panel.py for the diagnostic replay and maternal_report.py for comparisons against frozen first-birth controls and HFD exposures.
 
 [Swedish first-birth controls](../docs/forstfodda.md) use first_lock.py for maternal histories and external deliveries, first_panel.py for paired runs and first_report.py for exact cohort sizes and uncertainty. Only the diagnostic runner replaces first deliveries. The standard individual simulator retains free first births.
