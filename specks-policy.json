@@ -1,6 +1,8 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/test48.csv","role":"config","trace":true},
+    {"path":"docs/train48.csv","role":"config","trace":true},
     {"path":"docs/sverige-tva-ar.csv","role":"config","trace":true},
     {"path":"tests/integration/test_opening.py","role":"non-unit",
       "reason":"Tests Swedish opening stocks with committed SCB inputs.",

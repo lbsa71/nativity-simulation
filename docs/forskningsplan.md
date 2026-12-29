@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[Kalibrering med fasta felgränser](kalibrering.md) Tre av sju mått klarar provet 2025. Invandringen överskattas. Behåll de frysta resultaten och skilj störningar från individernas beslut.
+
 **[Sverige vid ingången av 2024 och beslutet om nästa barn](sverigestart.md)** är kört enligt SPEC-046 och SPEC-047. I åtta par av tjugoårsprov gav stopp, paus och omprövning i snitt 26,2 procent färre födda. Dessa sannolikheter är experimentella. År 2024 användes för att förbättra starten. År 2025 prövades separat. Modellen missar förändringens riktning och slår inte en enkel upprepning av 2024 års verkliga födelsetal.
 
 **Nästa körbara steg** är att isolera dödlighet och migration med en svensk återspelning och mäta den senare uppgången i födslar med samma startfamiljer. Dela därefter upp försök, graviditeter utan föregående försök och födda efter ålder och tidigare barnantal. Kräv lägre fel än oförändrade födelsetal på separata testår och kontrollera att förbättringen även syns i åldersgrupperna. Behåll val av svenska beslutsparametrar öppet tills det finns oberoende stöd.

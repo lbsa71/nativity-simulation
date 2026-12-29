@@ -196,7 +196,8 @@ def attempts(w: Population, rows: list[Row]) -> None:
             eligible[age].append(p)
     for age, group in eligible.items():
         for p in group:
-            if rng.random() < demand[age] / len(group):
+            # @spec SPEC-048#REQ-001 @adr ADR-022#DEC-001
+            if rng.random() < w.cfg.attempt_scale * demand[age] / len(group):
                 for a in (p, w.people[p.partner]):
                     a.trying = a.intention = True
                     a.protected = False
@@ -207,6 +208,11 @@ def seed(w: Population) -> None:
     # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
     rng = Random(f"{w.cfg.seed}/SE2024")
     margins = load()
+    # @spec SPEC-048#REQ-001 @adr ADR-022#DEC-001
+    if w.cfg.opening_shift:
+        rates = {(r["sex"], r["age"]): r["birth_rate"] for r in margins}
+        for r in margins:
+            r["birth_rate"] = rates.get((r["sex"], r["age"] + 1), 0.0)
     rows = allocate(margins, w.cfg.population, rng)
     groups: dict[tuple[str, bool], list[Person]] = defaultdict(list)
     minors = []

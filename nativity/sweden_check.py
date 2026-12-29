@@ -11,10 +11,13 @@ from .flow_events import World
 from .flow_people import Config
 
 
-def trial(job: tuple[int, int, int, str]) -> dict[str, float | str]:
+def trial(
+    job: tuple[int, int, int, str], *, config: Config | None = None, last_year: bool = False
+) -> dict[str, float | str]:
     # @spec SPEC-046#REQ-002 @adr ADR-020#DEC-002
     n, years, seed, case = job
-    cfg = Config(
+    # @spec SPEC-048#REQ-001 @adr ADR-022#DEC-001
+    cfg = config or Config(
         population=n,
         years=years,
         ticks=4,
@@ -38,8 +41,15 @@ def trial(job: tuple[int, int, int, str]) -> dict[str, float | str]:
     )
     counts: Counter[str] = Counter()
     last: dict[int, float] = {}
-    gaps = []
-    for _ in range(years * cfg.ticks):
+    gaps: list[float] = []
+    stock = n
+    for step in range(years * cfg.ticks):
+        # @spec SPEC-048#REQ-002 @adr ADR-022#DEC-002
+        if last_year and step == (years - 1) * cfg.ticks:
+            stock = len(residents)
+            counts.clear()
+            last.clear()
+            gaps.clear()
         w.tick()
         counts.update(w.events)
         for e in w.log:
@@ -56,7 +66,7 @@ def trial(job: tuple[int, int, int, str]) -> dict[str, float | str]:
             for i in range(int(str(e["children"]))):
                 counts[f"age{group}"] += 1
                 counts[f"order{min(3, 1 + int(str(e['prior'])) + i)}"] += 1
-        if n + counts["born"] + counts["immigrants"] - counts["deaths"] - counts[
+        if stock + counts["born"] + counts["immigrants"] - counts["deaths"] - counts[
             "emigrants"
         ] != len(residents):
             raise ValueError("unbalanced stock")

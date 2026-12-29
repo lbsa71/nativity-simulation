@@ -113,6 +113,9 @@ class Config:
     opening: str | None = None
     # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
     stopping: Signals | None = None
+    # @spec SPEC-048#REQ-001 @adr ADR-022#DEC-001
+    opening_shift: int = 0
+    attempt_scale: float = 1.0
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -144,6 +147,12 @@ class Config:
         if self.agreement not in ("both", "mean"):
             raise ValueError("agreement must be both or mean")
         # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
+        # @spec SPEC-048#REQ-001 @adr ADR-022#DEC-001
+        if type(self.opening_shift) is not int or self.opening_shift not in (0, 1):
+            raise ValueError("opening_shift must be 0 or 1")
+        validate({"attempt_scale": self.attempt_scale}, {"attempt_scale"}, 0, 2)
+        if not self.opening and (self.opening_shift or self.attempt_scale != 1):
+            raise ValueError("opening adjustments require a Swedish start")
         if self.opening is not None and (
             self.opening != "SE2024"
             or self.start != 2024
