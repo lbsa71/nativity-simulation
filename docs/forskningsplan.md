@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+**Körbart syntetiskt experiment.** [Flödesmodellen](flodesmodell.md) kopplar de tre diagrammen till person- och hushållshändelser. Befolkningsbalans och graviditetsutfall har stämts av och fyra tidsupplösningar har provats. Nästa prövning gäller ingående familjer och åldersstruktur, tid till första försök samt oberoende svenska jämförelser. Ett fungerande flöde avgör inte vilka av de 69 pilarna som har stöd.
+
 Målet är en empiriskt grundad årsvis simulering av individer och hushåll i hela Sveriges skala. Varje person ska kunna följas genom utbildning, sysselsättning, inkomster, möjliga och bildade partnerskap, boende, flyttar inom och över Sveriges gränser, graviditetsutfall, födslar och dödlighet. Svenska data och studier är förstahandsunderlag. Utländska resultat används för jämförelser och prövning av överförbarhet. Vi undersöker hur långt ändrade villkor förklarar både barnönskan och barnafödande, med konstant önskan som ett av flera jämförelsefall. Första barn, uppskjutande, partnerurval och fullbordat barnantal är skilda utfall. [Individmodell och första källprov](individmodell.md).
 
 ## Vad menar vi med konstant grundönskan?

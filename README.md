@@ -1,5 +1,11 @@
 # nativity-simulation
 
+**[Kör individmodellen med 50 rutor och 69 pilar](docs/flodesmodell.md)** · Välj befolkning, födelsekohorter och tidssteg. Syntetiskt forskningsförsök.
+
+```powershell
+python -m nativity.flow --population 1000 --cohorts 1992:1,1996:2,2000:1 --years 10 --ticks 12 --output outputs/bas.json
+```
+
 [Forskningsplan och aktuella milstolpar](docs/forskningsplan.md) · [Parameteröversikt](docs/forskningssparbarhet.md#parametrar-som-användes) · [Körbar hushållsekonomi och svenskt test 2024](docs/individmodell.md#körbar-individ--och-hushållsekonomi-2024)
 
 [Barnönskan och forskningsstödet](docs/barnonskan.md) · [Vem behöver förklara sitt val?](docs/normer.md) · [Förlossning och nästa barn](docs/forlossning.md) · [Återkopplingar i familjers vardag](docs/aterkopplingar-evidens.md)

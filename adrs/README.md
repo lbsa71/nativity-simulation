@@ -17,3 +17,4 @@ Record decisions in ADR-NNN.md and link the requirements they govern.
 - [ADR-012 Transaction prices as an independent housing benchmark](ADR-012.md)
 - [ADR-013 Annual cash accounting and municipal housing scenarios](ADR-013.md)
 - [ADR-014 Correct consumption weights and compare stratified housing costs](ADR-014.md)
+- [ADR-015 Executable maps for exploratory scenarios](ADR-015.md)

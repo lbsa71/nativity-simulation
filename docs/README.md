@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Kör och ändra individmodellens flöde, diagram och tidssteg](flodesmodell.md)
+
 - [Phase 1 model and data catalogue](phase-1.md)
 - [Parameters used in the simulation and experiments](forskningssparbarhet.md#parametrar-som-användes)
 - [Fas 1 · Resultat från kontrafaktiska körningar](phase-1-counterfactuals.md)
