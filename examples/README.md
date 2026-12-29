@@ -1,5 +1,7 @@
 # Körbara scenarier
 
+[uppvarmning.json](uppvarmning.json) följer 500 startpersoner till sista dödsfallet och mäter sedan tio år. [Urval och jämförelser](../docs/uppvarmning.md).
+
 [slakt.json](slakt.json) utgår från historik.json med ancestry aktiverat. [Kör och följ tre generationer](../docs/startfamiljer.md).
 
 [historik.json](historik.json) ger 5 000 personer i Sverige 2012–2023. Välj given, pooled eller free i migration. [Villkor, körkommandon och prov](../docs/historisk-kalibrering.md).

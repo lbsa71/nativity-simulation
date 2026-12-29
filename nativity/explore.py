@@ -122,6 +122,8 @@ class Archive:
             cohort=p.cohort,
             female=p.female,
             entered=w.index,
+            # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+            warmup=p.warmup,
             exit=None,
             name=name,
             source=source,
@@ -143,10 +145,15 @@ class Archive:
                 self.people[pid]["events"].append([t, kind, peer, detail])
                 if kind in {"deaths", "emigrants"}:
                     self.people[pid]["exit"] = t
-        if w.index % self.stride and w.index != w.cfg.years * w.cfg.ticks:
+        # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+        if w.index % self.stride and not w.finished and not w.boundary:
             return
         states = {p.id: snapshot(p) for p in w.people.values()}
-        self.data["frames"].append(dict(tick=w.index, states=states))
+        frame = dict(tick=w.index, states=states)
+        if w.burn:
+            self.data["warmup"] = w.burn.report()
+            frame["remaining"] = w.burn.remaining
+        self.data["frames"].append(frame)
 
 
 def render(data: dict[str, Any], template: str) -> str:

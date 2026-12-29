@@ -132,17 +132,34 @@ def run(
         observer(w)
     rows = []
     totals: Counter[str] = Counter(dict.fromkeys(FLOWS, 0))
-    for _ in range(cfg.years * cfg.ticks):
+    # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+    before: list[Record] = []
+    initial = opening
+    prior: Counter[str] = Counter()
+    if w.burn:
+        initial = observe(w)
+        opening = None
+    while not w.finished:
+        warming = w.burn is not None and w.burn.study_tick is None
         w.tick()
-        rows.append(observe(w))
-        totals.update(w.events)
+        row = observe(w)
+        if warming and w.burn:
+            before.append(row | {"founders": w.burn.report()})
+            prior.update(w.events)
+            if w.boundary:
+                opening = row | {k: 0 for k in set(FLOWS) | set(w.events)}
+        else:
+            rows.append(row)
+            totals.update(w.events)
         if observer:
             observer(w)
         if write:
+            # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+            phase = {"phase": "warmup" if warming else "study"} if w.burn else {}
             for event in w.log:
-                write(event)
+                write(event | phase)
             for person in w.people.values():
-                write(dict(tick=w.index, event="state", state=asdict(person)))
+                write(dict(tick=w.index, event="state", state=asdict(person), **phase))
     return dict(
         synthetic=True,
         scenario=asdict(cfg),
@@ -152,7 +169,12 @@ def run(
         motives=MOTIVES,
         totals=dict(totals),
         ticks=rows,
-        cohorts=cohorts(w),
+        cohorts=cohorts(w) if rows else [],
+        **(
+            {"warmup": w.burn.report() | dict(opening=initial, ticks=before, totals=dict(prior))}
+            if w.burn
+            else {}
+        ),
     )
 
 
@@ -162,6 +184,9 @@ def main() -> None:
     parser.add_argument("--config", type=Path)
     # @spec SPEC-045#REQ-002 @adr ADR-019#DEC-002
     parser.add_argument("--clock", choices=["step", "continuous"])
+    # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+    parser.add_argument("--warmup", choices=["none", "residents", "deaths"])
+    parser.add_argument("--warmup-limit", type=int)
     parser.add_argument("--describe", action="store_true")
     parser.add_argument("--template", action="store_true", help="Print a runnable JSON scenario")
     parser.add_argument("--history", type=Path)
@@ -216,6 +241,10 @@ def main() -> None:
         for key in ("population", "start", "years", "ticks", "seed"):
             if getattr(args, key) is not None:
                 data[key] = getattr(args, key)
+        if args.warmup:
+            data["warmup"] = args.warmup
+        if args.warmup_limit is not None:
+            data["warmup_limit"] = args.warmup_limit
         if args.clock:
             data["clock"] = args.clock
         if args.cohorts is not None:
@@ -255,7 +284,13 @@ def main() -> None:
             json.dumps(
                 dict(
                     synthetic=True,
-                    population=result["ticks"][-1]["population"],
+                    # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+                    population=(result["ticks"] or result["warmup"]["ticks"])[-1]["population"],
+                    warmup={
+                        k: v
+                        for k, v in result.get("warmup", {}).items()
+                        if k not in ("opening", "ticks", "totals")
+                    },
                     totals=result["totals"],
                     cohorts=result["cohorts"],
                 ),

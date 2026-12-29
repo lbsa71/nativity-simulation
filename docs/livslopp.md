@@ -1,5 +1,7 @@
 # Livslopp med SQLite
 
+[Följ startpersonerna och filtrera på inträde](uppvarmning.md).
+
 [Individmodellen](flodesmodell.md) · [Familjer och fristående HTML](familjeliv.md) · [Krav](../specs/SPEC-042.md) · [Arkitektur](../adrs/ADR-017.md)
 
 ## Kör och öppna

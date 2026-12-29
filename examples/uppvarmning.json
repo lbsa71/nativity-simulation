@@ -1,0 +1,15 @@
+{
+  "population": 500,
+  "years": 10,
+  "start": 2024,
+  "ticks": 4,
+  "seed": 71,
+  "clock": "continuous",
+  "opening": "SE2024",
+  "ancestry": true,
+  "family": {},
+  "stopping": {},
+  "rates": {"immigrate": 0, "emigrate": 0},
+  "warmup": "deaths",
+  "warmup_limit": 140
+}

@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Uppvärmning tills startgenerationen lämnat modellen](docs/uppvarmning.md) I åtta slutna prov med 500 startpersoner tog det 105–116 år. Håll isär sista dödsfall, sista utträde och kvarstående påverkan på senare generationer.
+
 [Föräldrar och tidigare generationer vid start](docs/startfamiljer.md) Vuxna i svenska startpopulationer har nu uppskattade föräldralänkar. De yngsta vuxnas täckning behöver kontrolleras. Praktisk hjälp och omsorg har ännu inga nya effekter på försöken.
 
 [Historisk kalibrering och given migration](docs/historisk-kalibrering.md) Riksserier från 1749, egna kontrollperioder och individprov från 2012. Födda och döda underkänns i båda moderna kontrollperioderna. Pröva nu första barn och syskon mot separata riskgrupper och håll migrationen given i det historiska huvudprovet.

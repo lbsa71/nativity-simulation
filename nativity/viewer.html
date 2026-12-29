@@ -548,6 +548,13 @@
       #ages {padding:12px;}
       #ages summary small {display:none;}
     }
+    /* @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002 */
+    #phaseBar { margin:16px 0 0; padding:14px 18px; border-left:4px solid var(--pine);
+      border-radius:12px; background:var(--sea); }
+    #phaseBar[hidden] {display:none;}
+    #phaseBar strong {font-variant-numeric:tabular-nums;}
+    #phaseBar button { background:white; border:1px solid #bdd6ca; padding:6px 12px; border-radius:18px; }
+    #phaseBar small { display:block; margin-top:3px; }
   </style>
   <header>
     <div class="shell">
@@ -582,6 +589,11 @@
   </header>
   <div class="shell">
     <!-- @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002 -->
+    <!-- @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002 -->
+    <div id="phaseBar" class="row wrap between" hidden>
+      <div><strong id="phaseLabel"></strong><small id="phaseInfo"></small></div>
+      <div class="row wrap"><button id="toStart">Visa starten</button><button id="toStudy">Till mätstart</button></div>
+    </div>
     <div id="disturbance"></div>
     <details class="panel" id="ages">
       <summary>Ålderspyramid <small>Jämför hela befolkningen med Sverige</small></summary>
@@ -619,6 +631,14 @@
               <option value="">Alla årskullar</option>
             </select>
           </div>
+          <!-- @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002 -->
+          <select id="origin" aria-label="Inträde i befolkningen">
+            <option value="">Alla oavsett inträde</option>
+            <option value="later">Uteslut startpersoner</option>
+            <option value="founder">Endast startpersoner</option>
+            <option value="birth">Födda i modellen</option>
+            <option value="immigrant">Invandrade under körningen</option>
+          </select>
           <select id="filter" aria-label="Urval">
             <option value="">Alla invånare</option>
             <option value="single">Utan partner, 18+</option>
@@ -671,13 +691,15 @@
   <script>
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
     // @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
-    const { frames: shots, people: initial, fields, scenario: cfg, sqlite, cohorts, naming } = __ARCHIVE__;
+    // @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+    const { frames: shots, people: initial, fields, scenario: cfg, sqlite, cohorts, naming, warmup } = __ARCHIVE__;
     let people = initial;
     const $ = (id) => document.getElementById(id);
     const last = shots.length - 1,
       ids = Object.keys(people).map(Number);
     // @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
-    let frame = cfg.shocks?.length || cfg.opening === "SE2012" ? 0 : last,
+    const study = warmup?.study_tick == null ? -1 : shots.findIndex(s=>s.tick===warmup.study_tick);
+    let frame = study >= 0 ? study : cfg.shocks?.length || cfg.opening === "SE2012" ? 0 : last,
       selected = 0,
       filtered = [],
       timer,
@@ -901,7 +923,7 @@
       for (const e of historyOf(id)) if (["initial_child", "child"].includes(e[1])) add(e[2], "Barn");
       $("person").innerHTML =
         `<section class="panel"><div class="row profile">${face(id, 100)}<div class="fill">
-   <div class="label">Person #${id} · Årskull ${p.cohort}</div><h1>${personName(id)}</h1><p class="meta">${meta}</p>
+   <div class="label">Person #${id} · Årskull ${p.cohort}${p.warmup ? " · Uppvärmningsperson" : ""}</div><h1>${personName(id)}</h1><p class="meta">${meta}</p>
    ${p.source ? "<small>Tilltalsnamn · " + p.source + "</small>" : ""}
    ${decision ? "<p>Senaste beslut · " + labels[decision[1]] + "</p>" : ""}
    </div></div>
@@ -920,6 +942,12 @@
         q = $("search").value.trim().toLowerCase(),
         f = $("filter").value;
       if (people[id].entered > current() || !s !== (f === "exit")) return false;
+      // @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+      const origin = $("origin").value;
+      if (origin === "founder" && people[id].entered !== 0) return false;
+      if (origin === "later" && !people[id].entered) return false;
+      if (origin === "birth" && !historyOf(id).some(e=>e[1]==="born")) return false;
+      if (origin === "immigrant" && !historyOf(id).some(e=>e[1]==="immigrants")) return false;
       if ($("zone").value && s?.zone !== $("zone").value) return false;
       if ($("cohort").value && people[id].cohort !== Number($("cohort").value)) return false;
       if (q && !(personName(id).toLowerCase().includes(q) || String(id) === q.replace(/^#/, "")))
@@ -1064,6 +1092,23 @@
         if (note) $("disturbance").textContent +=
           (active.length ? " · " : "") + "Historiskt sammanhang " + year(t) + " · " + note;
       }
+      // @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+      if (warmup) {
+        const failed = {limit:"Tidsgränsen nåddes",extinct:"Befolkningen dog ut eller flyttade ut",
+          unverified:"Utvandrade startpersoner kan inte följas till döden"};
+        const measuring = study>=0 && frame>=study;
+        $("phaseBar").hidden=false;
+        $("toStart").disabled=frame===0;
+        $("toStudy").hidden=study<0;
+        $("toStudy").disabled=frame===study;
+        $("phaseLabel").textContent=measuring ? (frame===study ? "Mätstart" : "Mätperiod") :
+          "Uppvärmning · "+fmt(stats.remaining)+" av "+fmt(cfg.population)+" startpersoner kvar";
+        $("phaseInfo").textContent=study<0 ? failed[warmup.status]+". Ingen mätperiod." :
+          measuring ? "Uppvärmning "+fmt(warmup.study_tick/cfg.ticks)+" år · "+
+            fmt(warmup.deaths)+" startpersoner avled · "+fmt(warmup.emigrated)+" utvandrade" :
+          (warmup.mode==="deaths" ? "Mätningen kräver att alla startpersoner avlidit." :
+            "Mätningen börjar när ingen startperson bor kvar.");
+      }
       if ($("ages").open) drawPyramid();
     }
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
@@ -1078,6 +1123,9 @@
       frame = f;
       draw();
     }
+    // @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+    $("toStart").onclick = () => jump(0);
+    $("toStudy").onclick = () => { if (study>=0) jump(study); };
     $("prev").onclick = () => jump(frame - 1);
     $("next").onclick = () => jump(frame + 1);
     $("time").oninput = (e) => jump(Number(e.target.value));
@@ -1115,7 +1163,7 @@
       if (sqlite) return fetchSelection(0, true);
       select(filtered[Math.floor(Math.random() * filtered.length)]);
     };
-    const inputs = ["zone", "filter", "search", "cohort"];
+    const inputs = ["zone", "filter", "search", "cohort", "origin"];
     inputs.forEach(
       (k) =>
         ($(k).oninput = () => {
@@ -1144,6 +1192,10 @@
       showList();
       select(filtered.includes(selected) ? selected : filtered[0] || 0);
     };
+    if (warmup) {
+      $("origin").options[1].textContent="Uteslut uppvärmningspersoner";
+      $("origin").options[2].textContent="Endast uppvärmningspersoner";
+    }
     $("begin").textContent = cfg.start;
     // @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
     $("end").textContent = year(shots[last].tick);

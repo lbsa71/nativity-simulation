@@ -74,6 +74,9 @@ class World(Population):
             from .migration import apply
 
             apply(self)
+        # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+        if self.burn:
+            self.burn.advance(self.index, self.cfg.warmup_limit * self.cfg.ticks, len(self.people))
 
     def outcomes(self) -> None:
         """Process pregnancy completions and reopen any remaining exposure in this interval."""

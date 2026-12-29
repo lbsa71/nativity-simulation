@@ -17,6 +17,16 @@ from .pyramid import bins
 
 # @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
 PAGE = 50
+# @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+ORIGINS = {
+    "": "1",
+    "founder": "p.entered=0",
+    "later": "p.entered>0",
+    "birth": "EXISTS (SELECT 1 FROM events e WHERE e.id=p.id AND e.kind='born' AND e.tick<=:t)",
+    "immigrant": (
+        "EXISTS (SELECT 1 FROM events e WHERE e.id=p.id AND e.kind='immigrants' AND e.tick<=:t)"
+    ),
+}
 EVENTS = {
     "divorces": "kind='divorces'",
     "separations": "kind='separations'",
@@ -48,6 +58,8 @@ class Selection:
     random: bool = False
     # @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
     pyramid: bool = False
+    # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+    origin: str = ""
 
     @classmethod
     def parse(cls, q: dict[str, str]) -> "Selection":
@@ -59,6 +71,7 @@ class Selection:
             min(numbers) < 0
             or max(numbers) > 2**53
             or zone not in ("", "city", "rural")
+            or q.get("origin", "") not in ORIGINS
             or group not in EVENTS
             and group not in FILTERS
         ):
@@ -74,6 +87,7 @@ class Selection:
             cohort,
             q.get("random") == "1",
             q.get("pyramid") == "1",
+            q.get("origin", ""),
         )
 
 
@@ -95,16 +109,20 @@ def connect(path: Path) -> sqlite3.Connection:
 def manifest(db: sqlite3.Connection) -> dict[str, Any]:
     # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
     row = db.execute("SELECT version,scenario,fields FROM metadata").fetchone()
-    if not row or row[0] not in (1, 2) or json.loads(row[2]) != list(FIELDS):
+    # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+    if not row or row[0] not in (1, 2, 3) or json.loads(row[2]) != list(FIELDS):
         raise ValueError("Incomplete or incompatible life archive")
     return dict(
         scenario=json.loads(row[1]),
+        warmup=json.loads(db.execute("SELECT summary FROM warmup").fetchone()[0])
+        if row[0] == 3
+        else None,
         fields=FIELDS,
         people={},
         sqlite=True,
         # @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
         naming=json.loads(db.execute("SELECT options FROM naming").fetchone()[0])
-        if row[0] == 2
+        if row[0] >= 2
         else None,
         frames=[dict(f) for f in db.execute("SELECT * FROM frames ORDER BY tick")],
         cohorts=[r[0] for r in db.execute("SELECT DISTINCT cohort FROM people ORDER BY cohort")],
@@ -131,6 +149,9 @@ def selection_sql(q: Selection, now: float) -> tuple[str, dict[str, Any]]:
         src += " AND s.id IN (SELECT id FROM events WHERE tick<=:t AND " + EVENTS[q.group] + ")"
     else:
         src += " AND " + FILTERS[q.group]
+    # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+    if q.origin:
+        src += " AND " + ORIGINS[q.origin]
     if q.cohort:
         src += " AND p.cohort=:cohort"
     if q.search:
@@ -151,7 +172,7 @@ def read_page(db: sqlite3.Connection, cfg: dict[str, Any], q: Selection) -> dict
     if not row:
         raise ValueError("Unknown tick")
     src, params = selection_sql(q, cfg["start"] + q.tick / cfg["ticks"])
-    if not (q.group or q.search or q.cohort or q.zone):
+    if not (q.group or q.search or q.cohort or q.zone or q.origin):
         count = row[0]
     else:
         count = db.execute("SELECT count(*)" + src, params).fetchone()[0]

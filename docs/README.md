@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Uppvärmning tills startgenerationen lämnat modellen](uppvarmning.md)
+
 - [Föräldrar och tidigare generationer vid start](startfamiljer.md)
 
 - [Historisk kalibrering och given migration](historisk-kalibrering.md)

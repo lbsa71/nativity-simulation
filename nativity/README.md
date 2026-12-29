@@ -1,5 +1,7 @@
 # Simulation code
 
+[Warmup](../docs/uppvarmning.md) uses warmup.py for the founder exit criterion. flow.py separates study and warmup results. Both archives retain initial identities.
+
 [Opening family links](../docs/startfamiljer.md) use ancestry.py and parents.csv. ancestry_check.py reruns the frozen 2012 protocol with inferred adult parent links.
 
 [Historical calibration](../docs/historisk-kalibrering.md) uses history_inputs.py for SCB extracts, migration.py for gross flows and history.py for the paired household runs. backtest.py and exposure.py provide separate aggregate benchmarks.

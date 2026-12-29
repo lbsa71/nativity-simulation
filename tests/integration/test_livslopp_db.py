@@ -13,6 +13,35 @@ from nativity.storage import record
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_warmup(self) -> None:
+        # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+        cfg = Config(
+            population=3, ticks=4, years=1, warmup="deaths", rates=dict(die=1, immigrate=1)
+        )
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "study.sqlite"
+            with record(path, 3) as database:
+                result = run(cfg, observer=database.observe)
+            with closing(connect(path)) as db:
+                info = manifest(db)
+                scenario = info["scenario"]
+                self.assertEqual(info["warmup"]["study_tick"], 1)
+                self.assertEqual([r["tick"] for r in info["frames"]], [0, 1, 3, 5])
+                self.assertEqual(result["opening"]["population"], 3)
+                for t, group, origin, n in [
+                    (0, "", "founder", 3),
+                    (1, "", "later", 3),
+                    (1, "", "birth", 0),
+                    (1, "", "immigrant", 3),
+                    (1, "exit", "founder", 3),
+                    (5, "", "founder", 0),
+                ]:
+                    q = Selection.parse(dict(tick=str(t), filter=group, origin=origin))
+                    self.assertEqual(read_page(db, scenario, q)["count"], n)
+                self.assertTrue(read_page(db, scenario, Selection(0))["people"][1]["warmup"])
+                with self.assertRaises(ValueError):
+                    Selection.parse(dict(origin="invalid"))
+
     def test_numeric_history_and_family_links(self) -> None:
         # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
         cfg = Config(

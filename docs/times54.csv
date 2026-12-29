@@ -1,0 +1,9 @@
+seed,status,study_tick,deaths,emigrated,remaining,boundary_population,study_births,study_deaths
+71,ready,464,500,0,0,764,95,90
+72,ready,439,500,0,0,762,89,87
+73,ready,447,500,0,0,562,45,72
+74,ready,442,500,0,0,659,92,74
+75,ready,420,500,0,0,692,75,83
+76,ready,420,500,0,0,627,74,63
+77,ready,447,500,0,0,720,99,66
+78,ready,433,500,0,0,729,101,70

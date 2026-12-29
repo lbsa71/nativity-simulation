@@ -9,6 +9,7 @@ from random import Random
 from .disturbance import Shock, adjust, check, exposure
 from .flow_graph import Network, Signals, bounded, validate
 from .household_policy import child_transfers, income_based_daily_benefit, reference_child_costs
+from .warmup import Warmup
 
 # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
 FAMILY = dict(
@@ -123,6 +124,9 @@ class Config:
     migration: str = "free"
     # @spec SPEC-053#REQ-001 @adr ADR-027#DEC-001
     ancestry: bool | None = None
+    # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+    warmup: str = "none"
+    warmup_limit: int = 140
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -143,6 +147,15 @@ class Config:
                 raise ValueError("population, start, years and ticks must be positive integers")
         # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
         check(self.shocks, self.ticks)
+        # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+        if (
+            self.warmup not in ("none", "residents", "deaths")
+            or type(self.warmup_limit) is not int
+            or self.warmup_limit < 1
+        ):
+            raise ValueError("use none, residents or deaths and a positive warmup_limit")
+        if self.warmup != "none" and self.migration != "free":
+            raise ValueError("warmup exceeds dated migration coverage")
         # @spec SPEC-053#REQ-001 @adr ADR-027#DEC-001
         if self.ancestry is None:
             self.ancestry = bool(self.opening)
@@ -290,6 +303,8 @@ class Person:
     plan: str = "open"
     reviewed: int = -1
     resume_at: float | None = None
+    # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+    warmup: bool = False
 
     @property
     def household(self) -> int:
@@ -336,6 +351,26 @@ class Population:
         self.log: list[dict[str, object]] = []
         self.record = False
         self.seed_population()
+        # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+        self.burn = Warmup(cfg.warmup, len(self.people)) if cfg.warmup != "none" else None
+        if self.burn:
+            for p in self.people.values():
+                p.warmup = True
+
+    @property
+    def finished(self) -> bool:
+        # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+        start = 0
+        if self.burn:
+            if self.burn.study_tick is None:
+                return self.burn.status != "waiting"
+            start = self.burn.study_tick
+        return self.index >= start + self.cfg.years * self.cfg.ticks
+
+    @property
+    def boundary(self) -> bool:
+        # @spec SPEC-054#REQ-002 @adr ADR-028#DEC-002
+        return self.burn is not None and self.index == self.burn.study_tick
 
     @property
     def digital(self) -> float:
@@ -343,7 +378,11 @@ class Population:
         end = self.cfg.digital_end
         if end is None:
             return self.cfg.digital
-        fraction = max(0, self.index - 1) / max(1, self.cfg.years * self.cfg.ticks - 1)
+        # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+        start = self.burn.study_tick if self.burn else 0
+        if start is None:
+            return self.cfg.digital
+        fraction = max(0, self.index - start - 1) / max(1, self.cfg.years * self.cfg.ticks - 1)
         return (1 - fraction) * self.cfg.digital + fraction * end
 
     def seed_population(self) -> None:
@@ -429,6 +468,9 @@ class Population:
 
     def event(self, p: Person, kind: str, **details: object) -> None:
         # @spec SPEC-038#REQ-003 @adr ADR-015#DEC-003
+        # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
+        if p.warmup and self.burn:
+            self.burn.depart(kind)
         self.events[kind] += 1
         self.regional[p.zone][kind] += 1
         if self.record:
