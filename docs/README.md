@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Hur mycket av syskonvågen återstår när första barnet är givet?](forstfodda.md)
+
 - [Tid från föregående barn till nästa försök och födsel](syskonintervall.md)
 
 - [Syskonvågen vid tre olika startår](paritet.md)

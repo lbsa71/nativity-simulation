@@ -1,5 +1,7 @@
 # Hur länge dröjer det till nästa barn?
 
+[Uppföljning med svenska förstfödslar låsta per år och ålder](forstfodda.md)
+
 **Modellen kan ge både för många syskon totalt och för sena andrabarn.** Med den tidigare regeln får cirka 20 procent ett andra barn inom tre år när nollintervall tas bort. Med längre väntetid för varje barnordning blir det 14 procent. Trots detta är den simulerade syskonökningen från 2016 till 2024 nästan oförändrad. Behåll möjligheten att styra tiderna separat. Låt sex månader ligga kvar som standard tills vi har bättre underlag.
 
 [Ändra väntetider](#så-fungerar-regeln) · [Jämför körningar](changes62.csv) · [Följ födelseintervall](intervals62.csv) · [Tidigare kalibrering](paritet.md)

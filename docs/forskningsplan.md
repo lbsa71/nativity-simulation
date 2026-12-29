@@ -1,6 +1,8 @@
 # Forskningsplan för Nativity
 
-[Tid från föregående barn till nästa försök och födsel](syskonintervall.md) Separata väntetider minskar nivåfelet men syskonvågen finns kvar. Pröva nu hur många syskon som föds om antalet första barn hålls till den svenska års- och åldersfördelningen.
+[Hur mycket av syskonvågen återstår när första barnet är givet?](forstfodda.md) Med svenska förstfödslar per år och ålder minskar modellens syskonökning från 25 209 till 5 935. I treårsmedel blir förändringen −609 mot Sveriges −9 646. Pröva nu startfamiljernas historik och övergången till tredje barnet.
+
+[Tid från föregående barn till nästa försök och födsel](syskonintervall.md) Separata väntetider minskar nivåfelet men syskonvågen finns kvar. SPEC-063 följer upp med observerade första barn.
 
 [Syskonvågen vid tre olika startår](paritet.md) Omstarterna visar en tydlig starteffekt. Efter separat kalibrering ökar syskonen med 16 990 medan Sverige får 11 886 färre. Kontrollera tidigare barn och födelseintervall före ny kalibrering.
 

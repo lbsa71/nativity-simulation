@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from pathlib import Path
@@ -49,6 +50,8 @@ def trial(
     track: bool = False,
     waits: Signals | None = None,
     spells: Spells | None = None,
+    # @spec SPEC-063#REQ-001 @adr ADR-037#DEC-001
+    world_factory: Callable[[Config], World] = World,
 ) -> list[Row]:
     # @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
     seed, case = job
@@ -67,7 +70,8 @@ def trial(
         attempt_scale=0 if no_attempts else 1,
     )
     delivered: set[int] = set()
-    world = World(Config(**raw))
+    # @spec SPEC-063#REQ-001 @adr ADR-037#DEC-001
+    world = world_factory(Config(**raw))
     world.record = True
     born_at = {p.id: p.born for p in world.people.values()}
     rows = []

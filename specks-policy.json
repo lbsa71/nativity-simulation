@@ -1,6 +1,11 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/locked63.csv","role":"config","trace":true},
+    {"path":"docs/residual63.csv","role":"config","trace":true},
+    {"path":"docs/first63.csv","role":"config","trace":true},
+    {"path":"docs/cohorts63.csv","role":"config","trace":true},
+    {"path":"docs/support63.csv","role":"config","trace":true},
     {"path":"docs/spacing62.csv","role":"config","trace":true},
     {"path":"docs/gaps62.csv","role":"config","trace":true},
     {"path":"docs/intervals62.csv","role":"config","trace":true},
