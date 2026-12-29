@@ -1,5 +1,7 @@
 # Simulation code
 
+[Replication](../docs/kvarstaende-effekt.md) uses convergence.py with `--replication` for the larger matched panel and persistence.py for count decomposition and first motherhood. [Swedish counts and cohort recovery](../docs/alder-och-aterhamtning.md) use swedish_counts.py and catch_up.py. These data checks leave simulation parameters unchanged.
+
 [Founder sensitivity](../docs/konvergens.md) uses convergence.py to run seven openings per seed and convergence_report.py to score the paired results independently. The six optional `opening_variant` settings in sweden.py change initialization only.
 
 [Warmup](../docs/uppvarmning.md) uses warmup.py for the founder exit criterion. flow.py separates study and warmup results. Both archives retain initial identities.

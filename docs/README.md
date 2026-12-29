@@ -1,5 +1,9 @@
 # Operator documentation
 
+- [Sveriges födelsetal och senare återhämtning](alder-och-aterhamtning.md)
+
+- [När försvinner effekten av tillfällig barnönskan?](kvarstaende-effekt.md)
+
 - [När slutar startvillkoren spela roll?](konvergens.md)
 
 - [Uppvärmning tills startgenerationen lämnat modellen](uppvarmning.md)

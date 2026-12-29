@@ -1,6 +1,11 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/scb-catchup58.csv","role":"config","trace":true},
+    {"path":"docs/scb-changes57.csv","role":"config","trace":true},
+    {"path":"docs/scb-cohorts57.csv","role":"config","trace":true},
+    {"path":"docs/persistence56.csv","role":"config","trace":true},
+    {"path":"docs/panel56.csv","role":"config","trace":true},
     {"path":"docs/konvergens-utfall.csv","role":"config","trace":true},
     {"path":"docs/convergence55.csv","role":"config","trace":true},
     {"path":"docs/times54.csv","role":"config","trace":true},

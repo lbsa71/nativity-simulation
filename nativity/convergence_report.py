@@ -30,16 +30,19 @@ GROUPS = {
 }
 
 
-def checked_panel(rows: list[Row]) -> tuple[dict[tuple[int, str, int], Row], int | None]:
+def checked_panel(
+    rows: list[Row], *, seeds: range = SEEDS, cases: tuple[str, ...] = CASES, size: int = SIZE
+) -> tuple[dict[tuple[int, str, int], Row], int | None]:
+    # @spec SPEC-056#REQ-002 @adr ADR-030#DEC-002
     # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
     panel = {(int(r["seed"]), r["case"], int(r["elapsed"])): r for r in rows}
-    keys = {(s, c, t) for s in SEEDS for c in CASES for t in ENDS}
+    keys = {(s, c, t) for s in seeds for c in cases for t in ENDS}
     if panel.keys() != keys or len(rows) != len(keys):
         raise ValueError("Incomplete, unknown or duplicate trial")
     exits = []
-    for seed in SEEDS:
-        for case in CASES:
-            stock = remaining = SIZE
+    for seed in seeds:
+        for case in cases:
+            stock = remaining = size
             exit_tick = 0
             for end in ENDS:
                 r = panel[seed, case, end]

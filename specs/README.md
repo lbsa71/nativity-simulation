@@ -56,6 +56,9 @@
 - [SPEC-053 Opening family generations](SPEC-053.md)
 - [SPEC-054 Founder warmup and observation](SPEC-054.md)
 - [SPEC-055 Convergence across initial conditions](SPEC-055.md)
+- [SPEC-056 Persistence of a temporary preference difference](SPEC-056.md)
+- [SPEC-057 Swedish birth counts and age structure](SPEC-057.md)
+- [SPEC-058 Swedish cohort catch-up](SPEC-058.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.

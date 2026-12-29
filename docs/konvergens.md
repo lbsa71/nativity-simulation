@@ -1,5 +1,7 @@
 # När slutar startvillkoren spela roll?
 
+[Uppföljning med 32 nya par och dubblerad startpopulation](kvarstaende-effekt.md) prövar specifikt hur en tillfällig skillnad i barnönskan påverkar senare födelsetal och folkmängd.
+
 **Efter 120 år kan vi i det här provet jämföra andelen barn och andelen äldre. För folkmängden finns ingen godkänd uppvärmningstid inom 240 år.** För födelsetalen är precisionen otillräcklig. Det går alltså inte att använda sista startpersonens död som ett generellt klartecken.
 
 [112 körningar, 896 perioder](convergence55.csv) · [504 parade jämförelser](konvergens-utfall.csv)

@@ -1,5 +1,9 @@
 # Forskningsplan för Nativity
 
+[Sveriges födelsetal och senare återhämtning](alder-och-aterhamtning.md) Med 2016 års födelsetal i varje ålder skulle 2024 års befolkning ha gett omkring 8 300 fler födda. I stället föddes 18 974 färre. Nästa prövning gäller uppskjutande, första barn och syskon var för sig med observerad åldersstruktur.
+
+[När försvinner effekten av tillfällig barnönskan?](kvarstaende-effekt.md) Efter en tillfällig skillnad i barnönskan klarade födelsetalen och andelen som blev mödrar före 45 toleranserna från år 120 i 32 nya par. Folkmängden skilde sig fortfarande vid år 240.
+
 [När slutar startvillkoren spela roll?](konvergens.md) I 112 slutna körningar klarade andelarna under 18 och över 64 år gränserna från modellår 120. Folkmängden skilde sig fortfarande efter 240 år. Nästa prov behöver fler frön och större populationer för att bedöma födelsetalen.
 
 [Uppvärmning tills startgenerationen lämnat modellen](uppvarmning.md) I åtta slutna prov med 500 startpersoner tog det 105–116 år. Håll isär sista dödsfall, sista utträde och kvarstående påverkan på senare generationer.

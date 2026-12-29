@@ -3,13 +3,14 @@
 import argparse
 import csv
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from math import isfinite, sqrt
 from pathlib import Path
 from statistics import mean, median, stdev
 from typing import Any
 
 from .flow_events import World
-from .flow_people import Config
+from .flow_people import Config, Person
 
 # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
 type Row = dict[str, Any]
@@ -21,11 +22,36 @@ SIZE = 500
 TICKS = 4
 
 
-def trial(job: tuple[int, str]) -> list[Row]:
+# @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+NEW_SEEDS = range(601, 633)
+NEW_SIZE = 1000
+
+
+def panel_jobs(replication: bool) -> list[tuple[int, str]]:
+    # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+    if replication:
+        return [(s, c) for s in NEW_SEEDS for c in ("high", "low")]
+    return [(s, c) for s in SEEDS for c in CASES]
+
+
+def entrant(person: Person, age: float) -> bool:
+    # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+    return person.female and 18 <= age < 18 + 1 / TICKS
+
+
+def follow_up(women: list[Person], end: int) -> Row:
+    # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+    if end + (45 - 18) > HORIZON:
+        return dict(entrants=None, mothers=None)
+    return dict(entrants=len(women), mothers=sum(0 < p.first_age < 45 for p in women))
+
+
+def trial(job: tuple[int, str], replication: bool = False) -> list[Row]:
     # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
     seed, case = job
     cfg = Config(
-        population=SIZE,
+        # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+        population=NEW_SIZE if replication else SIZE,
         start=2024,
         ticks=TICKS,
         years=HORIZON,
@@ -52,7 +78,10 @@ def trial(job: tuple[int, str]) -> list[Row]:
             not (p.mother or p.father) and w.time - p.born < 18 for p in w.people.values()
         ),
     )
-    rows = []
+    # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+    # Keep a reference even after death to avoid selecting on survival to 45.
+    cohorts: dict[int, list[Person]] = {end: [] for end in range(BLOCK, HORIZON + 1, BLOCK)}
+    rows: list[Row] = []
     for year in range(0, HORIZON, BLOCK):
         stock = len(w.people)
         total = kids = older = adults_at_risk = coupled = childless = born = first = dead = 0
@@ -66,6 +95,9 @@ def trial(job: tuple[int, str]) -> list[Row]:
                     adults_at_risk += 1
                     coupled += bool(p.partner)
                     childless += p.female and not p.parity
+                    # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+                    if replication and entrant(p, age):
+                        cohorts[year + BLOCK].append(p)
                 elif age >= 65:
                     older += 1
             next_id = w.next_id
@@ -99,6 +131,11 @@ def trial(job: tuple[int, str]) -> list[Row]:
                 older_ticks=older,
             )
         )
+    # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+    if replication:
+        for row in rows:
+            end = row["elapsed"]
+            row.update(follow_up(cohorts[end], end))
     return rows
 
 
@@ -132,21 +169,22 @@ def stable(passes: list[bool]) -> int | None:
     return start * BLOCK if len(passes) - start >= 2 else None
 
 
-def simulate(path: Path, workers: int) -> None:
+def simulate(path: Path, workers: int, replication: bool = False) -> None:
     # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
     path.parent.mkdir(exist_ok=True, parents=True)
-    jobs = [(s, c) for s in SEEDS for c in CASES]
+    # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+    jobs = panel_jobs(replication)
     with (
         path.open("x", encoding="utf-8", newline="") as stream,
         ProcessPoolExecutor(workers) as pool,
     ):
-        for i, block in enumerate(pool.map(trial, jobs)):
+        for i, block in enumerate(pool.map(partial(trial, replication=replication), jobs)):
             if not i:
                 writer = csv.DictWriter(stream, fieldnames=list(block[0]))
                 writer.writeheader()
             writer.writerows(block)
             stream.flush()
-            if (i + 1) % 7 == 0:
+            if (i + 1) % (2 if replication else 7) == 0:
                 print(i + 1, "of", len(jobs), flush=True)
 
 
@@ -155,8 +193,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--workers", type=int, default=6)
+    # @spec SPEC-056#REQ-001 @adr ADR-030#DEC-001
+    parser.add_argument(
+        "--replication", action="store_true", help="Run the independent preference panel"
+    )
     args = parser.parse_args()
-    simulate(args.output, args.workers)
+    simulate(args.output, args.workers, args.replication)
 
 
 if __name__ == "__main__":
