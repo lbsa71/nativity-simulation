@@ -27,6 +27,8 @@ class World(Population):
         incoming = self.mobility()
         self.local_feedback()
         self.rng = Random(f"{self.cfg.seed}/{self.index}/relations")
+        # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+        self.just_split.clear()
         if self.cfg.split_first:
             self.separate()
         self.match()
@@ -37,6 +39,11 @@ class World(Population):
         for p in self.people.values():
             if p.female and 18 <= self.time - p.born < 50 and p.partner and not p.pregnancy:
                 self.decide(p, self.people[p.partner])
+        # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
+        if self.cfg.family:
+            previous = self.rng
+            self.solo_treatments()
+            self.rng = previous
         if not self.cfg.split_first:
             self.separate()
         self.time = self.cfg.start + self.index / self.cfg.ticks
@@ -47,17 +54,73 @@ class World(Population):
         for _ in range(incoming):
             self.event(self.create(self.time - self.rng.randrange(18, 46)), "immigrants")
 
+    def risk_seen(self, p: Person) -> float:
+        # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+        return bounded(
+            0.35 * min(p.splits, 1)
+            + 0.35 * min(p.parental_splits, 1)
+            + 0.3 * self.observed_splits[p.zone]
+        )
+
+    def solo_treatments(self) -> None:
+        # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
+        settings = self.cfg.family
+        if not settings or not settings["solo"]:
+            return
+        self.rng = Random(f"{self.cfg.seed}/{self.index}/treatment")
+        for p in self.people.values():
+            if not p.female or p.partner or p.pregnancy or not 25 <= self.time - p.born < 43:
+                continue
+            # One possible cycle per tick. No automatic attribution to a later partner.
+            left = max(0.0, 2016.25 - self.time, p.last_birth + 0.5 - self.time)
+            if left >= self.dt:
+                continue
+            readiness = bounded(p.drive + p.wish["F"] - p.wish["G"])
+            rate = settings["solo"]
+            if rate < 1:
+                rate *= readiness
+            at = left + delay(rate, self.rng.random())
+            if at >= self.dt:
+                continue
+            route = "ivf" if self.rng.random() < settings["ivf_share"] else "iui"
+            self.event(p, route + "_starts", parity=p.parity, at=self.time + at)
+            if self.rng.random() < settings[route + "_success"]:
+                self.conceive(p, None, route, at)
+
     def separate(self) -> None:
         # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
+        settings = self.cfg.family
+        unions = Random(f"{self.cfg.seed}/{self.index}/marriage")
+        affected: set[tuple[int, int]] = set()
         for p in self.people.values():
             if not p.female or not p.partner:
                 continue
-            risk = self.cfg.rates["split"]
+            # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+            q = self.people[p.partner]
+            risk = settings["divorce"] if settings and p.married else self.cfg.rates["split"]
             if 0 < risk < 1:
                 risk *= 0.7 + 0.6 * self.place[p.zone]["U"]
             if self.rng.random() < tick_probability(bounded(risk), self.cfg.ticks):
-                self.event(p, "separations", partner=p.partner)
+                # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+                self.event(p, "separations", partner=p.partner, married=p.married)
+                if settings:
+                    self.events["divorces" if p.married else "cohab_splits"] += 1
+                    affected.add((p.id, q.id))
+                    p.splits += 1
+                    q.splits += 1
+                    self.just_split.update((p.id, q.id))
                 self.disconnect(p)
+            elif settings and not p.married and p.relation_since < self.time:
+                if unions.random() < tick_probability(settings["marry"], self.cfg.ticks):
+                    p.married = q.married = True
+                    self.event(p, "marriages", partner=q.id)
+        if affected:
+            for child in self.people.values():
+                if self.time - child.born < 18 and (child.mother, child.father) in affected:
+                    child.parental_splits += 1
+                    self.event(
+                        child, "children_separated", mother=child.mother, father=child.father
+                    )
 
     def match(self) -> None:
         # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
@@ -65,7 +128,10 @@ class World(Population):
             free = [
                 p
                 for p in self.people.values()
-                if p.zone == zone and not p.partner and 18 <= self.time - p.born < 60
+                if p.zone == zone
+                and not p.partner
+                and 18 <= self.time - p.born < 60
+                and p.id not in self.just_split
             ]
             women = [p for p in free if p.female]
             men = [p for p in free if not p.female]
@@ -82,11 +148,19 @@ class World(Population):
                 self.events["meet_eligible"] += 1
                 fit = 1 - abs(a.drive - b.drive)
                 rate = self.cfg.rates["meet"] * (0.6 + 0.5 * local["M"] + 0.25 * fit)
+                # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+                if self.cfg.family:
+                    rate *= 1 - self.cfg.family["risk_match"] * max(
+                        self.risk_seen(a), self.risk_seen(b)
+                    )
                 offset = delay(rate, self.rng.random())
                 if offset < self.dt:
                     a.partner, b.partner = b.id, a.id
                     a.relation_since = b.relation_since = self.time + offset
-                    self.event(a, "matches", partner=b.id, at=self.time + offset)
+                    blended = bool((a.parity or b.parity) and b.id not in a.coparents)
+                    if self.cfg.family and blended:
+                        self.events["blended_matches"] += 1
+                    self.event(a, "matches", partner=b.id, at=self.time + offset, blended=blended)
 
     def motivation(self, p: Person, local: Signals, pressure: float) -> tuple[float, float]:
         """Two separate channels from D1–D10, with neutral missing experience."""
@@ -179,6 +253,12 @@ class World(Population):
         gain = self.cfg.norm_next if p.parity else self.cfg.norm_first
         threshold = self.norm[p.zone]["S" if p.parity else "F"]
         readiness -= gain * (threshold - 0.5)
+        # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+        if self.cfg.family:
+            readiness -= self.cfg.family["risk_readiness"] * self.risk_seen(p)
+            partner = self.people.get(p.partner)
+            if partner and (p.parity or partner.parity) and partner.id not in p.coparents:
+                readiness += self.cfg.family["shared_child"]
         return bounded(readiness)
 
     def decide(self, p: Person, q: Person) -> None:
@@ -211,7 +291,7 @@ class World(Population):
             return
         self.conceive(p, q, route, offset)
 
-    def conceive(self, p: Person, q: Person, route: str, offset: float) -> None:
+    def conceive(self, p: Person, q: Person | None, route: str, offset: float) -> None:
         # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
         rates = self.cfg.rates
         draw = self.rng.random()
@@ -225,9 +305,13 @@ class World(Population):
         planned = self.rng.random() < rates["planned_cs"] * (0.5 + p.birth["K"])
         home = not planned and self.rng.random() < rates["home"] * (0.5 + p.birth["H"])
         wants = self.rng.random() < p.birth["B"]
-        p.pregnancy = Pregnancy(self.index, due, q.id, route, result, home, planned, wants)
-        p.trying = q.trying = p.intention = q.intention = False
-        self.event(p, route + "_conceptions", father=q.id, due=due, at=self.time + offset)
+        # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
+        father = q.id if q else 0
+        p.pregnancy = Pregnancy(self.index, due, father, route, result, home, planned, wants)
+        p.trying = p.intention = False
+        if q:
+            q.trying = q.intention = False
+        self.event(p, route + "_conceptions", father=father, due=due, at=self.time + offset)
 
     def resolve(self, p: Person, preg: Pregnancy) -> None:
         # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
@@ -276,7 +360,18 @@ class World(Population):
         self.events["first"] += p.parity == 0
         self.events["siblings"] += count - int(p.parity == 0)
         self.events[preg.route + "_born"] += count
-        for parent in (p, self.people.get(preg.father)):
+        # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
+        if not p.partner:
+            self.events["unpartnered_born"] += count
+        # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+        father = self.people.get(preg.father)
+        if preg.father and preg.father not in p.coparents:
+            if self.cfg.family and (p.parity or (father and father.parity)):
+                self.events["first_shared_deliveries"] += 1
+            p.coparents.append(preg.father)
+            if father:
+                father.coparents.append(p.id)
+        for parent in (p, father):
             if parent:
                 if not parent.parity:
                     parent.first_age = self.time - parent.born

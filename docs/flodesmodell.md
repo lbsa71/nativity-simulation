@@ -1,5 +1,7 @@
 # Kör den syntetiska individmodellen
 
+[Utforska befolkningen och familjerna lokalt](familjeliv.md) med `--explore outputs/Livslopp.html`. Välj `family` som tomt objekt för att aktivera äktenskap, skilsmässor, boende i två hem och solobehandling. Då ska `planned_born`, `default_born`, `ivf_born` och `iui_born` tillsammans motsvara `born`. `unpartnered_born` kan överlappa alla fyra.
+
 [Översikt](../README.md) · [Försökets omfattning](../specs/038-synthetic-flow/spec.md) · [Arkitekturbeslut](../adrs/ADR-015.md) · [Forskningsplan](forskningsplan.md)
 
 Alla 66 rutor och 91 riktade pilar i de fyra forskningsdiagrammen finns som namngivna signaler och länkar. Deras storlek och i flera fall riktning är antaganden. Detta experiment prövar hur mekanismerna fungerar tillsammans. Det återger ingen svensk startbefolkning. De tidigare körlägena för syntetisk fas 1, registeråterspelning och budgetprov finns kvar.

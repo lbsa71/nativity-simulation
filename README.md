@@ -1,5 +1,7 @@
 # nativity-simulation
 
+**[Öppna Livslopp och följ en simulerad familj](docs/familjeliv.md)** · Utforska befolkningen, klicka på anhöriga och följ ekonomin över tid i en lokal HTML-fil.
+
 **[Kör individmodellen med 66 rutor och 91 pilar](docs/flodesmodell.md)** · Välj befolkning, födelsekohorter och tidssteg. Syntetiskt forskningsförsök.
 
 ```powershell

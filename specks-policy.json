@@ -2,6 +2,15 @@
   "version": 1,
   "rules": [
     {
+      "path": "nativity/viewer.html",
+      "role": "source"
+    },
+    {
+      "path": "examples/familjeliv.json",
+      "role": "config",
+      "trace": true
+    },
+    {
       "path": "requirements-dev.txt",
       "role": "config"
     },

@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Livslopp, familjehändelser och två hem efter en separation](familjeliv.md)
+
 - [Kör och ändra individmodellens flöde, diagram och tidssteg](flodesmodell.md)
 
 - [Phase 1 model and data catalogue](phase-1.md)

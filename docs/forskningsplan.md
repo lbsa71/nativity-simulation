@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+**[Livslopp och familjevägar](familjeliv.md)** har prövats i 70 syntetiska körningar. Utan separationer ökade födda i alla tio fröpar, främst genom fler syskon. Solobehandling var ovanlig i grundfallet. Nästa prövning kräver ingående familjer och åldersstruktur. Håll senare års skilsmässor, barn som berörs av separation och födda efter behandling utanför kalibreringen. Beslut om empiriska antaganden kvarstår.
+
 **Körbart syntetiskt experiment.** [Flödesmodellen](flodesmodell.md) kopplar de fyra diagrammen till person- och hushållshändelser. Befolkningsbalans och graviditetsutfall har stämts av och fyra tidsupplösningar har provats. Nästa prövning gäller ingående familjer och åldersstruktur, tid till första försök samt oberoende svenska jämförelser. Ett fungerande flöde avgör inte vilka av de 91 pilarna som har stöd.
 
 [Språkbruk i dagspressen från 1645](dagspress.md) och [50 normförsök](normforsok.md) är genomförda. [Uppföljning i 60 år](normsamspel.md) visar en växande skillnad i födda vid varaktigt ändrade krav. När kraven får utvecklas genom de två normpilarna syns ingen säker nedgång. Testa först verklighetsnära ingående familjer och ålderssammansättning, skilj att sakna barn från att vilja avstå och jämför krav efter barnantal. Behåll mätning av förklaringsbörda och pressgenrer som en oberoende prövning.

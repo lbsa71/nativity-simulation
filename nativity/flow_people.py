@@ -9,6 +9,23 @@ from random import Random
 from .flow_graph import Network, Signals, bounded, validate
 from .household_policy import child_transfers, income_based_daily_benefit, reference_child_costs
 
+# @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+FAMILY = dict(
+    marry=0.15,
+    divorce=0.03,
+    risk_match=0.2,
+    risk_readiness=0.06,
+    shared_child=0.08,
+    # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
+    solo=0.012,
+    ivf_share=0.48,
+    ivf_success=0.2,
+    iui_success=0.16,
+    # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
+    shared_care=0.5,
+    maintenance=1700.0,
+)
+
 # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
 ANNUAL = dict(
     meet=0.65,
@@ -76,6 +93,8 @@ class Config:
     # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
     norm_first: float = 0.0
     norm_next: float = 0.0
+    # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+    family: Signals | None = None
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -124,6 +143,15 @@ class Config:
         if self.rates["loss"] + self.rates["termination"] > 1:
             raise ValueError("competing pregnancy outcomes exceed one")
         Network(self.weights, self.fixed)
+        # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+        if self.family is not None:
+            if not isinstance(self.family, dict):
+                raise ValueError("family must be an object or null")
+            options = FAMILY | self.family
+            validate({k: v for k, v in options.items() if k != "maintenance"}, set(FAMILY), 0, 1)
+            # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
+            validate({"maintenance": options["maintenance"]}, {"maintenance"}, 0, 1e6)
+            self.family = options
 
 
 @dataclass(slots=True)
@@ -178,10 +206,28 @@ class Person:
     supplement: float = 0.0
     available: float = 0.0
     alternatives: float = 0.5
+    # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+    married: bool = False
+    parental_splits: int = 0
+    coparents: list[int] = field(default_factory=list)
+    splits: int = 0
+    # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
+    shared_care: bool = False
+    maintenance: float = 0
 
     @property
     def household(self) -> int:
         return min(self.id, self.partner) if self.partner else self.id
+
+
+@dataclass
+class ChildBudget:
+    # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
+    spaces: int = 0
+    costs: float = 0
+    allowance: float = 0
+    supplement: float = 0
+    maintenance: float = 0
 
 
 class Population:
@@ -198,6 +244,9 @@ class Population:
         # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
         self.norm = {z: self.net.start("norm") for z in ZONES}
         self.people: dict[int, Person] = {}
+        # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+        self.observed_splits = dict.fromkeys(ZONES, 0.0)
+        self.just_split: set[int] = set()
         self.next_id = 1
         self.rng = Random(cfg.seed)
         self.rates = {k: tick_probability(cfg.rates[k], cfg.ticks) for k in ANNUAL}
@@ -246,6 +295,11 @@ class Population:
         self.next_id += 1
         if mother:
             p.mother, p.father = mother.id, father
+            # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
+            if father and self.cfg.family:
+                p.shared_care = (
+                    Random(f"{self.cfg.seed}/care/{p.id}").random() < self.cfg.family["shared_care"]
+                )
         elif age >= 18:
             p.graduated = age >= 23 and rng.random() < 0.45
             p.employed = age < 67 and rng.random() < 0.8
@@ -275,6 +329,8 @@ class Population:
         if p.partner:
             q = self.people[p.partner]
             for a in (p, q):
+                # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+                a.married = False
                 a.partner = 0
                 a.restarts += 1
                 a.intention = a.trying = False
@@ -289,7 +345,7 @@ class Population:
             incoming += self.rng.random() < self.rates["immigrate"]
             dies = self.rng.random() < tick_probability(death, self.cfg.ticks)
             if dies or self.rng.random() < self.rates["emigrate"]:
-                self.event(p, "deaths" if dies else "emigrants")
+                self.event(p, "deaths" if dies else "emigrants", partner=p.partner)
                 if p.pregnancy:
                     self.event(p, "pregnancy_exit", route=p.pregnancy.route)
                 self.disconnect(p)
@@ -300,7 +356,7 @@ class Population:
                     p.zone = "city" if p.zone == "rural" else "rural"
                     if p.partner:
                         self.people[p.partner].zone = p.zone
-                    self.event(p, "moves", zone=p.zone)
+                    self.event(p, "moves", zone=p.zone, partner=p.partner)
         return incoming
 
     def local_feedback(self) -> None:
@@ -312,6 +368,9 @@ class Population:
             if not adults:
                 continue
             n = len(adults)
+            # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
+            if self.cfg.family:
+                self.observed_splits[zone] = sum(a.splits > 0 for a in adults) / n
             couples = [p for p in adults if p.partner and p.female]
             parents = [p for p in adults if p.parity]
             # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
@@ -369,25 +428,65 @@ class Population:
             p.loss = p.pay
             p.replacement = income_based_daily_benefit(int(p.pay * 12)) * 365 / 12
 
-    def economy(self) -> None:
-        # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
-        dependents: dict[int, list[int]] = {}
+    def child_budgets(self) -> dict[int, ChildBudget]:
+        # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
+        homes: dict[int, ChildBudget] = {}
+        eligible: dict[int, list[int]] = {}
+        family = self.cfg.family
         for p in self.people.values():
             age = self.time - p.born
             if age >= 18:
                 self.career(p)
                 continue
-            guardian = self.people.get(p.mother) or self.people.get(p.father)
-            if guardian:
-                p.zone = guardian.zone
-                dependents.setdefault(guardian.household, []).append(min(215, int(age * 12 + 1e-8)))
+            father = self.people.get(p.father)
+            guardian = self.people.get(p.mother) or father
+            if not guardian:
+                continue
+            p.zone = guardian.zone
+            months = min(215, int(age * 12 + 1e-8))
+            food, other = reference_child_costs(months)
+            cost = (food or 0) + other
+            primary = guardian.household
+            main = homes.setdefault(primary, ChildBudget())
+            main.spaces += 1
+            main.costs += cost
+            second = primary
+            if family and father and father.household != primary:
+                alternate = homes.setdefault(father.household, ChildBudget())
+                if p.shared_care:
+                    second = father.household
+                    main.costs -= cost / 2
+                    alternate.costs += cost / 2
+                    alternate.spaces += 1
+                else:
+                    main.maintenance += family["maintenance"]
+                    alternate.maintenance -= family["maintenance"]
+            if months < 192:
+                eligible.setdefault(primary, []).append(second)
+        # One benefit calculation per primary home, prorated by residence.
+        # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
+        for home, others in eligible.items():
+            base, extra = child_transfers(len(others))
+            homes[home].allowance += base
+            homes[home].supplement += extra
+            for alt in others:
+                if alt != home:
+                    for key, sign in ((home, -1), (alt, 1)):
+                        homes[key].allowance += sign * base / (2 * len(others))
+                        homes[key].supplement += sign * extra / (2 * len(others))
+        return homes
+
+    def economy(self) -> None:
+        # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
+        budgets = self.child_budgets()
         for p in self.people.values():
             if self.time - p.born < 18 or p.id != p.household:
                 continue
             adults = [p, self.people[p.partner]] if p.partner else [p]
-            children = dependents.get(p.id, [])
-            benefit, extra = child_transfers(sum(m < 192 for m in children))
-            costs = sum((food or 0) + other for food, other in map(reference_child_costs, children))
+            # @spec SPEC-040#REQ-003 @adr ADR-016#DEC-002
+            budget = budgets.get(p.id, ChildBudget())
+            benefit, extra = budget.allowance, budget.supplement
+            costs = budget.costs
             local = self.place[p.zone]
             price = 1_000_000 + 4_000_000 * local["L"]
             cash = sum(a.savings for a in adults)
@@ -397,14 +496,15 @@ class Population:
                 for a in adults:
                     a.savings -= 0.15 * price / len(adults)
                     a.owner = True
-                self.event(p, "purchases", price=price)
+                self.event(p, "purchases", price=price, partner=p.partner)
                 owned = True
-            housing = (price * 0.04 / 12 + 2500 if owned else 5500 + 8500 * local["L"]) + 900 * len(
-                children
-            )
+            housing = (
+                price * 0.04 / 12 + 2500 if owned else 5500 + 8500 * local["L"]
+            ) + 900 * budget.spaces
             income = sum(0.75 * (a.pay - a.loss + a.replacement) for a in adults)
             left = (
                 income
+                + budget.maintenance
                 + benefit
                 + extra
                 - housing
@@ -417,3 +517,4 @@ class Population:
                 a.housing = housing
                 a.allowance, a.supplement = benefit, extra
                 a.child_cost = costs
+                a.maintenance = budget.maintenance

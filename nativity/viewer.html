@@ -1,0 +1,1007 @@
+<!doctype html>
+<!-- @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003 -->
+<html lang="sv">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Livslopp · Nativity</title>
+  <style>
+    /* @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003 */
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #193637;
+      --pine: #11665f;
+      --muted: #576f70;
+      --line: #dde5e1;
+      --sea: #e1f1eb;
+      --rust: #a7502d;
+      --paper: #f5f5ef;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      font:
+        15px/1.48 "Segoe UI",
+        sans-serif;
+      color: var(--ink);
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+    button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    button:hover:not(:disabled) {
+      color: var(--pine);
+      background: var(--sea);
+    }
+    :focus-visible {
+      outline: 3px solid #d88d4c;
+      outline-offset: 2px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2,
+    .year {
+      font:
+        normal 32px/1.14 Georgia,
+        serif;
+      letter-spacing: -0.7px;
+    }
+    h2 {
+      font-size: 24px;
+    }
+    h3,
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.55px;
+      text-transform: uppercase;
+    }
+    small,
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    .between {
+      justify-content: space-between;
+    }
+    .fill {
+      flex: 1;
+      min-width: 0;
+    }
+    .shell {
+      max-width: 1370px;
+      margin: auto;
+      padding: 0 4%;
+    }
+    header {
+      background: #123d3d;
+      color: #fff;
+    }
+    .brand {
+      height: 68px;
+      border-bottom: 1px solid #ffffff28;
+    }
+    .brand b {
+      letter-spacing: 2.5px;
+      font-weight: 650;
+      font-size: 14px;
+    }
+    .brand span {
+      border-left: 1px solid #ffffff45;
+      padding-left: 17px;
+      font: 21px Georgia;
+    }
+    .brand .label {
+      color: #abdcd1;
+    }
+    .brand button {
+      border: 1px solid #ffffff55;
+      border-radius: 20px;
+      padding: 6px 15px;
+      font-size: 13px;
+    }
+    .clock {
+      padding: 21px 0 24px;
+      gap: 24px;
+    }
+    .year {
+      width: 125px;
+      font-size: 36px;
+      font-variant-numeric: tabular-nums;
+    }
+    .year small {
+      color: #acd8cf;
+    }
+    .track {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .track div {
+      color: #c4dfd7;
+      font-size: 12px;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: #e4b372;
+      cursor: pointer;
+      height: 25px;
+    }
+    .control {
+      width: 32px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 22px;
+    }
+    #play {
+      border-radius: 50%;
+      background: #f6cb90;
+      color: #183735;
+      width: 42px;
+      height: 42px;
+      font-size: 17px;
+    }
+    #play:hover {
+      background: #ffdfb6;
+    }
+    .summary {
+      font-size: 14px;
+      padding-left: 23px;
+      border-left: 1px solid #ffffff40;
+      color: #bedbd3;
+    }
+    .summary strong {
+      font: 26px Georgia;
+      color: white;
+      display: block;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 305px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      margin: 25px auto;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 3px 8px #17373404;
+      overflow: hidden;
+    }
+    .filters {
+      padding: 20px;
+      display: grid;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .filters .row {
+      gap: 7px;
+    }
+    .filters h2 {
+      margin-bottom: 5px;
+    }
+    select,
+    #search {
+      background: white;
+      border: 1px solid #ccd9d5;
+      border-radius: 8px;
+      min-width: 0;
+      padding: 8px;
+      width: 100%;
+      font-size: 14px;
+    }
+    #search {
+      background: #f6f8f6;
+      padding-left: 12px;
+    }
+    #reset,
+    .link {
+      color: var(--pine);
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #list {
+      max-height: 540px;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    .member {
+      width: 100%;
+      text-align: left;
+      padding: 11px 17px;
+      border-bottom: 1px solid #ebefec;
+      gap: 11px;
+    }
+    .member b {
+      display: block;
+      font-weight: 600;
+    }
+    .member[aria-pressed="true"] {
+      background: var(--sea);
+      box-shadow: inset 4px 0 var(--pine);
+    }
+    .face {
+      display: block;
+      flex-shrink: 0;
+      border-radius: 50%;
+    }
+    .profile {
+      padding: 25px 28px;
+      background: linear-gradient(112deg, #eef5ed, #dcefe9);
+      gap: 20px;
+    }
+    .profile .face {
+      border: 3px solid #fff;
+    }
+    .profile .label {
+      color: var(--pine);
+    }
+    .profile h1 {
+      font-size: 38px;
+      margin: 4px 0 7px;
+    }
+    .meta {
+      color: #395f5b;
+    }
+    .family {
+      padding: 16px 25px;
+      gap: 9px;
+    }
+    .relative {
+      padding: 5px 12px 5px 6px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      gap: 7px;
+      font-size: 14px;
+    }
+    .relative small {
+      display: block;
+      font-size: 11px;
+      text-align: left;
+    }
+    .sections {
+      display: grid;
+      grid-template-columns: 1.22fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
+    .block {
+      padding: 21px 23px;
+    }
+    #events {
+      margin-top: 20px;
+      max-height: 510px;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    .event {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px 14px 1fr;
+      gap: 8px;
+      padding: 0 0 20px;
+      align-items: start;
+    }
+    .event:before {
+      content: "";
+      position: absolute;
+      left: 78px;
+      top: 10px;
+      height: 100%;
+      border-left: 2px solid #dae7e3;
+    }
+    .event:last-child:before {
+      display: none;
+    }
+    .event i {
+      height: 14px;
+      width: 14px;
+      margin-top: 5px;
+      border: 3px solid white;
+      box-shadow: 0 0 0 1px #b6d5cc;
+      background: #388277;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .event.warm i {
+      background: #c66c42;
+      box-shadow: 0 0 0 1px #e6c6b7;
+    }
+    .date {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: left;
+      padding: 2px 0;
+    }
+    .event b {
+      font-weight: 600;
+    }
+    .money {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 14px;
+    }
+    .money span {
+      color: var(--muted);
+    }
+    .money b {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .block h3 {
+      margin: 17px 0 5px;
+      color: var(--pine);
+    }
+    .total {
+      border-top: 1px solid var(--line);
+      margin-top: 5px;
+    }
+    .spark {
+      background: #f2f7f3;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 15px 0;
+    }
+    .spark strong {
+      display: block;
+      font: 25px Georgia;
+    }
+    .spark svg {
+      display: block;
+      width: 100%;
+      height: 62px;
+      margin-top: 6px;
+    }
+    .empty {
+      padding: 25px;
+      color: var(--muted);
+    }
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      width: min(92vw, 650px);
+      padding: 24px;
+      color: var(--ink);
+    }
+    dialog::backdrop {
+      background: #102e30aa;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: var(--paper);
+      padding: 14px;
+    }
+    footer {
+      padding-bottom: 22px;
+    }
+    @media (max-width: 1100px) {
+      .shell {
+        padding: 0 2%;
+      }
+      main {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 14px;
+      }
+      .block {
+        padding: 18px 14px;
+      }
+      .sections {
+        gap: 12px;
+      }
+      .profile {
+        padding: 20px;
+      }
+      .clock {
+        gap: 14px;
+      }
+    }
+    @media (max-width: 940px) {
+      .sections {
+        grid-template-columns: 1fr;
+      }
+      .profile h1 {
+        font-size: 30px;
+      }
+      .profile .face {
+        width: 73px;
+        height: 73px;
+      }
+      .profile {
+        gap: 12px;
+      }
+      .brand .label {
+        display: none;
+      }
+    }
+    @media (max-width: 720px) {
+      .shell {
+        padding: 0 13px;
+      }
+      .clock {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 15px 0;
+        gap: 9px;
+      }
+      .track {
+        flex-basis: 100%;
+        order: 4;
+      }
+      .year {
+        font-size: 29px;
+        width: auto;
+      }
+      .summary {
+        padding-left: 12px;
+      }
+      .summary strong {
+        font-size: 21px;
+      }
+      .brand {
+        height: 55px;
+      }
+      .brand b {
+        font-size: 11px;
+      }
+      .brand span {
+        font-size: 17px;
+        padding-left: 8px;
+      }
+      .brand .row {
+        gap: 7px;
+      }
+      main {
+        grid-template-columns: 1fr;
+        margin-top: 14px;
+      }
+      .filters {
+        padding: 14px;
+        gap: 7px;
+      }
+      #list {
+        max-height: 154px;
+      }
+      .member {
+        padding: 8px 14px;
+      }
+      .family {
+        padding: 14px;
+      }
+      .profile {
+        padding: 15px;
+      }
+      .profile h1 {
+        font-size: 27px;
+      }
+      .meta {
+        font-size: 13px;
+      }
+      .profile .label {
+        font-size: 10px;
+      }
+      .sections {
+        margin-top: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div class="shell">
+      <div class="brand row between">
+        <div class="row">
+          <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <path fill="none" stroke="#abdcd1" stroke-width="2" d="M20 36V13m0 16L7 17m13 8 13-13" />
+            <circle cx="7" cy="16" r="5" fill="#fff" />
+            <circle cx="20" cy="9" r="6" fill="#efbf81" />
+            <circle cx="33" cy="12" r="4" fill="#abdcd1" /></svg
+          ><b>NATIVITY</b><span>Livslopp</span>
+        </div>
+        <div class="row">
+          <div class="label" id="type">Syntetisk population</div>
+          <button id="info">Om körningen</button>
+        </div>
+      </div>
+      <div class="row clock">
+        <div id="year" class="year"></div>
+        <div class="row">
+          <button id="prev" class="control" aria-label="Föregående tidpunkt">‹</button
+          ><button id="play" aria-label="Spela upp">▶</button
+          ><button id="next" class="control" aria-label="Nästa tidpunkt">›</button>
+        </div>
+        <div class="track fill">
+          <div class="row between"><span id="begin"></span><span id="end"></span></div>
+          <input type="range" min="0" id="time" aria-label="Tidpunkt" />
+        </div>
+        <div class="summary"><strong id="population"></strong>invånare</div>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <main>
+      <aside class="panel">
+        <div class="filters">
+          <div class="row between">
+            <h2>Befolkning</h2>
+            <button id="reset">Rensa</button>
+          </div>
+          <input id="search" type="search" placeholder="Sök på namn eller ID" aria-label="Namn eller ID" />
+          <div class="row">
+            <select id="zone" aria-label="Område">
+              <option value="">Alla områden</option>
+              <option value="city">Stad</option>
+              <option value="rural">Land</option>
+            </select>
+            <select id="cohort" aria-label="Födelseår">
+              <option value="">Alla årskullar</option>
+            </select>
+          </div>
+          <select id="filter" aria-label="Urval">
+            <option value="">Alla invånare</option>
+            <option value="single">Utan partner, 18+</option>
+            <option value="partner">Sammanboende</option>
+            <option value="married">Gifta</option>
+            <option value="parent">Föräldrar</option>
+            <option value="minor">Under 18 år</option>
+            <option value="divorces">Upplevt skilsmässa</option>
+            <option value="separations">Upplevt samboseparation</option>
+            <option value="children_separated">Föräldrarna gick isär</option>
+            <option value="blended">Bildat ny familj med barn</option>
+            <option value="solo">Påbörjat solobehandling</option>
+            <option value="soloChild">Fått barn via solobehandling</option>
+            <option value="exit">Avlidna eller utvandrade</option>
+          </select>
+          <div class="row between">
+            <small id="count" aria-live="polite"></small
+            ><button class="link" id="random">Slumpa person</button>
+          </div>
+        </div>
+        <div id="list"></div>
+      </aside>
+      <div>
+        <div class="row between wrap small" style="padding: 0 6px 12px" id="overview"></div>
+        <div id="person"></div>
+      </div>
+    </main>
+    <footer>
+      <p class="small">
+        Syntetiska liv med påhittade namn. Alla belopp är modellvärden i kronor. Händelser visas för det år
+        steget avser, tillstånd vid stegets slut.
+      </p>
+    </footer>
+  </div>
+  <dialog id="about">
+    <div class="row between">
+      <h2>Om körningen</h2>
+      <button class="link" id="close">Stäng</button>
+    </div>
+    <p id="description"></p>
+    <pre id="scenario"></pre>
+  </dialog>
+  <script>
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    const { frames: shots, people, fields, scenario: cfg } = __ARCHIVE__;
+    const $ = (id) => document.getElementById(id);
+    const last = shots.length - 1,
+      ids = Object.keys(people).map(Number);
+    let frame = last,
+      selected = 0,
+      filtered = [],
+      timer,
+      full = false;
+    const fmt = (n) => n.toLocaleString("sv-SE");
+    const current = () => shots[frame].tick;
+    const year = (t) => cfg.start + Math.floor(t / cfg.ticks);
+    const age = (id) => Math.floor(cfg.start + current() / cfg.ticks - people[id].born + 1e-8);
+    const historyOf = (id) => people[id].events.filter((e) => e[0] <= current());
+    const state = (id, f = frame) =>
+      shots[f].states[id] && Object.fromEntries(fields.map((k, i) => [k, shots[f].states[id][i]]));
+    const place = (z) => (z === "city" ? "Stad" : "Land");
+    const status = (s) =>
+      s.married ? "Gift" : s.partner ? (cfg.family ? "Sambo" : "I par") : "Utan partner";
+    const women =
+      "Maja Liv Sanna Nora Alva Linn Vera Moa Emma Saga Klara Elsa Alma Frida Ida Ebba Sara Tina Freja Elin Malin Hanna Ellen Astrid Karin".split(
+        " ",
+      );
+    const men =
+      "Olle Isak Erik Adam Jens Lars Sam Nils Emil Noah Leo Max Hugo Anton Aron Tage Filip Elias Ivar Oscar Carl Joel Viktor Axel Bo".split(
+        " ",
+      );
+    const families =
+      "Lind Berg Ström Ali Söder Ek Dahl Wall Nordin Falk Karlsson Nguyen Jansson Ahl Lindgren Lund Holm Sjöberg Nilsson Bergman Persson Öberg Rosén Hansson".split(
+        " ",
+      );
+    const first = (id) => (people[id].female ? women : men)[(id * 13 + (cfg.seed % 25) + 25) % 25];
+    const personName = (id) =>
+      first(id) + " " + families[(id * 17 + Math.floor(id / 19)) % families.length];
+
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    function face(id, size = 42) {
+      const n = id * 37,
+        bg = ["#ecc9ba", "#c5dddd", "#e9dcb7", "#d3d0e6", "#c0daca"][n % 5];
+      const skin = ["#e5a377", "#efbc91", "#ae7054", "#f1c497", "#ce8961", "#e0a57b", "#86523e"][n % 7];
+      const hair =
+        age(id) > 62
+          ? "#e9e4dc"
+          : ["#553d38", "#302e2e", "#a75235", "#cd914f", "#493027", "#dbad63"][n % 6];
+      const coat = ["#27756c", "#8f5144", "#3d5675", "#446957", "#c17a3c", "#ad6457", "#56486b", "#357576"][
+        n % 8
+      ];
+      const fringe = [
+        "M24 45Q18 7 52 12Q82 12 76 48L67 29Q54 41 35 33L26 48Z",
+        "M24 45Q17 22 33 16Q63 -2 77 30L77 46Q66 27 60 33Q50 40 29 38Z",
+        "M24 49Q15 16 39 15Q71 4 77 32L76 49Q56 42 46 27Q37 43 24 49",
+      ][n % 3];
+      return `<svg class="face" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 100 100">
+ <rect width="100" height="100" fill="${bg}"/>
+ ${people[id].female ? '<rect x="21" y="12" width="58" height="76" rx="26" fill="' + hair + '"/>' : ""}
+ <path d="M7 105Q11 75 50 75T93 105" fill="${coat}"/>
+ <rect x="42" y="61" width="16" height="22" rx="7" fill="${skin}"/>
+ <path d="M42 67L58 65V75Q45 76 42 67" fill="#613127" opacity=".22"/>
+ <g fill="${skin}"><ellipse cx="50" cy="46" rx="25" ry="25"/><circle cx="26" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></g>
+ <path d="${fringe}" fill="${hair}"/><g fill="#382f2f"><circle cx="40" cy="47" r="2"/><circle cx="60" cy="47" r="2"/></g>
+ <path d="M45 59Q50 63 55 59" stroke="#743e32" stroke-width="2" fill="none" stroke-linecap="round"/>
+ ${n % 4 === 0 ? '<g stroke="#313d41" stroke-width="1.8" fill="none"><circle cx="39" cy="48" r="8"/><circle cx="61" cy="48" r="8"/><path d="M47 47h6"/></g>' : ""}</svg>`;
+    }
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    const labels = {
+      matches: "Blev ett par",
+      separations: cfg.family ? "Sambor gick isär" : "Separation",
+      divorces: "Skilsmässa",
+      marriages: "Gifte sig",
+      children_separated: "Föräldrarna gick isär",
+      deaths: "Avled",
+      emigrants: "Utvandrade",
+      partner_deaths: "Partnern avled",
+      partner_emigrants: "Partnern utvandrade",
+      born: "Föddes",
+      immigrants: "Invandrade",
+      graduations: "Avslutade utbildning",
+      purchases: "Köpte bostad",
+      child: "Fick barn",
+      attempts: "Började försöka",
+      ivf_starts: "Påbörjade IVF utan partner",
+      iui_starts: "Påbörjade insemination utan partner",
+      planned_conceptions: "Graviditet efter försök",
+      default_conceptions: "Graviditet utan registrerat försök",
+      ivf_conceptions: "Graviditet efter IVF",
+      iui_conceptions: "Graviditet efter insemination",
+      loss: "Missfall",
+      termination: "Avbruten graviditet",
+      pregnancy_exit: "Graviditet vid utträde",
+      deliveries: "Förlossning",
+    };
+    const routes = { ivf: "IVF", iui: "insemination" };
+    function highlights(id) {
+      const list = historyOf(id).filter(
+        (e) =>
+          full ||
+          (!["attempts", "deliveries", "pregnancy_exit"].includes(e[1]) && !e[1].endsWith("_conceptions")),
+      );
+      if (!people[id].entered) list.unshift([0, "start", 0, ""]);
+      return (
+        list
+          .reverse()
+          .map(([t, k, other, detail]) => {
+            const title =
+              k === "start"
+                ? "Med vid starten"
+                : k === "moves"
+                  ? "Flyttade till " + (detail === "city" ? "staden" : "landet")
+                  : detail === "blended"
+                    ? "Bildade par med tidigare barn"
+                    : labels[k];
+            const route = routes[detail] ? " · " + routes[detail] : "";
+            const date = year(Math.max(0, t - 1));
+            const peer = other
+              ? `<br><button class="link" data-id="${other}">${personName(other)}</button>`
+              : "";
+            return `<div class="event ${["child", "born", "marriages"].includes(k) ? "warm" : ""}">
+     <button class="date" data-t="${t}" title="Visa första sparade läget från denna händelse">${date} ↗</button><i></i>
+     <div><b>${title}${route}</b>${peer}</div></div>`;
+          })
+          .join("") || '<p class="small">Inga händelser ännu.</p>'
+      );
+    }
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    function finances(id, s) {
+      const p = people[id],
+        start = p.entered;
+      const measured = (f) => shots[f].tick > start && yearAge(shots[f].tick - 1) >= 18;
+      function yearAge(t) {
+        return cfg.start + t / cfg.ticks - p.born;
+      }
+      if (!s || !measured(frame))
+        return '<p class="small">Ingen egen budget vid denna tidpunkt. Den beräknas för vuxna från första hela steget.</p>';
+      const series = shots
+        .slice(0, frame + 1)
+        .flatMap((shot, i) => (measured(i) && shot.states[id] ? [[shot.tick, state(id, i).savings]] : []));
+      const values = series.map((x) => x[1]),
+        low = Math.min(...values),
+        high = Math.max(...values);
+      const coords = series.map(([t, v]) => [
+        2 + (276 * (t - series[0][0])) / Math.max(1, current() - series[0][0]),
+        54 - (48 * (v - low)) / Math.max(1, high - low),
+      ]);
+      const path = coords.map((c) => c.join(",")).join(" ");
+      const rows = (items) =>
+        items
+          .map(([name, value]) => `<div class="money"><span>${name}</span><b>${fmt(value)}</b></div>`)
+          .join("");
+      return `<div class="spark"><small>Personligt sparkapital</small><strong>${fmt(s.savings)} kr</strong>
+ ${coords.length > 1 ? `<svg viewBox="0 0 280 60" preserveAspectRatio="none" role="img" aria-label="Sparkapital från ${fmt(values[0])} till ${fmt(s.savings)} kronor"><polygon points="2,60 ${path} 278,60" fill="#d3eae1"/><polyline points="${path}" fill="none" stroke="#167768" stroke-width="2.5"/></svg><div class="row between small"><span>${year(series[0][0])}</span><span>${year(current())}</span></div>` : ""}</div>
+ <h3>Individ · kr/mån</h3>${rows([
+   ["Lön före frånvaro", s.pay],
+   ["Lönebortfall", s.loss],
+   ["Ersättning", s.replacement],
+ ])}
+ <h3>Hushåll · kr/mån</h3>${rows([
+   ["Boende", s.housing],
+   ["Barnkostnad", s.child_cost],
+   ["Barnbidrag", s.allowance],
+   ["Flerbarnstillägg", s.supplement],
+   ["Underhåll, netto", s.maintenance],
+ ])}
+ <div class="total">${rows([["Kvar efter utgifter", s.available]])}</div>
+ <small>Senaste stegets budget, inklusive schablon för övriga utgifter. Nyfödda räknas från nästa steg.</small>`;
+    }
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    function showPerson() {
+      if (!selected) {
+        $("person").innerHTML = '<div class="panel empty">Ingen person att visa.</div>';
+        return;
+      }
+      const id = selected,
+        p = people[id],
+        s = state(id);
+      if (p.entered > current()) {
+        $("person").innerHTML =
+          `<div class="panel empty">Person #${id} har ännu inte kommit in i simuleringen. <button class="link" data-t="${p.entered}">Gå till inträdet</button></div>`;
+        return;
+      }
+      const ended = historyOf(id).find((e) => ["deaths", "emigrants"].includes(e[1]));
+      const activity =
+        s && age(id) >= 18
+          ? [s.student ? "Studerar" : "", s.employed ? "Arbetar" : ""]
+              .filter(Boolean)
+              .join(" och ")
+              .toLowerCase()
+          : "";
+      const meta = s
+        ? [age(id) + " år", place(s.zone), age(id) >= 18 ? status(s) : "", activity]
+            .filter(Boolean)
+            .join(" · ")
+        : labels[ended[1]] + " " + year(ended[0] - 1);
+      const kin = [];
+      function add(who, role) {
+        if (who)
+          kin.push(
+            `<button data-id="${who}" title="${personName(who)} #${who}" class="row relative">${face(who, 33)}<span><small>${role}</small>${first(who)}</span></button>`,
+          );
+      }
+      add(s?.partner, "Partner");
+      add(p.mother, "Mor");
+      add(p.father, "Far");
+      for (const e of historyOf(id)) if (e[1] === "child") add(e[2], "Barn");
+      $("person").innerHTML =
+        `<section class="panel"><div class="row profile">${face(id, 100)}<div class="fill">
+   <div class="label">Person #${id} · Årskull ${p.cohort}</div><h1>${personName(id)}</h1><p class="meta">${meta}</p></div></div>
+   <div class="row family wrap"><h3>Familj</h3>${kin.join("") || '<span class="small">Inga registrerade familjeband här ännu.</span>'}</div></section>
+   <div class="sections"><section class="panel block"><div class="row between"><h2>Livshändelser</h2><button class="link" id="toggle">${full ? "Höjdpunkter" : "Visa alla"}</button></div><div id="events">${highlights(id)}</div></section>
+   <section class="panel block"><h2>Ekonomi</h2>${finances(id, s)}</section></div>`;
+      $("toggle").onclick = () => {
+        full = !full;
+        showPerson();
+      };
+    }
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    function matches(id) {
+      const s = state(id),
+        q = $("search").value.trim().toLowerCase(),
+        f = $("filter").value;
+      if (people[id].entered > current() || !s !== (f === "exit")) return false;
+      if ($("zone").value && s?.zone !== $("zone").value) return false;
+      if ($("cohort").value && people[id].cohort !== Number($("cohort").value)) return false;
+      if (q && !(personName(id).toLowerCase().includes(q) || String(id) === q.replace(/^#/, "")))
+        return false;
+      switch (f) {
+        case "":
+        case "exit":
+          return true;
+        case "single":
+          return !s.partner && age(id) >= 18;
+        case "partner":
+          return !!s.partner;
+        case "married":
+          return s.married;
+        case "parent":
+          return !!s.parity;
+        case "minor":
+          return age(id) < 18;
+        case "blended":
+          return historyOf(id).some((e) => e[3] === "blended");
+        case "solo":
+          return historyOf(id).some((e) => e[1].endsWith("_starts"));
+        case "soloChild":
+          return historyOf(id).some((e) => e[1] === "child" && routes[e[3]]);
+        default:
+          return historyOf(id).some((e) => e[1] === f);
+      }
+    }
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    function showList() {
+      const exit = $("filter").value === "exit";
+      $("zone").disabled = exit;
+      if (exit) $("zone").value = "";
+      filtered = ids.filter(matches);
+      $("count").textContent = fmt(filtered.length) + " personer";
+      $("random").disabled = !filtered.length;
+      $("list").innerHTML =
+        filtered
+          .map((id) => {
+            const s = state(id);
+            return `<button data-id="${id}" class="member row" aria-pressed="${selected === id}">${face(id)}
+ <span class="fill"><b>${personName(id)}</b><small>${s ? age(id) + " år · " + place(s.zone) + " · " + s.parity + " barn" : "Utträde " + year(people[id].exit - 1)}</small></span><small>#${id}</small></button>`;
+          })
+          .join("") || '<p class="empty">Inga träffar. Prova ett annat urval.</p>';
+    }
+
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    function draw() {
+      $("time").value = frame;
+      $("prev").disabled = !frame;
+      $("next").disabled = frame === last;
+      const t = current(),
+        part = t % cfg.ticks;
+      const living = Object.keys(shots[frame].states).map(Number);
+      const pairs = living.filter((i) => state(i).partner > i);
+      const married = pairs.filter((i) => state(i).married).length;
+      const minors = living.filter((i) => age(i) < 18).length;
+      const summary = [
+        fmt(living.length - minors) + " vuxna",
+        fmt(minors) + " barn under 18",
+        fmt(pairs.length) + " par",
+      ];
+      if (cfg.family) summary.push(fmt(married) + " av paren gifta");
+      $("overview").innerHTML = summary.map((s) => "<span>" + s + "</span>").join("");
+      $("year").innerHTML = year(t) + (part ? ` <small>+${part}/${cfg.ticks}</small>` : "");
+      $("time").setAttribute("aria-valuetext", $("year").textContent);
+      $("population").textContent = fmt(Object.keys(shots[frame].states).length);
+      showList();
+      showPerson();
+    }
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    function pause() {
+      clearInterval(timer);
+      timer = null;
+      $("play").textContent = "▶";
+      $("play").setAttribute("aria-label", "Spela upp");
+    }
+    function jump(f) {
+      pause();
+      frame = f;
+      draw();
+    }
+    $("prev").onclick = () => jump(frame - 1);
+    $("next").onclick = () => jump(frame + 1);
+    $("time").oninput = (e) => jump(Number(e.target.value));
+    $("play").onclick = () => {
+      if (timer) {
+        pause();
+        return;
+      }
+      if (frame === last) jump(0);
+      $("play").textContent = "Ⅱ";
+      $("play").setAttribute("aria-label", "Pausa");
+      timer = setInterval(() => {
+        frame++;
+        draw();
+        if (frame === last) pause();
+      }, 850);
+    };
+    // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    function select(id) {
+      pause();
+      selected = id;
+      showList();
+      showPerson();
+      const active = $("list").querySelector("[aria-pressed=true]");
+      if (active) $("list").scrollTop = active.offsetTop - $("list").offsetTop;
+    }
+    document.addEventListener("click", (e) => {
+      const button = e.target.closest("button");
+      if (button?.dataset.id) select(Number(button.dataset.id));
+      if (button?.dataset.t) jump(shots.findIndex((f) => f.tick >= Number(button.dataset.t)));
+    });
+    $("random").onclick = () => select(filtered[Math.floor(Math.random() * filtered.length)]);
+    const inputs = ["zone", "filter", "search", "cohort"];
+    inputs.forEach(
+      (k) =>
+        ($(k).oninput = () => {
+          pause();
+          showList();
+          if (!filtered.includes(selected)) {
+            selected = filtered[0] || 0;
+            showList();
+            showPerson();
+          }
+          $("list").scrollTop = 0;
+        }),
+    );
+    $("reset").onclick = () => {
+      inputs.forEach((k) => ($(k).value = ""));
+      showList();
+      select(filtered.includes(selected) ? selected : filtered[0] || 0);
+    };
+    $("begin").textContent = cfg.start;
+    $("end").textContent = year(current());
+    $("time").max = last;
+    $("description").textContent =
+      `Syntetiskt scenario med ${cfg.population} personer vid start, ${cfg.ticks} steg per år och ${shots.length} sparade lägen. Årtalen i livshistoriken går till första sparade läget efter händelsen. Spela från slutet för att följa personen från start. Modellen är inte kalibrerad mot Sveriges befolkning.`;
+    if (cfg.family?.solo === 1) {
+      $("type").textContent = "Stresstest · solobehandling";
+      $("description").textContent =
+        "Stresstest med solo = 1. Varje berättigad person påbörjar behandling varje möjligt steg. " +
+        $("description").textContent;
+    }
+    $("scenario").textContent = JSON.stringify(cfg, null, 2);
+    $("info").onclick = () => {
+      pause();
+      $("about").showModal();
+    };
+    $("close").onclick = () => $("about").close();
+    for (const y of [...new Set(ids.map((i) => people[i].cohort))].sort((a, b) => a - b))
+      $("cohort").add(new Option(String(y), y));
+    if (!cfg.family)
+      for (const option of $("filter").options)
+        if (["married", "divorces", "solo", "soloChild", "children_separated"].includes(option.value))
+          option.disabled = true;
+    const residents = ids.filter((i) => state(i));
+    selected =
+      residents.find(
+        (i) => state(i).partner && state(i).parity && historyOf(i).some((e) => e[1] === "divorces"),
+      ) ||
+      residents.find((i) => state(i).parity) ||
+      residents[0] ||
+      ids[0];
+    if (cfg.family?.solo === 1)
+      selected =
+        residents.find((i) => historyOf(i).some((e) => e[1] === "child" && routes[e[3]])) || selected;
+    draw();
+    if (selected) select(selected);
+  </script>
+</html>
