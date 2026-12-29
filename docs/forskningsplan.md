@@ -1,6 +1,12 @@
 # Forskningsplan för Nativity
 
-Målet är en empiriskt grundad årsvis simulering av individer och hushåll i hela Sveriges skala. Varje person ska kunna följas genom utbildning, sysselsättning, inkomster, möjliga och bildade partnerskap, boende, flyttar inom och över Sveriges gränser, graviditetsutfall, födslar och dödlighet. Svenska data och studier är förstahandsunderlag. Utländska resultat används för jämförelser och prövning av överförbarhet. Den förklarande frågan är hur långt ändrade villkor räcker när grundläggande barnönskan hålls konstant. Första barn, uppskjutande, partnerurval och fullbordat barnantal är skilda utfall. [Individmodell och första källprov](individmodell.md).
+Målet är en empiriskt grundad årsvis simulering av individer och hushåll i hela Sveriges skala. Varje person ska kunna följas genom utbildning, sysselsättning, inkomster, möjliga och bildade partnerskap, boende, flyttar inom och över Sveriges gränser, graviditetsutfall, födslar och dödlighet. Svenska data och studier är förstahandsunderlag. Utländska resultat används för jämförelser och prövning av överförbarhet. Vi undersöker hur långt ändrade villkor förklarar både barnönskan och barnafödande, med konstant önskan som ett av flera jämförelsefall. Första barn, uppskjutande, partnerurval och fullbordat barnantal är skilda utfall. [Individmodell och första källprov](individmodell.md).
+
+## Vad menar vi med konstant grundönskan?
+
+En fast önskan är ett jämförelsefall. I fas 1 A–C hålls fördelningen av latent motivation vid inträdet konstant. Den beräknade önskan kan ändå förändras. [Barnönskans tio dimensioner](barnonskan.md) beskriver hur längtan och motvilja kan utvecklas samtidigt. Jämför rena genomförandehinder med oförändrade sätt att värdera nya erfarenheter och med förändrade värderingar. Inget av dessa alternativ har valts som facit.
+
+Prioritera frågan om [vem som behöver motivera sitt val](normer.md) och följ [förlossningsrädsla och vårderfarenheter](forlossning.md) redan före första graviditeten. [Litteraturkartan för familjers vardag](aterkopplingar-evidens.md) anger vilka mellanled som kan observeras. Nästa prövning är att inventera jämförbara frågor före och efter beslut i svenska material. Registrera vilka som faktiskt har fått frågorna. Begränsa slutsatsen till avsikt eller födsel om mått på längtan, undvikande eller försöksstart saknas.
 
 ## Arbetshypotes om välfärd, jämlikhet och teknik
 

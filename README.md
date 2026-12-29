@@ -2,6 +2,8 @@
 
 [Forskningsplan och aktuella milstolpar](docs/forskningsplan.md) · [Parameteröversikt](docs/forskningssparbarhet.md#parametrar-som-användes) · [Körbar hushållsekonomi och svenskt test 2024](docs/individmodell.md#körbar-individ--och-hushållsekonomi-2024)
 
+[Barnönskan och forskningsstödet](docs/barnonskan.md) · [Vem behöver förklara sitt val?](docs/normer.md) · [Förlossning och nästa barn](docs/forlossning.md) · [Återkopplingar i familjers vardag](docs/aterkopplingar-evidens.md)
+
 ## Kör fas 1
 
 Den körbara prototypen jämför fyra fertilitetsscenarier för 1920–2050 från en syntetisk startbefolkning på 100 000. Modellen räknar förväntade årsflöden mellan tillstånd och använder bara Pythons standardbibliotek. Empirisk kalibrering mot svenska data återstår.

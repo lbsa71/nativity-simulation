@@ -2,6 +2,8 @@
 
 **Arbetshypotes.** Ett pars beslut att vänta kan ändra vad andra hushåll möter för priser, arbetstider och förväntningar. Deras beslut kan i sin tur förändra villkoren för det första paret eller för nästa årskull. Den mest intressanta prövningen gäller hur flera sådana förlopp kan förstärka varandra trots att varje par för sig har goda skäl att vänta.
 
+[Litteratur och mätning för varje ruta och pil](aterkopplingar-evidens.md) · [Barnönskans delar](barnonskan.md) · [Vem behöver förklara sitt val?](normer.md) · [Förlossning och nästa barn](forlossning.md)
+
 ## Hur återkopplingarna hänger ihop
 
 Pilarna är förslag på orsakssamband. Läs varje ruta som en förändring i angiven riktning. En pil tillbaka betyder att förändringen kan fortplantas till nästa beslut, ibland hos andra personer. Streckade pilar visar möjliga bromsar. Kartan är en forskningsskiss. Inga styrkor, tidsfördröjningar eller historiska effekter har skattats här.
@@ -117,6 +119,6 @@ Utgå förslagsvis från andelen i en fast startgrupp som ännu inte börjat fö
 
 **Pröva återkopplingen separat.** Ge samma tillfälliga störning till två matchade simuleringar. Låt återkopplingen fungera i den ena. I den andra följer den utpekade returlänken sin ostörda bana, till exempel vilka budgivare som kommer tillbaka nästa år. Följ hur stor skillnad som kvarstår när störningen upphört. Ett samspel under störningen kan finnas även om hela förloppet klingar av direkt efteråt. En varaktig effekt kan också bero på att hushåll hunnit binda sig vid lån. Bryt därför en returlänk i taget.
 
-Redovisa resultat för 0→1, 1→2, 2→3 och högre barnantal. Skilj grundönskan, uttalad avsikt, bådas beredskap, försök, födsel, slutligt barnantal och totalt födda. Börja med konstant grundönskan och jämför med en matchad modell med varierande önskan. Kräv även att modellen träffar mellanleden, historiska uppgångar och återhämtningen efter uppskjutande i undanhållna data. En kedja som förklarar nivån under ett sekel behöver en tidsatt förändring för att också förklara en vändning under 2010-talet.
+Redovisa resultat för 0→1, 1→2, 2→3 och högre barnantal. Skilj latent motivation, längtan, vilja att undvika barn, uttalad avsikt, bådas beredskap, försök, födsel, slutligt barnantal och totalt födda. Jämför stabil motivation, konstant önskan och föränderliga värderingar enligt [de tre hypoteserna](barnonskan.md#hur-skiljer-vi-modellerna-åt). Kräv även att modellen träffar mellanleden, historiska uppgångar och återhämtningen efter uppskjutande i undanhållna data. En kedja som förklarar nivån under ett sekel behöver en tidsatt förändring för att också förklara en vändning under 2010-talet.
 
 Förslag till prövning, med öppna val av populationer, jämförelseperioder och felgränser i [forskningsplanen](forskningsplan.md#beslut-och-arbete-som-kan-pågå). [Konkurrerande hypoteser](../specs/SPEC-023.md) · [Historiska motprov](../specs/SPEC-028.md) · [Gemensam prövning](../specs/SPEC-029.md).
