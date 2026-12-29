@@ -1,6 +1,8 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/konvergens-utfall.csv","role":"config","trace":true},
+    {"path":"docs/convergence55.csv","role":"config","trace":true},
     {"path":"docs/times54.csv","role":"config","trace":true},
     {"path":"examples/uppvarmning.json","role":"config","trace":true},
     {"path":"docs/ancestry53.csv","role":"config","trace":true},

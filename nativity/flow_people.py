@@ -127,6 +127,8 @@ class Config:
     # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
     warmup: str = "none"
     warmup_limit: int = 140
+    # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
+    opening_variant: str = "base"
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -147,6 +149,12 @@ class Config:
                 raise ValueError("population, start, years and ticks must be positive integers")
         # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
         check(self.shocks, self.ticks)
+        # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
+        if self.opening_variant != "base" and (
+            not self.opening
+            or self.opening_variant not in ("old", "young", "rich", "poor", "high", "low")
+        ):
+            raise ValueError("invalid Swedish opening variant")
         # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
         if (
             self.warmup not in ("none", "residents", "deaths")

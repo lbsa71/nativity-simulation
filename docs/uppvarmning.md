@@ -1,5 +1,7 @@
 # När är startgenerationen borta?
 
+[Konvergensprovet](konvergens.md) följer vad som händer med födelsetal, åldersstruktur och folkmängd när alla startpersoner har avlidit.
+
 [Provscenario](../examples/uppvarmning.json) · [Åtta körningar](times54.csv) · [Stoppregler](../nativity/warmup.py) · [SPEC-054](../specs/SPEC-054.md) · [ADR-028](../adrs/ADR-028.md)
 
 En uppvärmningsperson är en individ som finns i befolkningen vid steg noll i en körning med uppvärmning. Även spädbarn ingår. Alla dessa personer har en ofullständig simulerad förhistoria. Flaggan `warmup` följer individen, bevaras i arkivet och ärvs aldrig. Barn som föds under uppvärmningen kan följas från födseln. Invandrare får ett eget urval eftersom tiden före inflyttning saknas.

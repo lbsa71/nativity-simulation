@@ -6,6 +6,50 @@ from nativity.sweden import load
 
 
 class SwedenTests(unittest.TestCase):
+    def test_variants(self) -> None:
+        # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
+        def start(case: str) -> World:
+            # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
+            return World(
+                Config(
+                    population=500,
+                    opening="SE2024",
+                    family={},
+                    opening_variant=case,
+                    seed=501,
+                    clock="continuous",
+                    warmup="deaths",
+                )
+            )
+
+        ref = start("base")
+        for case in ("young", "old", "rich", "poor", "high", "low"):
+            w = start(case)
+            self.assertEqual(len(w.people), 500)
+            if case in ("young", "old"):
+                self.assertGreater(
+                    sum(
+                        (18 <= w.time - p.born < 35 if case == "young" else w.time - p.born >= 65)
+                        for p in w.people.values()
+                    ),
+                    150,
+                )
+                continue
+            for i, p in w.people.items():
+                a = ref.people[i]
+                self.assertEqual(
+                    (a.born, a.mother, a.partner, a.pregnancy, a.parity),
+                    (p.born, p.mother, p.partner, p.pregnancy, p.parity),
+                )
+                if w.time - p.born >= 18:
+                    if case in ("poor", "rich"):
+                        self.assertEqual(p.savings, 0 if case == "poor" else 600000)
+                    else:
+                        self.assertEqual(p.wish["F"], 0.05 if case == "low" else 0.95)
+                else:
+                    self.assertEqual(p.wish, a.wish)
+                    self.assertEqual(p.savings, a.savings)
+
     def test_adult_kin(self) -> None:
         # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
         from collections import defaultdict

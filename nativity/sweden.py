@@ -215,6 +215,13 @@ def seed(w: Population) -> None:
         rates = {(r["sex"], r["age"]): r["birth_rate"] for r in margins}
         for r in margins:
             r["birth_rate"] = rates.get((r["sex"], r["age"] + 1), 0.0)
+    # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
+    variant = w.cfg.opening_variant
+    if variant in ("young", "old"):
+        for r in margins:
+            if 18 <= r["age"] < 35 if variant == "young" else r["age"] >= 65:
+                for key in ("population", "single_home", *ROLES):
+                    r[key] *= 3
     rows = allocate(margins, w.cfg.population, rng)
     groups: dict[tuple[str, bool], list[Person]] = defaultdict(list)
     minors = []
@@ -237,3 +244,14 @@ def seed(w: Population) -> None:
         prior_children(person, row["older_mean"], w.time, rng)
         pending(w, person, row["birth_rate"], rng)
     attempts(w, rows)
+    # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
+    if variant in ("high", "low", "poor", "rich"):
+        for person in w.people.values():
+            if w.time - person.born < 18:
+                continue
+            if variant in ("rich", "poor"):
+                person.savings = 600000.0 if variant == "rich" else 0.0
+            else:
+                person.wish["F"], person.wish["G"] = (
+                    (0.95, 0.05) if variant == "high" else (0.05, 0.95)
+                )

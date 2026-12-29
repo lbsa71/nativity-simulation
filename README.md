@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[När slutar startvillkoren spela roll?](docs/konvergens.md) I 112 slutna körningar klarade andelarna under 18 och över 64 år gränserna från modellår 120. Folkmängden skilde sig fortfarande efter 240 år. Nästa prov behöver fler frön och större populationer för att bedöma födelsetalen.
+
 [Uppvärmning tills startgenerationen lämnat modellen](docs/uppvarmning.md) I åtta slutna prov med 500 startpersoner tog det 105–116 år. Håll isär sista dödsfall, sista utträde och kvarstående påverkan på senare generationer.
 
 [Föräldrar och tidigare generationer vid start](docs/startfamiljer.md) Vuxna i svenska startpopulationer har nu uppskattade föräldralänkar. De yngsta vuxnas täckning behöver kontrolleras. Praktisk hjälp och omsorg har ännu inga nya effekter på försöken.

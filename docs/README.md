@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [När slutar startvillkoren spela roll?](konvergens.md)
+
 - [Uppvärmning tills startgenerationen lämnat modellen](uppvarmning.md)
 
 - [Föräldrar och tidigare generationer vid start](startfamiljer.md)

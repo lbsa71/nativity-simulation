@@ -1,5 +1,7 @@
 # Simulation code
 
+[Founder sensitivity](../docs/konvergens.md) uses convergence.py to run seven openings per seed and convergence_report.py to score the paired results independently. The six optional `opening_variant` settings in sweden.py change initialization only.
+
 [Warmup](../docs/uppvarmning.md) uses warmup.py for the founder exit criterion. flow.py separates study and warmup results. Both archives retain initial identities.
 
 [Opening family links](../docs/startfamiljer.md) use ancestry.py and parents.csv. ancestry_check.py reruns the frozen 2012 protocol with inferred adult parent links.
