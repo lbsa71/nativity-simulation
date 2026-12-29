@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Tid från föregående barn till nästa försök och födsel](docs/syskonintervall.md) Separata väntetider minskar nivåfelet men syskonvågen finns kvar. Pröva nu hur många syskon som föds om antalet första barn hålls till den svenska års- och åldersfördelningen.
+
 [Syskonvågen vid tre olika startår](docs/paritet.md) Omstarterna visar en tydlig starteffekt. Efter separat kalibrering ökar syskonen med 16 990 medan Sverige får 11 886 färre. Kontrollera tidigare barn och födelseintervall före ny kalibrering.
 
 [Ålder, uppskjutande och den svenska nedgången](docs/aldersprov.md) I 336 körningar gav huvudscenariot färre första barn men fler syskon och fel riktning på totalen. Pröva nu andelen barnlösa, tiden mellan födslar och flera startår innan ytterligare anpassning.

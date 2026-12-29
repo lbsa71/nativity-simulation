@@ -133,6 +133,8 @@ class Config:
     age_model: Signals | None = None
     # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
     parity_hazards: list[float] | None = None
+    # @spec SPEC-062#REQ-001 @adr ADR-036#DEC-001
+    sibling_wait_months: Signals | None = None
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -158,6 +160,13 @@ class Config:
             if not isinstance(self.parity_hazards, list) or len(self.parity_hazards) != 4:
                 raise ValueError("Four maternal parity hazard multipliers required")
             validate({str(i): x for i, x in enumerate(self.parity_hazards)}, set("0123"), 0.15, 6)
+        # @spec SPEC-062#REQ-001 @adr ADR-036#DEC-001
+        if self.sibling_wait_months is not None:
+            from .spacing import KEYS
+
+            if self.clock != "continuous":
+                raise ValueError("Sibling waits require continuous event times")
+            validate(self.sibling_wait_months, set(KEYS), 6, 120)
         # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
         if self.age_model is not None:
             from .age_model import options as age_options

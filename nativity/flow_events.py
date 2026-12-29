@@ -9,6 +9,7 @@ from .disturbance import adjust, exposure
 from .flow_graph import Signals, bounded
 from .flow_people import ZONES, Person, Population, Pregnancy, tick_probability
 from .parity import hazard
+from .spacing import eligible_offset
 
 
 def delay(annual: float, draw: float) -> float:
@@ -406,6 +407,11 @@ class World(Population):
                     rate = adjust(rate, factors.get("attempt", 1))
                 # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
                 rate = hazard(rate, self.cfg.parity_hazards, p.parity)
+                # @spec SPEC-062#REQ-001 @adr ADR-036#DEC-001
+                if self.cfg.sibling_wait_months:
+                    offset = eligible_offset(
+                        self.cfg.sibling_wait_months, p.parity, p.last_birth, self.time, offset
+                    )
                 offset += delay(rate, self.rng.random())
                 if offset >= limit:
                     p.protected = q.protected = True

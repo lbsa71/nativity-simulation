@@ -12,6 +12,7 @@ from .flow_events import World
 from .flow_graph import Signals
 from .flow_people import Config
 from .parity import ORDERS, bucket, source_order
+from .spacing import Spells
 
 # @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
 type Row = dict[str, Any]
@@ -46,6 +47,8 @@ def trial(
     factors: list[float] | None = None,
     no_attempts: bool = False,
     track: bool = False,
+    waits: Signals | None = None,
+    spells: Spells | None = None,
 ) -> list[Row]:
     # @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
     seed, case = job
@@ -59,6 +62,8 @@ def trial(
         start=start,
         opening=f"SE{start}",
         parity_hazards=factors,
+        # @spec SPEC-062#REQ-002 @adr ADR-036#DEC-002
+        sibling_wait_months=waits,
         attempt_scale=0 if no_attempts else 1,
     )
     delivered: set[int] = set()
@@ -111,6 +116,14 @@ def trial(
             for key in counts:
                 row[key] += world.events[key]
             for event in world.log:
+                # @spec SPEC-062#REQ-002 @adr ADR-036#DEC-002
+                if spells is not None and event["event"] in ("deliveries", "attempts"):
+                    pid = int(str(event["person"]))
+                    at = float(str(event["at"]))
+                    if event["event"] == "deliveries":
+                        spells.birth(pid, int(str(event["prior"])), int(str(event["children"])), at)
+                    else:
+                        spells.attempt(pid, at)
                 # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
                 if track and event["event"] == "attempts":
                     starts[bucket(int(str(event["parity"])))] += 1

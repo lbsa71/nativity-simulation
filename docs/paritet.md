@@ -1,5 +1,7 @@
 # Varför ökar syskonen i simuleringen?
 
+[Uppföljning med olika väntetider efter första, andra och senare barn](syskonintervall.md)
+
 **Syskonvågen följer delvis tiden sedan start.** Vid tre olika starter stiger antalet syskon med omkring 15 000–18 000 från det andra till det femte modellåret efter kalibrering. Omstart 2020 sänker nivån rejält för exakt samma kalenderår. Att nollställa pågående försök räcker däremot inte för att ta bort vågen.
 
 **Avvisa den nya kalibreringen som standard.** Den förbättrar träningsfelet men förvärrar felet i antalet födda 2024. Sverige hade 98 451 födda. Ursprunglig modell gav 138 055 och den nya 147 854. En enkel jämförelse som upprepar 2013–2015 års medelvärde slår den nya modellen i genomsnittligt absolut årsfel i samtliga åtta jämförelser av barnordning och kontrollperiod. Ingen försvarbar andel av den svenska nedgången kan därmed tillskrivas de tre åldersmekanismerna.

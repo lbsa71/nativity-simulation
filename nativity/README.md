@@ -1,5 +1,7 @@
 # Simulation code
 
+[Time to next child](../docs/syskonintervall.md) uses `sibling_wait_months` for minimum time to new planned couple attempts after a live birth. Configure `second`, `third` and `fourth_plus` independently in continuous mode. Each defaults to six months. See spacing.py for the clock and cohort tracking, spacing_panel.py for scenarios and spacing_report.py for comparisons.
+
 [Swedish parity calibration](../docs/paritet.md) adds four optional `parity_hazards` multipliers to planned attempts. Use parity_inputs.py for the Eurostat extract, parity_panel.py for the training, replay and restart runs, and parity_report.py for the checks. The calibrated values are experimental and never enabled by default.
 
 [Age mechanisms](../docs/aldersprov.md) use the optional continuous-clock `age_model` settings in age_model.py. age_panel.py runs the matched scenarios and age_report.py computes the paired comparisons. [Schedule shifts](../docs/tidsforskjutning.md) are a separate calculation in tempo.py.

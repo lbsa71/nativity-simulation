@@ -1,6 +1,10 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/spacing62.csv","role":"config","trace":true},
+    {"path":"docs/gaps62.csv","role":"config","trace":true},
+    {"path":"docs/intervals62.csv","role":"config","trace":true},
+    {"path":"docs/changes62.csv","role":"config","trace":true},
     {"path":"docs/panel61.csv","role":"config","trace":true},
     {"path":"docs/report61.csv","role":"config","trace":true},
     {"path":"docs/restarts61.csv","role":"config","trace":true},

@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Tid från föregående barn till nästa försök och födsel](syskonintervall.md)
+
 - [Syskonvågen vid tre olika startår](paritet.md)
 
 - [Ålder, uppskjutande och den svenska nedgången](aldersprov.md)
