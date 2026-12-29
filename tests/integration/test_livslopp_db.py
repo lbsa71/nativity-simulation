@@ -31,6 +31,9 @@ class ArchiveTests(unittest.TestCase):
                 for shot in archive.data["frames"]:
                     tick = shot["tick"]
                     captured = {}
+                    # @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+                    by_age = read_page(db, scenario, Selection(tick, search="#2", pyramid=True))
+                    self.assertEqual(sum(by_age["pyramid"]), len(shot["states"]))
                     first = read_page(db, scenario, Selection(tick))
                     self.assertLessEqual(len(first["ids"]), PAGE)
                     for n in range(first["pages"]):

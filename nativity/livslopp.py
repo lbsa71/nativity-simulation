@@ -13,6 +13,7 @@ from typing import Any
 from urllib.parse import parse_qsl, urlsplit
 
 from .explore import FIELDS, render
+from .pyramid import bins
 
 # @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
 PAGE = 50
@@ -45,6 +46,8 @@ class Selection:
     zone: str = ""
     cohort: int = 0
     random: bool = False
+    # @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+    pyramid: bool = False
 
     @classmethod
     def parse(cls, q: dict[str, str]) -> "Selection":
@@ -62,7 +65,15 @@ class Selection:
             raise ValueError("Invalid selection")
         t, pid, page, cohort = numbers
         return cls(
-            t, pid, page, q.get("search", "").strip(), group, zone, cohort, q.get("random") == "1"
+            t,
+            pid,
+            page,
+            q.get("search", "").strip(),
+            group,
+            zone,
+            cohort,
+            q.get("random") == "1",
+            q.get("pyramid") == "1",
         )
 
 
@@ -203,7 +214,18 @@ def read_page(db: sqlite3.Connection, cfg: dict[str, Any], q: Selection) -> dict
                     {"id": pid, "t": q.tick},
                 ).fetchone()
             )
+    # @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+    pyramid = None
+    if q.pyramid:
+        now = cfg["start"] + q.tick / cfg["ticks"]
+        cells = db.execute(
+            """SELECT p.female, CAST(?-p.born+1e-8 AS INTEGER) AS age, count(*)
+            FROM states s JOIN people p ON p.id=s.id WHERE s.tick=? GROUP BY p.female,age""",
+            (now, q.tick),
+        )
+        pyramid = bins((r[0], r[1], r[2]) for r in cells)
     return dict(
+        pyramid=pyramid,
         ids=ids,
         people=people,
         states=states,

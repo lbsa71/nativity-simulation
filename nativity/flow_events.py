@@ -4,6 +4,7 @@ from heapq import heappop, heappush
 from math import ceil, exp, inf, log1p
 from random import Random
 
+from .disturbance import adjust, exposure
 from .flow_graph import Signals, bounded
 from .flow_people import ZONES, Person, Population, Pregnancy, tick_probability
 
@@ -366,7 +367,12 @@ class World(Population):
         if p.intention:
             self.events["joint_intentions"] += 1
             if not p.trying:
-                offset += delay(self.cfg.rates["attempt"] * joint, self.rng.random())
+                # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
+                rate = self.cfg.rates["attempt"] * joint
+                if self.cfg.shocks:
+                    factors = exposure(self.cfg.shocks, self.time, self.time - p.born, p.female)
+                    rate = adjust(rate, factors.get("attempt", 1))
+                offset += delay(rate, self.rng.random())
                 if offset >= limit:
                     p.protected = q.protected = True
                     return

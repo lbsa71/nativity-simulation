@@ -6,6 +6,7 @@ from dataclasses import dataclass, field, fields
 from math import expm1, log1p
 from random import Random
 
+from .disturbance import Shock, adjust, check, exposure
 from .flow_graph import Network, Signals, bounded, validate
 from .household_policy import child_transfers, income_based_daily_benefit, reference_child_costs
 
@@ -116,6 +117,8 @@ class Config:
     # @spec SPEC-048#REQ-001 @adr ADR-022#DEC-001
     opening_shift: int = 0
     attempt_scale: float = 1.0
+    # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
+    shocks: list[Shock] = field(default_factory=list)
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -134,6 +137,8 @@ class Config:
         for n in (self.population, self.start, self.years, self.ticks):
             if type(n) is not int or n < 1:
                 raise ValueError("population, start, years and ticks must be positive integers")
+        # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
+        check(self.shocks, self.ticks)
         if type(self.seed) is not int or type(self.split_first) is not bool:
             raise ValueError("invalid seed or split_first")
         # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
@@ -409,9 +414,17 @@ class Population:
         for p in list(self.people.values()):
             age = self.time - p.born
             death = bounded(self.cfg.rates["die"] * max(1.0, 2 ** ((age - 45) / 8)))
-            incoming += self.rng.random() < self.rates["immigrate"]
-            dies = self.rng.random() < tick_probability(death, self.cfg.ticks)
-            if dies or self.rng.random() < self.rates["emigrate"]:
+            # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
+            entry, leave = self.rates["immigrate"], self.rates["emigrate"]
+            mortality = tick_probability(death, self.cfg.ticks)
+            if self.cfg.shocks:
+                factors = exposure(self.cfg.shocks, self.time, age, p.female)
+                entry = adjust(entry, factors.get("immigrate", 1))
+                leave = adjust(leave, factors.get("emigrate", 1))
+                mortality = adjust(mortality, factors.get("die", 1))
+            incoming += self.rng.random() < entry
+            dies = self.rng.random() < mortality
+            if dies or self.rng.random() < leave:
                 self.event(p, "deaths" if dies else "emigrants", partner=p.partner)
                 if p.pregnancy:
                     self.event(p, "pregnancy_exit", route=p.pregnancy.route)

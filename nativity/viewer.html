@@ -519,6 +519,35 @@
         margin-top: 12px;
       }
     }
+    /* @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002 */
+    #ages { margin-top: 18px; padding: 14px 20px; }
+    #ages summary { cursor:pointer; font-weight:600; color:var(--pine); }
+    #ages summary small { margin-left:12px; font-weight:400; }
+    #ageLayout { display:grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+      gap:28px; margin:16px 0 6px; align-items:start; }
+    #bands { font-size:12px; font-variant-numeric:tabular-nums; }
+    .band { display:grid; grid-template-columns:1fr 62px 1fr; align-items:center;
+      width:100%; min-height:20px; text-align:center; }
+    .band[aria-pressed=true] { background:var(--sea); border-radius:4px; font-weight:700; }
+    .half { position:relative; background: repeating-linear-gradient(to right,#dce5df 0 1px,
+      transparent 1px 25%); height:14px; }
+    .half:first-child { transform:scaleX(-1); }
+    .half i { display:block; height:100%; background:#226f68; }
+    .half:last-child i { background:#55899c; }
+    .half b { position:absolute; top:-2px; height:18px; border-left:3px solid #a34a20; }
+    #ageDetail { margin:18px 0; padding:15px; background:#f6f7f2; border-radius:10px; }
+    #ageDetail table { width:100%; text-align:right; font-size:13px; font-variant-numeric:tabular-nums; }
+    #ageDetail td:first-child {text-align:left;}
+    #ageDetail td { padding:5px 0; }
+    #ageDetail h3 { margin:0 0 8px; }
+    #disturbance { color:var(--rust); font-weight:600; margin-top:10px; }
+    #disturbance:empty {display:none;}
+    #ageDate { width:auto; max-width:100%; }
+    @media(max-width:780px) {
+      #ageLayout { grid-template-columns:1fr; gap:12px; }
+      #ages {padding:12px;}
+      #ages summary small {display:none;}
+    }
   </style>
   <header>
     <div class="shell">
@@ -552,6 +581,26 @@
     </div>
   </header>
   <div class="shell">
+    <!-- @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002 -->
+    <div id="disturbance"></div>
+    <details class="panel" id="ages">
+      <summary>Ålderspyramid <small>Jämför hela befolkningen med Sverige</small></summary>
+      <div id="ageLayout">
+        <div>
+          <div class="row between"><b style="color:#226f68">Män</b><small>Ålder</small><b style="color:#416f80">Kvinnor</b></div>
+          <div id="bands"></div>
+          <div class="row between small" id="axis"></div>
+        </div>
+        <div>
+          <label for="ageDate" class="label">Tidpunkt i modellen</label><br/>
+          <select id="ageDate"></select>
+          <p id="ageSource" class="small" style="margin-top:12px"></p>
+          <div id="ageDetail"></div>
+          <p class="small">Välj en åldersgrupp i diagrammet. Staplarna visar andelen av alla invånare, oberoende av personsökningen.</p>
+          <p id="ageDiff" class="small" style="margin-top:10px"></p>
+        </div>
+      </div>
+    </details>
     <main>
       <aside class="panel">
         <div class="filters">
@@ -627,7 +676,7 @@
     const $ = (id) => document.getElementById(id);
     const last = shots.length - 1,
       ids = Object.keys(people).map(Number);
-    let frame = last,
+    let frame = cfg.shocks?.length ? 0 : last,
       selected = 0,
       filtered = [],
       timer,
@@ -913,6 +962,8 @@
       $("zone").disabled = exit;
       if (exit) $("zone").value = "";
       const params = new URLSearchParams({ tick: current(), id, page, random: Number(random) });
+      // @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+      if ($("ages").open) params.set("pyramid", "1");
       for (const key of inputs) params.set(key, $(key).value);
       $("list").setAttribute("aria-busy", "true");
       try {
@@ -980,6 +1031,11 @@
       $("population").textContent = fmt(stats.population ?? living.length);
       showList();
       showPerson();
+      // @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+      const now = cfg.start + t / cfg.ticks;
+      const active = (cfg.shocks || []).filter(s => s.start <= now && now < s.end);
+      $("disturbance").textContent = active.length ? "Pågående scenario · " + active.map(s=>s.name).join(" · ") : "";
+      if ($("ages").open) drawPyramid();
     }
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
     function pause() {
@@ -1060,7 +1116,8 @@
       select(filtered.includes(selected) ? selected : filtered[0] || 0);
     };
     $("begin").textContent = cfg.start;
-    $("end").textContent = year(current());
+    // @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+    $("end").textContent = year(shots[last].tick);
     $("time").max = last;
     $("description").textContent =
       `Syntetiskt scenario med ${cfg.population} personer vid start, ${cfg.ticks} steg per år och ${shots.length} sparade lägen. Årtalen i livshistoriken går till första sparade läget efter händelsen. Spela från slutet för att följa personen från start. Modellen är inte kalibrerad mot Sveriges befolkning.`;
@@ -1092,6 +1149,60 @@
     if (sqlite) {
       $("description").textContent += " Livslopp läser denna SQLite-fil lokalt. Namnen är syntetiska.";
       $("type").textContent += " · SQLite";
+    }
+    // @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+    const national = __PYRAMIDS__;
+    const pct = x => (100*x).toLocaleString("sv-SE",{maximumFractionDigits:2})+" %";
+    const bandLabel = b => b===20 ? "100+" : (5*b)+"–"+(5*b+4);
+    let highlighted = 6;
+    shots.forEach(({tick:t},i)=>{
+      const part = t % cfg.ticks;
+      const label = year(t) + (part ? " + "+part+"/"+cfg.ticks : " · årets början");
+      $("ageDate").add(new Option(label,i));
+    });
+    $("ageDate").onchange = () => jump(Number($("ageDate").value));
+    $("ages").ontoggle = () => { if ($("ages").open) draw(); };
+    if (cfg.shocks?.length) $("ages").open=true;
+
+    function drawPyramid() {
+      // @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+      const values = sqlite ? response?.pyramid : Array(42).fill(0);
+      if (!values) return;
+      if (!sqlite) for (const id of Object.keys(shots[frame].states)) {
+        values[2*Math.min(20,Math.floor(age(id)/5))+Number(people[id].female)]++;
+      }
+      const total = a => a.reduce((x,y)=>x+y,0);
+      const n = total(values), t = current(), y = year(t)-1;
+      const scb = national[y], base = scb ? total(scb.values) : 0;
+      const sim = values.map(v=>v/(n||1)), ref = scb?.values.map(v=>v/base);
+      const scale = Math.max(.04,Math.ceil(Math.max(...sim,...(ref||[]))*100/4)*.04);
+      $("ageDate").value = frame;
+      $("ageSource").innerHTML = "Modell · "+fmt(n)+" invånare<br>"+(scb ?
+        '<b style="color:#a34a20">┃ SCB</b> · 31 dec '+y+" · "+fmt(scb.total)+" invånare"+
+        (t%cfg.ticks ? "<br>Senaste årsskifte, inte samma tidpunkt." : "")+
+        (scb.residual ? "<br>Åldersgrupper minus publicerad total är "+fmt(scb.residual)+". Andelar bygger på åldersgrupperna." : "")
+        : "SCB saknas för detta årsskifte. Serien omfattar 1860–2025.");
+      $("axis").innerHTML = [pct(scale),pct(scale/2),"0",pct(scale/2),pct(scale)].map(x=>"<span>"+x+"</span>").join("");
+      const half = i => '<span class="half"><i style="width:'+100*sim[i]/scale+'%"></i>'+
+        (ref ? '<b style="left:'+100*ref[i]/scale+'%"></b>' : '')+'</span>';
+      $("bands").innerHTML = Array.from({length:21},(_,j)=>{
+        const b=20-j;
+        return '<button class="band" data-band="'+b+'" aria-pressed="'+(b===highlighted)+'">'+
+          half(b*2)+bandLabel(b)+half(b*2+1)+'</button>';
+      }).join("");
+      const detail = b => {
+        // @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+        highlighted=b;
+        for(const row of $("bands").children) row.setAttribute("aria-pressed",Number(row.dataset.band)===b);
+        const cells = (label,a,shares) => "<tr><td>"+label+"</td>"+[2*b,2*b+1].map(
+          i=>"<td>"+fmt(a[i])+"<br>"+pct(shares[i])+"</td>").join("")+"</tr>";
+        $("ageDetail").innerHTML = "<h3>"+bandLabel(b)+" år</h3><table><tr><th></th><th>Män</th><th>Kvinnor</th></tr>"+
+          cells("Modell",values,sim)+(ref ? cells("SCB",scb.values,ref) : "")+"</table>";
+      };
+      for(const row of $("bands").children) row.onclick=()=>detail(Number(row.dataset.band));
+      detail(highlighted);
+      $("ageDiff").textContent=ref && n ? "För att få samma ålders- och könsfördelning som i Sverige skulle "+
+        pct(total(sim.map((v,i)=>Math.abs(v-ref[i])))/2)+" av befolkningen behöva byta grupp." : "";
     }
     const residents = ids.filter((i) => state(i));
     selected =

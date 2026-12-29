@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Ålderspyramid och tidsbegränsade störningar](docs/chocker.md) Jämför med SCB 1860–2025. En syntetisk invandringsvåg, epidemi och ett krigsscenario har provats mot samma start utan störningar.
+
 [Kalibrering med fasta felgränser](docs/kalibrering.md) Tre av sju mått klarar provet 2025. Invandringen överskattas. Behåll de frysta resultaten och skilj störningar från individernas beslut.
 
 **[Sverige 2024 i Livslopp och beslutet om nästa barn](docs/sverigestart.md)** · Följ ett hushåll från årsskiftet, jämför med SCB och se hur paus, stopp och omprövning påverkar födelserna. [Kontinuerlig graviditetstid och 48 omkörningar](docs/handelseklocka.md).

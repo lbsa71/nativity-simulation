@@ -1,6 +1,8 @@
 {
   "version": 1,
   "rules": [
+    {"path":"examples/chocker.json","role":"config","trace":true},
+    {"path":"nativity/pyramid.csv","role":"config","trace":true},
     {"path":"docs/test48.csv","role":"config","trace":true},
     {"path":"docs/train48.csv","role":"config","trace":true},
     {"path":"docs/sverige-tva-ar.csv","role":"config","trace":true},

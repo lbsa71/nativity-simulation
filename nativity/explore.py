@@ -151,5 +151,10 @@ class Archive:
 
 def render(data: dict[str, Any], template: str) -> str:
     # @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
+    # @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002
+    if "__PYRAMIDS__" in template:
+        from .pyramid import references
+
+        template = template.replace("__PYRAMIDS__", json.dumps(references(), separators=(",", ":")))
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     return template.replace("__ARCHIVE__", payload.replace("<", "\\u003c"))

@@ -1,0 +1,17 @@
+{
+  "population": 10000,
+  "years": 5,
+  "start": 2024,
+  "ticks": 4,
+  "seed": 71,
+  "clock": "continuous",
+  "opening": "SE2024",
+  "family": {},
+  "stopping": {},
+  "shocks": [
+    {"name":"Invandringsvåg","start":2024.25,"end":2024.75,"immigrate":5},
+    {"name":"Epidemi","start":2025,"end":2025.5,"min_age":65,"die":2},
+    {"name":"Krigsscenario","start":2026,"end":2027,"emigrate":4,"attempt":0.55},
+    {"name":"Krigsscenario, överdödlighet","start":2026,"end":2027,"min_age":18,"max_age":50,"sex":"M","die":5}
+  ]
+}
