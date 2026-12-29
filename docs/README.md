@@ -13,6 +13,7 @@
 - [Vem behöver förklara sitt val? Svenska normer 1826–2026 och källornas gränser](normer.md)
 - [Stad, land, flytt och gemenskap utan barn](stad-och-land.md)
 - [Kört prov av digitalisering och barnafödande 2004–2025](stad-land-digitalisering.md)
+- [ESS i Sverige 2006/07 och 2018/19 – stad, land och synen på barnfrihet](ess-barnfrihet.md)
 - [Förlossningsrädsla, kejsarsnitt, smärtlindring och hemförlossning](forlossning.md)
 - [Litteratur och mätning för varje ruta och pil i kartan över vardagsvillkor](aterkopplingar-evidens.md)
 - [Återkopplingar i familjebeslut, hypoteser och motprov](aterkopplingar.md)

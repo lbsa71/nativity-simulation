@@ -12,7 +12,7 @@ Prioritera frågan om [vem som behöver motivera sitt val](normer.md) och följ 
 
 ### Flytt och sociala nätverk
 
-[Första provet 2004–2025](stad-land-digitalisering.md) visar minskade digitala skillnader och ett fruktsamhetsgap som först växte och sedan föll. Den svenska attitydjämförelsen i ESS återstår.
+[Första provet 2004–2025](stad-land-digitalisering.md) visar minskade digitala skillnader och ett fruktsamhetsgap som först växte och sedan föll. [Svenska ESS 2006/07 och 2018/19](ess-barnfrihet.md) visar ökat godkännande av frivillig barnfrihet i båda ortsgrupperna. Vi kan inte belägga minskat avstånd. Pröva en gemensam normförändring som jämförelsefall och skilj starkt godkännande från neutralitet. Exponering för barnfria nätverk återstår att mäta.
 
 [Stad, land och ett meningsfullt liv utan barn](stad-och-land.md) kopplar inrikes flytt till bostad, partner, vänner och normer. Pröva först ren omflyttning med oförändrade födslar i riket. Jämför sedan ändrade materiella villkor och ändrade sociala kontakter separat och i samspel. Följ var beslutet fattades och var barnet föddes.
 

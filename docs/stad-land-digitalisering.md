@@ -2,7 +2,7 @@
 
 [Kartan över flytt och gemenskap](stad-och-land.md) · [Frågor om normer](normer.md) · [Forskningsplan](forskningsplan.md)
 
-**Första körning med öppna data, 29 december 2026.** Skillnaden i daglig internetanvändning krympte kraftigt. Fruktsamheten gick ned i båda grupperna, men skillnaden krympte bara jämfört med den höga nivån i slutet av 2010-talet. Det ger svagt stöd för att barnafödandet skulle ha närmat sig i takt med digitaliseringen över hela perioden. Attitydledet behöver en egen mätning.
+**Första körning med öppna data, 29 december 2026.** Skillnaden i daglig internetanvändning krympte kraftigt. Fruktsamheten gick ned i båda grupperna, men skillnaden krympte bara jämfört med den höga nivån i slutet av 2010-talet. Det ger svagt stöd för att barnafödandet skulle ha närmat sig i takt med digitaliseringen över hela perioden. [Uppföljningen i ESS](ess-barnfrihet.md) visar ökat godkännande av frivillig barnfrihet i båda grupperna.
 
 ## Jämförelse av femårsmedel
 
@@ -21,9 +21,9 @@ Digitala gap och ålder anges som stad minus landsbygd. För fruktsamhet visas l
 
 ## Attityder till frivillig barnfrihet
 
-[European Social Survey, Timing of life](https://ess.sikt.no/en/theme/321b06ad-1b98-4b7d-93ad-ca8a24e8788a/da7af630-86e5-47ce-94d3-6ea3b169ed8e/) ställer frågan om att välja att aldrig få barn i omgång 3 (2006/07) och 9 (2018/19). [Publicerade jämförelser](https://onlinelibrary.wiley.com/doi/10.1111/padr.70077) beskriver bland annat utbildningsskillnader. De ger inte de svenska ortsgrupper vi behöver. Mikrodata saknades i denna körning. [ESS:s dataåtkomst](https://api.ess.sikt.no/docs) kräver inloggning.
+[Den svenska ESS-analysen med kod och osäkerhetsintervall](ess-barnfrihet.md) visar att godkännandet av att välja bort barn steg från 43,5 till 63,5 procent i storstad och från 44,3 till 59,7 procent på landsbygd mellan 2006/07 och 2018/19. Avståndet var litet redan vid första mätningen. Ingen säker minskning syns, heller inte efter standardisering för ålder, kön, utbildning och frågeversion.
 
-Jämför svenska svar på ANVCLD efter DOMICIL. Håll storstad respektive by och gård åtskilda från förort och mindre stad. Pröva alternativa grupper. Kontrollera kodriktning och könet på personen som frågan gäller i respektive omgång. Redovisa godkännande, neutralitet och avståndstagande, bortfall separat, antal svar och viktad osäkerhet. Jämför skillnaden i godkännande mellan orterna 2018 med motsvarande skillnad 2006, före och efter standardisering för ålder, kön och utbildning. Två mätningar kan pröva riktningen. De kan inte fastställa när en eventuell förändring inträdde eller om internet orsakade den.
+ESS bygger på självbeskriven bostadsort. Eurostat och SCB har andra geografiska avgränsningar. De tre serierna kan belysa samma hypotes men ger ingen individuell koppling mellan internetvanor, värderingar och födslar. Se även [publicerade jämförelser efter utbildning](https://onlinelibrary.wiley.com/doi/10.1111/padr.70077).
 
 ## Data och känslighet
 
