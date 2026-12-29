@@ -175,6 +175,10 @@ class World(Population):
             readiness -= 0.16 * local["S"] + 0.1 * local["X"]
         if p.female:
             readiness -= 0.2 * p.birth["U"] + 0.12 * p.birth["N"]
+        # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
+        gain = self.cfg.norm_next if p.parity else self.cfg.norm_first
+        threshold = self.norm[p.zone]["S" if p.parity else "F"]
+        readiness -= gain * (threshold - 0.5)
         return bounded(readiness)
 
     def decide(self, p: Person, q: Person) -> None:
@@ -195,6 +199,8 @@ class World(Population):
                     return
                 p.trying = q.trying = True
                 self.event(p, "attempts", partner=q.id, parity=p.parity, at=self.time + offset)
+                # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
+                self.events["later_attempts" if p.parity else "first_attempts"] += 1
         p.protected = q.protected = not p.trying
         route = "planned" if p.trying else "default"
         rate = self.cfg.rates["conceive" if p.trying else "default"]

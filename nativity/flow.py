@@ -21,6 +21,9 @@ FLOWS = (
     "immigrants",
     "emigrants",
     "attempts",
+    # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
+    "first_attempts",
+    "later_attempts",
     "planned_conceptions",
     "default_conceptions",
     "planned_born",
@@ -68,6 +71,8 @@ def observe(w: World) -> Record:
         pregnant=sum(bool(p.pregnancy) for p in w.people.values()),
         trying=sum(p.trying for p in women),
         place=w.place.copy(),
+        # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
+        norm=w.norm.copy(),
         signals=signals,
         **({k: 0 for k in FLOWS} | dict(w.events)),
     )

@@ -73,6 +73,9 @@ class Config:
     digital_end: float | None = None
     split_first: bool = True
     agreement: str = "both"
+    # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
+    norm_first: float = 0.0
+    norm_next: float = 0.0
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -103,6 +106,13 @@ class Config:
             {str(y): v for y, v in self.cohorts.items()}, set(map(str, self.cohorts)), 1e-9, 1e9
         )
         validate({"digital": self.digital}, {"digital"}, 0, 1)
+        # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
+        validate(
+            {"norm_first": self.norm_first, "norm_next": self.norm_next},
+            {"norm_first", "norm_next"},
+            0,
+            1,
+        )
         if self.digital_end is not None:
             validate({"digital_end": self.digital_end}, {"digital_end"}, 0, 1)
         if not isinstance(self.fixed, dict) or not isinstance(self.weights, dict):
@@ -185,6 +195,8 @@ class Population:
         self.time = float(cfg.start)
         self.net = Network(cfg.weights, cfg.fixed)
         self.place = {z: self.net.start("place") for z in ZONES}
+        # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
+        self.norm = {z: self.net.start("norm") for z in ZONES}
         self.people: dict[int, Person] = {}
         self.next_id = 1
         self.rng = Random(cfg.seed)
@@ -302,6 +314,11 @@ class Population:
             n = len(adults)
             couples = [p for p in adults if p.partner and p.female]
             parents = [p for p in adults if p.parity]
+            # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
+            # Composition includes those waiting, trying and expecting a first child.
+            self.norm[zone] = self.net.step(
+                "norm", self.norm[zone], {"A": 1 - len(parents) / n, "I": old["I"]}, self.dt
+            )
             nc = max(1, len(couples))
             urban = zone == "city"
             drives = {

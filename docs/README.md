@@ -10,6 +10,8 @@
 - [Spårbarhet för forskningsunderlag, partnerhypotes och svenska datakällor](forskningssparbarhet.md)
 - [Forskningsplan för Nativity](forskningsplan.md)
 - [Barnönskan, tio dimensioner och tre konkurrerande hypoteser](barnonskan.md)
+- [Svensk dagspress 1645–2026, språkbruk och förklaringsbörda](dagspress.md)
+- [Normer, försök och födda i 50 syntetiska körningar](normforsok.md)
 - [Vem behöver förklara sitt val? Svenska normer 1826–2026 och källornas gränser](normer.md)
 - [Stad, land, flytt och gemenskap utan barn](stad-och-land.md)
 - [Kört prov av digitalisering och barnafödande 2004–2025](stad-land-digitalisering.md)

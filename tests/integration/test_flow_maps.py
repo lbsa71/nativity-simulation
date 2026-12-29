@@ -12,6 +12,8 @@ class DiagramTests(unittest.TestCase):
             ("wish", "barnonskan"),
             ("place", "aterkopplingar"),
             ("birth", "forlossning"),
+            # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
+            ("norm", "normer"),
         ):
             text = (Path(__file__).parents[2] / "docs" / f"{file}.md").read_text(encoding="utf-8")
             chart = text.split("```mermaid")[1].split("```")[0]

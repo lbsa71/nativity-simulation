@@ -1,5 +1,51 @@
 # Vem behöver förklara sitt val?
 
+[Svensk dagspress från 1645, belägg och motexempel](dagspress.md) · [Körda normförsök](normforsok.md) · [ESS i Sverige](ess-barnfrihet.md)
+
+## En möjlig förändring i fem steg
+
+1. **Barnlös.** Andra kan förutsätta att något saknas och erbjuda sympati. Ordet kan också vara en sakuppgift i en arvsnotis.
+2. **Frivilligt barnlös.** Tillägget kan föregripa frågor eller markera självbestämmande. För att koda en ursäkt behöver vi se hur personen faktiskt bemöts.
+3. **Barnfri.** Ett eget namn på ett möjligt liv. Neutralt bemötande och ett starkt försvar för valet kan finnas samtidigt.
+4. **Barnfrihet.** Tid, rörelsefrihet och gemenskap kan få ett positivt värde. Frihet från ett åtagande säger inget entydigt om kärlek till barn.
+5. **Föräldraskapet kräver skäl.** Om det blivit ett uttalat val kan omgivningen fråga vad som motiverar det. Pröva separat första barnet, tidpunkten och ytterligare barn.
+
+Stegen är tänkbara sätt att tala. De kan överlappa, gå tillbaka och skilja sig mellan grupper. Uttrycket ”ofrivillig barnfrihet” är vår ironiska prövning av vad som tas för givet. Det kan också fånga en verklig konflikt mellan vad någon önskar och vad som blev möjligt. Respektera personens egen beskrivning. Oförverkligad önskan, ambivalens, ofrivilligt föräldraskap och efterhandsvärdering är olika saker.
+
+## Återkopplingar i modellen
+
+Varje pil i diagrammet kan brytas eller vändas med vikter i [flödet](flodesmodell.md). Plus betyder att högre värde i källan höjer målet. Minus innebär motsatt riktning. Inget årtal aktiverar en ny norm.
+
+```mermaid
+flowchart TD
+    A[Vuxna utan barn i närmiljön] -->|+| B[Synliga exempel på goda liv utan barn]
+    B -->|+| C[Acceptans för att avstå]
+    C -->|+| D[Positivt språk och gemensam identitet]
+    D -->|+| B
+    D -->|+| R[Social belöning för barnfrihet]
+    R -->|+| E[Barnfrihet som attraktivt livsmål]
+    E -->|+| F[Tröskel för första barnet]
+    C -->|−| L[Krav att försvara att man inte har barn]
+    L -->|−| F
+    A -->|+| G[Umgänge utan barn]
+    G -->|+| H[Upplevd alternativkostnad]
+    H -->|+| F
+    H -->|+| S[Tröskel för fler barn]
+    I[Föräldraideal] -->|+| H
+    I -->|+| J[Krav att motivera föräldraskap]
+    D -->|+| J
+    J -->|+| K[Upplevt behov av skäl att försöka]
+    K -->|+| F
+    K -->|+| S
+    P[Social belöning för föräldraskap] -->|−| F
+    P -->|−| S
+    T[Press att ge barn syskon] -->|−| S
+```
+
+**Så sluts kretsen.** En högre F kan sänka båda parters beredskap, senarelägga försöket och fördröja första födseln. Då kan fler vuxna vara utan barn vid nästa lokala mätning A. Det påverkar vilka liv man ser och vilka aktiviteter som ordnas. En födsel utan föregående försök kan bryta kedjan. Ett syskon ändrar inte i sig antalet föräldrar när båda redan har barn. Familjestorleken påverkar däremot resurser och standarder i den tidigare ortsmodellen, vars signal I går in i normkartan.
+
+**Motprov.** Vissa vuxna utan barn längtar efter barn. Bryt A→B om andelen säger lite om synliga förebilder. Bryt D→J om ett öppnare språk minskar pressen på båda grupperna. Låt båda valen ge hög social belöning samtidigt. Pröva om krav på omsorg gäller en viss familjs ekonomi eller faktiskt gäller vem som helst som överväger barn. Jämför samma antal barn före och efter en flytt. Håll isär språk i pressen och den enskildes erfarenhet.
+
 > Har Sverige mellan 1826 och 2026 gått från ”Varför vill du inte ha barn?” till ”Varför vill du ha barn?”
 
 Detta är vår hypotes, formulerad i nutida språk. Frågorna är inga belagda citat från 1826. [Barnönskan, särskilt D5 och D7](barnonskan.md) · [Föräldraideal och omgivning](aterkopplingar-evidens.md) · [Historisk spårbarhet](forskningssparbarhet.md)
@@ -25,7 +71,7 @@ En minskning i 1 behöver inte följas av en ökning i 3. Båda valen kan bli me
 | Svenska intervjuer publicerade 2011 och 2013 | [Peterson](https://sociologiskforskning.se/sf/en/article/view/18430) fann att alla 21 intervjuade barnfria kvinnor mött påtryckningar att följa en föräldranorm. [124 unga vuxna](https://journals.sagepub.com/doi/10.1177/0743558413502537) såg ofta barn som givna senare, efter etablering. | Motprov mot en redan fullbordad vändning. Urvalen är kvalitativa och kan inte användas som befolkningsandelar. |
 | 2020–2021 och senare analyser | [Svenska barnfria intervjupersoner](https://www.sciencedirect.com/science/article/pii/S187757562200115X) beskrev större öppenhet bland yngre. [Svenska GGS](https://onlinelibrary.wiley.com/doi/10.1111/jomf.70118) visar att starka föräldraideal kan samexistera med starkare avsikter. [Miljöstudien](https://link.springer.com/article/10.1007/s11111-025-00503-9) dokumenterar moraliska överväganden kring att få barn. | Olika urval och frågor. Att själv överväga konsekvenser för klimat och barn innebär inte att omgivningen kräver en förklaring. |
 
-**Bedömning 29 december 2026.** Svenska resultat stödjer att frivillig barnfrihet blivit mer accepterad i vissa grupper. Att den som vill ha barn i stället måste försvara sig oftare än den som avstår är en öppen fråga. Ingen jämförbar tvåhundraårig serie identifierad. Riktad sökning efter barnfrihet, barnbegränsning, pronatalism, voluntary childlessness, childbearing norms och ESS. Ingen arkivserie har ännu kodats.
+**Bedömning 29 december 2026.** Svenska resultat stödjer att frivillig barnfrihet blivit mer accepterad i vissa grupper. Att den som vill ha barn i stället måste försvara sig oftare än den som avstår är en öppen fråga. Ingen jämförbar tvåhundraårig serie identifierad. Riktad sökning efter barnfrihet, barnbegränsning, pronatalism, voluntary childlessness, childbearing norms och ESS. En [första genomgång av dagspress](dagspress.md) visar belägg åt båda håll, med stora luckor.
 
 ## Möjliga länkar till besluten
 
@@ -44,4 +90,4 @@ Beräkna i varje jämförbar grupp andelen som kräver skäl för att **försök
 
 **Bakåt.** Börja med [KB:s Svenska tidningar](https://tidningar.kb.se/om-tjansten/om-innehallet-i-svenska-tidningar) och [Isofs frågelistor från 1910-talet](https://www.isof.se/folkminnen/insamling-och-dokumentation/fragelistor/forteckning-fragelistor). Sök också på historiska uttryck som barnbegränsning, barnrik, barnlös, avkomma, äktenskap och försörjningsplikt. Jämför samma genrer, orter och målgrupper. Koda vems val som ifrågasätts, familjestorlek, civilstånd, uppmaning, skam, plikt, neutralitet och samtid kontra senare minne. Dubbelkoda ett urval oberoende. Kontrollera feltolkad text mot sidbild samt variation i digitaliserad täckning. Redovisa andel bland relevanta texter och antal belägg. Tystnad ger okänt värde. Pressens språk kan pröva offentlig diskurs, med en egen serie skild från enkäter.
 
-**I simuleringen.** Jämför lägre tryck att få barn, högre krav för att börja försöka, båda och ingetdera. Behåll likadana materiella villkor och samma tidigare längtan. Låt social press först påverka beslutet direkt. Pröva separat om den även föregår förändrad längtan eller motvilja. En förklarad nedgång i födslar räcker inte som belägg för en normförändring. Inga historiska nivåer eller trendbrott är förvalda.
+**I simuleringen.** [Första provet](normforsok.md) jämför lägre tryck att få barn, högre krav för att börja försöka, båda och ingetdera. Behåll likadana materiella villkor och samma tidigare längtan. Låt social press först påverka beslutet direkt. Pröva separat om den även föregår förändrad längtan eller motvilja. En förklarad nedgång i födslar räcker inte som belägg för en normförändring. Inga historiska nivåer eller trendbrott är förvalda.

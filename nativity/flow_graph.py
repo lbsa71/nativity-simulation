@@ -1,10 +1,29 @@
-"""Executable counterparts of the three diagrams. Values are synthetic signals in [0, 1]."""
+"""Executable research diagrams. Values are synthetic signals in [0, 1]."""
 
 from collections.abc import Mapping
 from math import expm1, isfinite
 
 # @spec SPEC-038#REQ-001 @adr ADR-015#DEC-001
 NAMES = {
+    # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
+    "norm": {
+        "A": "local exposure to adults without children",
+        "B": "visible examples of fulfilling lives without children",
+        "C": "acceptance of remaining childfree",
+        "D": "affirmative language and shared identity",
+        "E": "appeal of choosing a childfree life",
+        "F": "social threshold for a first child",
+        "G": "activities without children",
+        "H": "perceived opportunity cost of parenting",
+        "I": "parenting expectations",
+        "J": "pressure to justify having children",
+        "K": "perceived need for reasons to try",
+        "L": "pressure to justify having no children",
+        "P": "social reward for parenthood",
+        "R": "social reward for remaining childfree",
+        "S": "social threshold for another child",
+        "T": "pressure to give a child a sibling",
+    },
     "place": {
         "P": "active seekers",
         "O": "perceived alternatives",
@@ -66,6 +85,31 @@ NAMES = {
 # Relative changes per unit above the neutral 0.5. Zero severs an edge.
 # @spec SPEC-038#REQ-001 @adr ADR-015#DEC-001
 LINKS = {
+    # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
+    "norm": {
+        "A>B": 0.6,
+        "B>C": 0.6,
+        "C>D": 0.5,
+        "D>B": 0.3,
+        "D>R": 0.5,
+        "R>E": 0.6,
+        "E>F": 0.5,
+        "C>L": -0.5,
+        "L>F": -0.4,
+        "A>G": 0.6,
+        "G>H": 0.5,
+        "H>F": 0.4,
+        "H>S": 0.4,
+        "I>H": 0.4,
+        "I>J": 0.4,
+        "D>J": 0.3,
+        "J>K": 0.6,
+        "K>F": 0.5,
+        "K>S": 0.5,
+        "P>F": -0.4,
+        "P>S": -0.4,
+        "T>S": -0.4,
+    },
     "place": {
         "P>O": 0.6,
         "O>Q": 0.5,

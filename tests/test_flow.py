@@ -247,9 +247,81 @@ class FlowTests(unittest.TestCase):
             w.tick()
         self.assertEqual(w.events["default_born"], 1)
 
+    def test_norm_exposure_lags_birth_and_stays_local(self) -> None:
+        # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
+        w = self.couple()
+        w.tick()
+        first = w.norm["city"]
+        self.assertGreater(first["A"], 0.5)
+        self.assertEqual(first["B"], 0.5)
+        self.assertEqual(w.norm["rural"], Network().start("norm"))
+        for _ in range(8):
+            w.tick()
+        self.assertEqual(w.events["first"], 1)
+        before = w.norm["city"]
+        self.assertGreater(before["B"], 0.5)
+        w.tick()
+        self.assertLess(w.norm["city"]["A"], before["A"])
+
+    def test_norm_pressures_and_rewards_are_independent(self) -> None:
+        # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
+        def signal(source: str, dest: str, level: float = 1.0) -> float:
+            net = Network(fixed={"norm." + source: level})
+            state = net.start("norm")
+            for _ in range(12):
+                state = net.step("norm", state, {}, 1)
+            return state[dest]
+
+        self.assertLess(signal("L", "F"), 0.5)
+        self.assertEqual(signal("L", "S"), 0.5)
+        self.assertLess(signal("T", "S"), 0.5)
+        self.assertEqual(signal("T", "F"), 0.5)
+        self.assertGreater(signal("J", "S"), 0.5)
+        self.assertGreater(signal("J", "F"), 0.5)
+        self.assertGreater(signal("R", "F"), 0.5)
+        self.assertLess(signal("P", "F"), 0.5)
+        self.assertEqual(signal("L", "J", 0), 0.5)
+        self.assertGreater(signal("D", "F"), 0.5)
+
+    def test_thresholds_are_opt_in_by_own_parity(self) -> None:
+        # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
+        w = self.couple()
+        p = w.people[2]
+        wish = p.wish.copy()
+        base = w.readiness(p)
+        w.norm[p.zone].update(F=1.0, S=0.0)
+        self.assertEqual(w.readiness(p), base)
+        w.cfg.norm_first = 0.2
+        self.assertAlmostEqual(w.readiness(p), base - 0.1)
+        p.parity = 1
+        next_base = w.readiness(p)
+        w.cfg.norm_first = 0.0
+        self.assertEqual(w.readiness(p), next_base)
+        w.cfg.norm_next = 0.2
+        self.assertAlmostEqual(w.readiness(p), next_base + 0.1)
+        self.assertEqual(p.wish, wish)
+        for raw in ('{"norm_first":true}', '{"norm_next":-1}', '{"norm_first":1.1}'):
+            with self.assertRaises(ValueError):
+                Config.parse(raw)
+
+    def test_neutral_norm_replay_and_reporting(self) -> None:
+        # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
+        cfg = Config(population=60, years=4, ticks=4)
+        base = run(cfg)
+        self.assertEqual((base["totals"]["attempts"], base["totals"]["born"]), (19, 8))
+        cfg.fixed = {"norm.F": 1.0, "norm.S": 1.0}
+        self.assertEqual(run(cfg)["totals"], base["totals"])
+        cfg.norm_first = 1.0
+        report = run(cfg)
+        self.assertLess(report["totals"]["attempts"], 19)
+        self.assertEqual(report["ticks"][0]["norm"]["city"]["F"], 1.0)
+        for row in base["ticks"]:
+            self.assertEqual(row["attempts"], row["first_attempts"] + row["later_attempts"])
+
     def test_links_are_live_and_isolated(self) -> None:
         # @spec SPEC-038#REQ-001 @adr ADR-015#DEC-001
-        self.assertEqual((sum(map(len, NAMES.values())), len(EDGES)), (50, 69))
+        # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
+        self.assertEqual((sum(map(len, NAMES.values())), len(EDGES)), (66, 91))
         for link, weight in EDGES.items():
             group, arrow = link.split(".")
             source, dest = arrow.split(">")

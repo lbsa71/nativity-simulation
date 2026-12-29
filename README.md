@@ -1,6 +1,6 @@
 # nativity-simulation
 
-**[Kör individmodellen med 50 rutor och 69 pilar](docs/flodesmodell.md)** · Välj befolkning, födelsekohorter och tidssteg. Syntetiskt forskningsförsök.
+**[Kör individmodellen med 66 rutor och 91 pilar](docs/flodesmodell.md)** · Välj befolkning, födelsekohorter och tidssteg. Syntetiskt forskningsförsök.
 
 ```powershell
 python -m nativity.flow --population 1000 --cohorts 1992:1,1996:2,2000:1 --years 10 --ticks 12 --output outputs/bas.json
