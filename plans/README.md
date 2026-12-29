@@ -31,6 +31,7 @@
 - [PLAN-061 Separate parity transitions and restart controls](PLAN-061.md)
 - [PLAN-062 Measure time to the next child](PLAN-062.md)
 - [PLAN-063 Swedish first births held fixed](PLAN-063.md)
+- [PLAN-064 Swedish age, parity and recency at start](PLAN-064.md)
 <!-- /specks:index -->
 
 Design every plan and task to maximize safe subagent parallelism. Keep small plans simple. For large efforts, the supervisor groups independent lanes under an Epic. Use one scoped plan per milestone. Set Lane and Milestone together. State the outcome, file ownership, test inputs and acceptance evidence. Agree on interfaces first. List only real prerequisites in Requires as comma-separated SPEC-NNN#REQ-NNN IDs. Each must pass review before dispatch. Plans sharing a spec take turns. Explain any task ordering.

@@ -1,6 +1,8 @@
 # nativity-simulation
 
-[Hur mycket av syskonvågen återstår när första barnet är givet?](docs/forstfodda.md) Med svenska förstfödslar per år och ålder minskar modellens syskonökning från 25 209 till 5 935. I treårsmedel blir förändringen −609 mot Sveriges −9 646. Pröva nu startfamiljernas historik och övergången till tredje barnet.
+[Vad ändras när vi känner till mammornas tidigare barn?](docs/starthistorik.md) HFD ger en bättre startfördelning. År 2024 har modellen ändå 32 % för få kvinnoår med två barn. För många tredjebarn per kvinnoår döljer felet i totalen. Nästa prov bör följa ettbarnsmödrar från första födseln till nästa försök.
+
+[Hur mycket av syskonvågen återstår när första barnet är givet?](docs/forstfodda.md) Med svenska förstfödslar per år och ålder minskar modellens syskonökning från 25 209 till 5 935. I treårsmedel blir förändringen −609 mot Sveriges −9 646. Startfamiljerna följs upp i SPEC-064.
 
 [Tid från föregående barn till nästa försök och födsel](docs/syskonintervall.md) Separata väntetider minskar nivåfelet men syskonvågen finns kvar. Pröva nu hur många syskon som föds om antalet första barn hålls till den svenska års- och åldersfördelningen.
 

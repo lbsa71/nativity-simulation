@@ -1,6 +1,11 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/contrasts64.csv","role":"config","trace":true},
+    {"path":"docs/paths64.csv","role":"config","trace":true},
+    {"path":"docs/rates64.csv","role":"config","trace":true},
+    {"path":"docs/start64.csv","role":"config","trace":true},
+    {"path":"docs/audit64.csv","role":"config","trace":true},
     {"path":"docs/locked63.csv","role":"config","trace":true},
     {"path":"docs/residual63.csv","role":"config","trace":true},
     {"path":"docs/first63.csv","role":"config","trace":true},

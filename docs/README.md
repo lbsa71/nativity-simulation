@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Vad ändras när vi känner till mammornas tidigare barn?](starthistorik.md)
+
 - [Hur mycket av syskonvågen återstår när första barnet är givet?](forstfodda.md)
 
 - [Tid från föregående barn till nästa försök och födsel](syskonintervall.md)

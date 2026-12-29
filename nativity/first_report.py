@@ -141,7 +141,15 @@ def prepare(rows: list[Row], data: Data, years: range) -> Sample:
 
 
 def estimate(
-    arm: str, data: Data, sample: Sample, source: Targets, omit: int | None, support: list[Row]
+    arm: str,
+    data: Data,
+    sample: Sample,
+    source: Targets,
+    omit: int | None,
+    support: list[Row],
+    # @spec SPEC-064#REQ-002 @adr ADR-038#DEC-002
+    *,
+    modes: tuple[str, ...] = MODES,
 ) -> Paths:
     # @spec SPEC-063#REQ-001 @adr ADR-037#DEC-001
     start = ARMS[arm][0]
@@ -164,9 +172,9 @@ def estimate(
                 support.append(
                     dict(arm=arm, year=y, age=a, first=n, donor_age=used, donors=group[used]["n"])
                 )
-    paths: Paths = {mode: {} for mode in MODES}
+    paths: Paths = {mode: {} for mode in modes}
     for y in years:
-        for mode in MODES:
+        for mode in modes:
             src = "live" if mode == "live" else "free"
             raw = [data[src, s, y] for s in seeds]
             entry = {k: scale * sum(int(r["entry_" + k]) for r in raw) for k in ORDERS[1:]}

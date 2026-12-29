@@ -1,5 +1,7 @@
 # Hur mycket av syskonvågen återstår när första barnet är givet?
 
+[Uppföljning med svenska registerfördelningar och rekonstruerade födelseintervall](starthistorik.md)
+
 **Ungefär en fjärdedel av den simulerade ökningen återstår mellan 2016 och 2024. Med treårsmedel försvinner den.** I grundmodellen minskar ökningen från 25 209 till 5 935 när de första barnen följer Sveriges faktiska antal per år och mammans ålder. Minskningen av själva modellvågen är tydlig. Den kvarvarande förändringen är osäker i tecken.
 
 **Modellen återger fortfarande inte Sveriges nedgång.** I Sverige föddes 11 886 färre kända syskon. Avståndet mellan modellens och Sveriges förändring minskar från 37 095 till 17 821, alltså med 52 procent. Detta handlar om ett fel i vår modell. Det är ingen uppskattning av hur stor andel av den svenska nedgången som orsakats av färre första barn.

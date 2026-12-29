@@ -2,6 +2,7 @@
 
 import csv
 from collections import defaultdict
+from collections.abc import Callable
 from math import ceil, exp, log1p
 from pathlib import Path
 from random import Random
@@ -205,7 +206,7 @@ def attempts(w: Population, rows: list[Row]) -> None:
                     a.reviewed = a.parity
 
 
-def seed(w: Population) -> None:
+def seed(w: Population, rebuild: Callable[[Population], None] | None = None) -> None:
     # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
     rng = Random(f"{w.cfg.seed}/{w.cfg.opening}")
     # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
@@ -240,9 +241,20 @@ def seed(w: Population) -> None:
     pairs = partners(w, groups, rng)
     singles = groups["single_kids", True] + groups["single_kids", False]
     link_children(w, singles, pairs, sorted(minors, key=lambda x: x[0].born), rng, margins)
+    # @spec SPEC-064#REQ-001 @adr ADR-038#DEC-001
+    draws = []
     for person, row in zip(w.people.values(), rows, strict=True):
         prior_children(person, row["older_mean"], w.time, rng)
+        if rebuild and person.female and 18 <= w.time - person.born < 50:
+            draws.append((person, row["birth_rate"], rng.getstate()))
         pending(w, person, row["birth_rate"], rng)
+    if rebuild:
+        # Keep the original pregnancy draws but reevaluate temporal eligibility.
+        rebuild(w)
+        for person, rate, state in draws:
+            person.pregnancy = None
+            rng.setstate(state)
+            pending(w, person, rate, rng)
     attempts(w, rows)
     # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
     if variant in ("high", "low", "poor", "rich"):

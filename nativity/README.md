@@ -1,5 +1,7 @@
 # Simulation code
 
+[Swedish opening histories](../docs/starthistorik.md) use maternal_hfd.py for the local sampling bank, maternal_opening.py for age-specific parity and family links, maternal_panel.py for the diagnostic replay and maternal_report.py for comparisons against frozen first-birth controls and HFD exposures.
+
 [Swedish first-birth controls](../docs/forstfodda.md) use first_lock.py for maternal histories and external deliveries, first_panel.py for paired runs and first_report.py for exact cohort sizes and uncertainty. Only the diagnostic runner replaces first deliveries. The standard individual simulator retains free first births.
 
 [Time to next child](../docs/syskonintervall.md) uses `sibling_wait_months` for minimum time to new planned couple attempts after a live birth. Configure `second`, `third` and `fourth_plus` independently in continuous mode. Each defaults to six months. See spacing.py for the clock and cohort tracking, spacing_panel.py for scenarios and spacing_report.py for comparisons.

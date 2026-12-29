@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from pathlib import Path
@@ -20,7 +21,9 @@ ARMS = PREVIOUS | {"restart_reference": (2020, False, (6.0, 6.0, 6.0))}
 COLUMNS = [f"{k}_{y}" for y in YEARS for k in ORDERS[1:]]
 
 
-def run(job: tuple[int, str, str]) -> tuple[list[Row], list[Row]]:
+def run(
+    job: tuple[int, str, str], *, factory: Callable[[Config], TracedWorld] | None = None
+) -> tuple[list[Row], list[Row]]:
     # @spec SPEC-063#REQ-002 @adr ADR-037#DEC-002
     seed, arm, mode = job
     start, fitted, months = ARMS[arm]
@@ -29,10 +32,15 @@ def run(job: tuple[int, str, str]) -> tuple[list[Row], list[Row]]:
 
     def create(cfg: Config) -> TracedWorld:
         # @spec SPEC-063#REQ-001 @adr ADR-037#DEC-001
+        # @spec SPEC-064#REQ-002 @adr ADR-038#DEC-002
         w = (
-            LiveWorld(cfg, targets(), SIZE / OPENINGS[start])
-            if mode == "live"
-            else TracedWorld(cfg)
+            factory(cfg)
+            if factory
+            else (
+                LiveWorld(cfg, targets(), SIZE / OPENINGS[start])
+                if mode == "live"
+                else TracedWorld(cfg)
+            )
         )
         worlds.append(w)
         return w
