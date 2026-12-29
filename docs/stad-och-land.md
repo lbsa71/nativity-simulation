@@ -1,5 +1,7 @@
 # Stad, land och ett meningsfullt liv utan barn
 
+[Körd svensk jämförelse 2004–2025 av digitalisering, fruktsamhet och ålder vid första barnet](stad-land-digitalisering.md)
+
 [Normer](normer.md) · [Barnönskan D2, D3 och D5](barnonskan.md) · [Bostad, tid och nätverk](aterkopplingar-evidens.md) · [Forskningsplan](forskningsplan.md)
 
 **Fråga.** Gör en större krets av människor inom räckhåll det lättare att möta andra som trivs utan barn, bilda varaktiga vänskaper eller hitta en partner med samma livsplan? Kan det påverka vilka liv man själv uppfattar som fullvärdiga, även vid oförändrad ekonomi?

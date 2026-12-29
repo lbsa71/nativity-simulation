@@ -10,6 +10,7 @@
 - [Barnönskan, tio dimensioner och tre konkurrerande hypoteser](barnonskan.md)
 - [Vem behöver förklara sitt val? Svenska normer 1826–2026 och källornas gränser](normer.md)
 - [Stad, land, flytt och gemenskap utan barn](stad-och-land.md)
+- [Kört prov av digitalisering och barnafödande 2004–2025](stad-land-digitalisering.md)
 - [Förlossningsrädsla, kejsarsnitt, smärtlindring och hemförlossning](forlossning.md)
 - [Litteratur och mätning för varje ruta och pil i kartan över vardagsvillkor](aterkopplingar-evidens.md)
 - [Återkopplingar i familjebeslut, hypoteser och motprov](aterkopplingar.md)
