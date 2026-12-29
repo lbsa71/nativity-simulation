@@ -50,6 +50,9 @@
 - [SPEC-047 Next child decisions](SPEC-047.md)
 - [SPEC-048 Bounded Swedish calibration](SPEC-048.md)
 - [SPEC-049 External events and population pyramids](SPEC-049.md)
+- [SPEC-050 Historical household calibration](SPEC-050.md)
+- [SPEC-051 Long national backtests](SPEC-051.md)
+- [SPEC-052 Female exposure benchmark](SPEC-052.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.

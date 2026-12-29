@@ -119,6 +119,8 @@ class Config:
     attempt_scale: float = 1.0
     # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
     shocks: list[Shock] = field(default_factory=list)
+    # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+    migration: str = "free"
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -158,13 +160,25 @@ class Config:
         validate({"attempt_scale": self.attempt_scale}, {"attempt_scale"}, 0, 2)
         if not self.opening and (self.opening_shift or self.attempt_scale != 1):
             raise ValueError("opening adjustments require a Swedish start")
+        # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+        if (
+            self.migration not in ("given", "free", "pooled")
+            or self.migration != "free"
+            and (
+                self.opening != "SE2012"
+                or self.start + self.years > 2024
+                or any("immigrate" in shock or "emigrate" in shock for shock in self.shocks)
+            )
+        ):
+            raise ValueError(
+                "given migration requires SE2012 through 2023 without migration shocks"
+            )
         if self.opening is not None and (
-            self.opening != "SE2024"
-            or self.start != 2024
+            (self.opening, self.start) not in (("SE2012", 2012), ("SE2024", 2024))
             or self.family is None
             or self.cohorts != {1992: 1, 1996: 2, 2000: 1}
         ):
-            raise ValueError("SE2024 requires start 2024, family settings and no cohort override")
+            raise ValueError("Swedish start requires matching year, family and no cohort override")
         if not self.cohorts or any(
             type(y) is not int or not 0 <= self.start - y <= 110 for y in self.cohorts
         ):
@@ -305,6 +319,9 @@ class Population:
         self.next_id = 1
         self.rng = Random(cfg.seed)
         self.rates = {k: tick_probability(cfg.rates[k], cfg.ticks) for k in ANNUAL}
+        # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+        if cfg.migration != "free":
+            self.rates["immigrate"] = self.rates["emigrate"] = 0.0
         self.events: Counter[str] = Counter()
         self.regional = {z: Counter[str]() for z in ZONES}
         self.log: list[dict[str, object]] = []

@@ -69,6 +69,11 @@ class World(Population):
                     self.resolve(p, p.pregnancy)
         for _ in range(incoming):
             self.event(self.create(self.time - self.rng.randrange(18, 46)), "immigrants")
+        # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+        if self.cfg.migration != "free":
+            from .migration import apply
+
+            apply(self)
 
     def outcomes(self) -> None:
         """Process pregnancy completions and reopen any remaining exposure in this interval."""

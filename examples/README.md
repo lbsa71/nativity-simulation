@@ -1,5 +1,7 @@
 # Körbara scenarier
 
+[historik.json](historik.json) ger 5 000 personer i Sverige 2012–2023. Välj given, pooled eller free i migration. [Villkor, körkommandon och prov](../docs/historisk-kalibrering.md).
+
 [chocker.json](chocker.json) kombinerar tillfälliga förändringar i migration, dödlighet och försök. [Se körning och ålderspyramid](../docs/chocker.md).
 
 [sverige.json](sverige.json) startar 10 000 personer i alla åldrar vid ingången av 2024. SCB:s åldersfördelning ersätter egna födelsekohorter. Scenariot använder kvartalssteg, kontinuerlig graviditetstid och individuella beslut om nästa barn. [Körning och jämförelser](../docs/sverigestart.md).

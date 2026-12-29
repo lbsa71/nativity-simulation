@@ -1,0 +1,19 @@
+{
+  "population": 5000,
+  "years": 12,
+  "start": 2012,
+  "ticks": 4,
+  "seed": 401,
+  "clock": "continuous",
+  "opening": "SE2012",
+  "opening_shift": 1,
+  "family": {},
+  "stopping": {},
+  "migration": "given",
+  "rates": {
+    "die": 0.0020531413565960275,
+    "immigrate": 0.012492789994069105,
+    "emigrate": 0.005452087635473757,
+    "attempt": 0.78
+  }
+}

@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Historisk kalibrering och given migration](historisk-kalibrering.md)
+
 - [Ålderspyramid och tidsbegränsade störningar](chocker.md)
 
 - [Kalibrering med fasta felgränser](kalibrering.md)

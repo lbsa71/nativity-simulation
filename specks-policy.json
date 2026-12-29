@@ -1,6 +1,15 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/exposure.csv","role":"config","trace":true},
+    {"path":"docs/backtest.csv","role":"config","trace":true},
+    {"path":"nativity/annual.csv","role":"config","trace":true},
+    {"path":"docs/train50.csv","role":"config","trace":true},
+    {"path":"docs/test50.csv","role":"config","trace":true},
+    {"path":"docs/pool50.csv","role":"config","trace":true},
+    {"path":"nativity/migration.csv","role":"config","trace":true},
+    {"path":"nativity/se2012.csv","role":"config","trace":true},
+    {"path":"examples/historik.json","role":"config","trace":true},
     {"path":"examples/chocker.json","role":"config","trace":true},
     {"path":"nativity/pyramid.csv","role":"config","trace":true},
     {"path":"docs/test48.csv","role":"config","trace":true},

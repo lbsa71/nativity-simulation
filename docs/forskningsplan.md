@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[Historisk kalibrering och given migration](historisk-kalibrering.md) Riksserier från 1749, egna kontrollperioder och individprov från 2012. Födda och döda underkänns i båda moderna kontrollperioderna. Pröva nu första barn och syskon mot separata riskgrupper och håll migrationen given i det historiska huvudprovet.
+
 [Ålderspyramid och tidsbegränsade störningar](chocker.md) Jämför med SCB 1860–2025. En syntetisk invandringsvåg, epidemi och ett krigsscenario har provats mot samma start utan störningar.
 
 [Kalibrering med fasta felgränser](kalibrering.md) Tre av sju mått klarar provet 2025. Invandringen överskattas. Behåll de frysta resultaten och skilj störningar från individernas beslut.

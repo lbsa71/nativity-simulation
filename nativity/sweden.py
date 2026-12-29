@@ -13,9 +13,10 @@ type Row = dict[str, float]
 ROLES = ("spouse", "spouse_kids", "cohab", "cohab_kids", "single_kids")
 
 
-def load() -> list[Row]:
+def load(start: int = 2024) -> list[Row]:
     # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
-    with Path(__file__).with_name("se2024.csv").open(encoding="utf-8") as stream:
+    # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+    with Path(__file__).with_name(f"se{start}.csv").open(encoding="utf-8") as stream:
         return [{k: float(v) for k, v in row.items()} for row in csv.DictReader(stream)]
 
 
@@ -206,8 +207,9 @@ def attempts(w: Population, rows: list[Row]) -> None:
 
 def seed(w: Population) -> None:
     # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
-    rng = Random(f"{w.cfg.seed}/SE2024")
-    margins = load()
+    rng = Random(f"{w.cfg.seed}/{w.cfg.opening}")
+    # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+    margins = load(w.cfg.start)
     # @spec SPEC-048#REQ-001 @adr ADR-022#DEC-001
     if w.cfg.opening_shift:
         rates = {(r["sex"], r["age"]): r["birth_rate"] for r in margins}

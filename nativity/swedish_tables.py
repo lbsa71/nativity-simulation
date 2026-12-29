@@ -35,12 +35,14 @@ def prepare(
     stocks: list[dict[str, Any]],
     births: list[dict[str, Any]],
     sizes: list[dict[str, Any]],
+    year_end: int = 2023,
 ) -> None:
     # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
+    # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
     groups: dict[tuple[int, int], Counter[str]] = {}
     for row in homes:
         h, role, sex, age, year = row["key"]
-        assert year == "2023"
+        assert year == str(year_end)
         g = groups.setdefault((int(sex), int(age.rstrip("+"))), Counter())
         n = int(row["values"][0])
         g["population"] += n
@@ -53,7 +55,7 @@ def prepare(
             g["single_home"] += n
     for row in sizes:
         _, h, age, children, sex, year = row["key"]
-        assert year == "2023"
+        assert year == str(year_end)
         if children.startswith("M"):
             prefix = "single" if h == "ESMB25" else "pair"
             groups[int(sex), int(age.rstrip("+"))][prefix + children[1]] = int(row["values"][0])
@@ -70,8 +72,10 @@ def prepare(
         year = max(1968, year)
         return 2 * born[age, year] / (stock[age, year] + stock[age, year - 1])
 
-    assert sum(g["population"] for g in groups.values()) == 10551707
-    with (ROOT / "se2024.csv").open("w", encoding="utf-8", newline="") as stream:
+    assert (
+        sum(g["population"] for g in groups.values()) == {2011: 9482855, 2023: 10551707}[year_end]
+    )
+    with (ROOT / f"se{year_end + 1}.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
         keys = [
             "population",
@@ -87,9 +91,13 @@ def prepare(
         for (sex, age), g in sorted(groups.items()):
             # Approximate previous children aged 18+ using cohort-specific fertility.
             adjusted = age if sex == 2 else age - 2
-            older = sum(rate(a, 2023 - adjusted + a) for a in range(15, 50) if adjusted - a >= 18)
-            recent = rate(age, 2023) if sex == 2 and 15 <= age <= 49 else 0
+            older = sum(
+                rate(a, year_end - adjusted + a) for a in range(15, 50) if adjusted - a >= 18
+            )
+            recent = rate(age, year_end) if sex == 2 and 15 <= age <= 49 else 0
             writer.writerow([sex, age, *(g[k] for k in keys), round(older, 8), round(recent, 8)])
+    if year_end != 2023:
+        return
     # @spec SPEC-046#REQ-002 @adr ADR-020#DEC-002
     with (ROOT.parent / "docs" / "scb-mothers-2024.csv").open(
         "w", encoding="utf-8", newline=""

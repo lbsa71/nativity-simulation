@@ -676,7 +676,8 @@
     const $ = (id) => document.getElementById(id);
     const last = shots.length - 1,
       ids = Object.keys(people).map(Number);
-    let frame = cfg.shocks?.length ? 0 : last,
+    // @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+    let frame = cfg.shocks?.length || cfg.opening === "SE2012" ? 0 : last,
       selected = 0,
       filtered = [],
       timer,
@@ -1035,6 +1036,16 @@
       const now = cfg.start + t / cfg.ticks;
       const active = (cfg.shocks || []).filter(s => s.start <= now && now < s.end);
       $("disturbance").textContent = active.length ? "Pågående scenario · " + active.map(s=>s.name).join(" · ") : "";
+      // @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+      if (cfg.opening === "SE2012") {
+        const events = {
+          2016: "Invandringen når 163 005. Syrien är vanligaste födelselandet bland invandrade.",
+          2020: "Covid-19-pandemin. Invandringen sjunker 29 procent från året före.",
+        };
+        const note = events[year(t)];
+        if (note) $("disturbance").textContent +=
+          (active.length ? " · " : "") + "Historiskt sammanhang " + year(t) + " · " + note;
+      }
       if ($("ages").open) drawPyramid();
     }
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
@@ -1143,6 +1154,13 @@
       for (const option of $("filter").options)
         if (["married", "divorces", "solo", "soloChild", "children_separated"].includes(option.value))
           option.disabled = true;
+    // @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+    if (cfg.opening === "SE2012") {
+      const mode = {given:"SCB:s årliga bruttoflöden",free:"Simulerad migration",pooled:"Genomsnittlig migration från 2016"};
+      $("type").textContent = "2012 · " + mode[cfg.migration];
+      $("description").textContent +=
+        " Hushåll och åldrar bygger på SCB 2011. Familjebanden är syntetiska. Historiska kommentarer beskriver året som börjar vid årsskiftet. De ändrar inga risker. De givna flödena ersätter modellens flyttal för utrikes migration. Kohortinställningen används inte.";
+    }
     if (cfg.opening === "SE2024")
       $("description").textContent +=
         " Ålder, kön och hushåll utgår från SCB 2023. Familjeband och tidigare födslar är uppskattade. Barn före start kan sakna egen personpost. Fältet cohorts används inte i detta startläge.";
@@ -1162,7 +1180,7 @@
     });
     $("ageDate").onchange = () => jump(Number($("ageDate").value));
     $("ages").ontoggle = () => { if ($("ages").open) draw(); };
-    if (cfg.shocks?.length) $("ages").open=true;
+    if (cfg.shocks?.length || cfg.opening === "SE2012") $("ages").open=true;
 
     function drawPyramid() {
       // @spec SPEC-049#REQ-002 @adr ADR-023#DEC-002

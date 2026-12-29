@@ -6,6 +6,52 @@ from nativity.sweden import load
 
 
 class SwedenTests(unittest.TestCase):
+    def test_histories(self) -> None:
+        # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+        from pathlib import Path
+
+        from nativity.backtest import source
+        from nativity.explore import Archive, render
+        from nativity.migration import OPENING, profiles
+
+        data = source()
+        self.assertEqual(len(data), 277)
+        self.assertEqual(sum(r["population"] for r in load(2012)), OPENING)
+        self.assertEqual(data[2011][0], OPENING)
+        for year in range(2012, 2024):
+            for j, k in enumerate(("immigrants", "emigrants"), 3):
+                cells = profiles()[year, k]
+                self.assertEqual(len(cells), 202)
+                self.assertEqual(sum(c[2] for c in cells), data[year][j])
+        w = World(
+            Config(
+                population=500,
+                seed=401,
+                start=2012,
+                opening="SE2012",
+                family={},
+                ticks=4,
+                years=12,
+                clock="continuous",
+                migration="given",
+            )
+        )
+        archive = Archive(4)
+        w.record = True
+        archive.observe(w)
+        for year in range(2012, 2024):
+            a = b = 0
+            for _ in range(4):
+                w.tick()
+                archive.observe(w)
+                a += w.events["immigrants"]
+                b += w.events["emigrants"]
+            self.assertEqual(a, round((data[year][3] or 0) * 500 / OPENING))
+            self.assertEqual(b, round((data[year][4] or 0) * 500 / OPENING))
+        template = Path(__file__).resolve().parents[2] / "nativity" / "viewer.html"
+        html = render(archive.data, template.read_text(encoding="utf-8"))
+        self.assertIn("Historiskt sammanhang", html)
+
     def test_scoped_opening(self) -> None:
         # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
         rows = load()
