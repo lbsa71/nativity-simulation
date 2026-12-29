@@ -1,5 +1,7 @@
 # När påverkar förklaringsbördan försöken?
 
+**Uppföljning.** [Ett större prov med 96 frön och en separat 60-årskörning](normsamspel.md) ändrar tolkningen av siffrorna nedan. Med fler frön ger kombinationen en tydligare nedgång än varje ändring för sig. Den ligger nära summan av effekterna. De ursprungliga fem fröna behålls för jämförelsen.
+
 [Normkarta](normer.md) · [Dagspress](dagspress.md) · [Inställningar](flodesmodell.md) · [SPEC-039](../specs/SPEC-039.md)
 
 **Försökets fråga.** Räcker lägre tryck att få barn och högre krav på att motivera föräldraskap för att förstärka varandra i modellen? I det här syntetiska exemplet föll antalet födda i båda fallen. Tillsammans gav de ungefär samma antal födda som var för sig. Vi fick inget stöd för extra förstärkning i detta prov.

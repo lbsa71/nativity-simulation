@@ -12,6 +12,7 @@
 - [Barnönskan, tio dimensioner och tre konkurrerande hypoteser](barnonskan.md)
 - [Svensk dagspress 1645–2026, språkbruk och förklaringsbörda](dagspress.md)
 - [Normer, försök och födda i 50 syntetiska körningar](normforsok.md)
+- [Varför normerna inte ger extra förstärkning, från samma par till 60 års uppföljning](normsamspel.md)
 - [Vem behöver förklara sitt val? Svenska normer 1826–2026 och källornas gränser](normer.md)
 - [Stad, land, flytt och gemenskap utan barn](stad-och-land.md)
 - [Kört prov av digitalisering och barnafödande 2004–2025](stad-land-digitalisering.md)
