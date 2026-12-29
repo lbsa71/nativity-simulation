@@ -26,6 +26,8 @@
 - [PLAN-056 Replicate the preference contrast](PLAN-056.md)
 - [PLAN-057 Swedish age structure check](PLAN-057.md)
 - [PLAN-058 Swedish cohort catch-up](PLAN-058.md)
+- [PLAN-059 Age mechanisms and attribution](PLAN-059.md)
+- [PLAN-060 Swedish timing diagnostic](PLAN-060.md)
 <!-- /specks:index -->
 
 Design every plan and task to maximize safe subagent parallelism. Keep small plans simple. For large efforts, the supervisor groups independent lanes under an Epic. Use one scoped plan per milestone. Set Lane and Milestone together. State the outcome, file ownership, test inputs and acceptance evidence. Agree on interfaces first. List only real prerequisites in Requires as comma-separated SPEC-NNN#REQ-NNN IDs. Each must pass review before dispatch. Plans sharing a spec take turns. Explain any task ordering.

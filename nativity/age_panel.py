@@ -1,0 +1,140 @@
+"""Paired Swedish age-mechanism experiment with dated gross migration."""
+
+import argparse
+import csv
+import json
+from concurrent.futures import ProcessPoolExecutor
+from itertools import product
+from pathlib import Path
+from typing import Any
+
+from .flow_events import World
+from .flow_graph import Signals
+from .flow_people import Config
+
+# @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
+type Row = dict[str, Any]
+SEEDS = range(701, 725)
+YEARS = range(2012, 2025)
+SIZE = 5000
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def scenarios() -> dict[str, Signals | None]:
+    # @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
+    cases: dict[str, Signals | None] = {}
+    for d, p, b in product((0, 1), repeat=3):
+        name = "D" * d + "P" * p + "B" * b or "none"
+        cases[name] = dict(timing=d, partner=p, biology=b)
+    cases.update(
+        legacy=None,
+        frozen=dict(freeze=1),
+        no_rush=dict(urgency=0),
+        neutral=dict(retirement=0),
+        positive=dict(retirement=1),
+        later=dict(extra=2),
+    )
+    return cases
+
+
+def trial(job: tuple[int, str]) -> list[Row]:
+    # @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
+    seed, case = job
+    raw = json.loads((ROOT / "examples/historik.json").read_text(encoding="utf-8"))
+    raw.update(seed=seed, years=len(YEARS), population=SIZE, age_model=scenarios()[case])
+    world = World(Config(**raw))
+    world.record = True
+    born_at = {p.id: p.born for p in world.people.values()}
+    rows = []
+    for year in YEARS:
+        opening = len(world.people)
+        row: Row = dict(
+            seed=seed,
+            case=case,
+            year=year,
+            opening=opening,
+            born=0,
+            first=0,
+            siblings=0,
+            attempts=0,
+            first_attempts=0,
+            loss=0,
+            termination=0,
+            planned_conceptions=0,
+            default_conceptions=0,
+            deaths=0,
+            immigrants=0,
+            emigrants=0,
+        )
+        counts = list(row)[4:]
+        under = mid = older = fathers = firsts = 0
+        mother_sum = father_sum = gap_sum = 0.0
+        for _ in range(world.cfg.ticks):
+            next_id = world.next_id
+            world.tick()
+            for i in range(next_id, world.next_id):
+                born_at[i] = world.people[i].born
+            for key in counts:
+                row[key] += world.events[key]
+            for event in world.log:
+                if event["event"] == "deliveries" and event["prior"] == 0:
+                    firsts += 1
+                    mother_sum += float(str(event["at"])) - born_at[int(str(event["person"]))]
+                if event["event"] != "born":
+                    continue
+                mother = int(str(event["mother"]))
+                age = year - int(born_at[mother])
+                under += age < 30
+                mid += 30 <= age < 35
+                older += age >= 35
+                father = int(str(event["father"]))
+                if father and father in born_at:
+                    fathers += 1
+                    father_sum += float(str(event["at"])) - born_at[father]
+                    gap_sum += born_at[mother] - born_at[father]
+        row.update(
+            under30=under,
+            age30_34=mid,
+            age35plus=older,
+            first_age_sum=mother_sum,
+            fathers=fathers,
+            father_age_sum=father_sum,
+            gap_sum=gap_sum,
+            closing=len(world.people),
+        )
+        if (
+            row["born"] != under + mid + older
+            or row["born"] != row["first"] + row["siblings"]
+            or firsts != row["first"]
+            or row["closing"]
+            != opening + row["born"] - row["deaths"] + row["immigrants"] - row["emigrants"]
+        ):
+            raise ValueError("Birth or population balance mismatch")
+        rows.append(row)
+    return rows
+
+
+def main() -> None:
+    # @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--workers", type=int, default=6)
+    args = parser.parse_args()
+    args.output.parent.mkdir(exist_ok=True, parents=True)
+    jobs = list(product(SEEDS, scenarios()))
+    with (
+        args.output.open("x", encoding="utf-8", newline="") as stream,
+        ProcessPoolExecutor(args.workers) as pool,
+    ):
+        for i, rows in enumerate(pool.map(trial, jobs), 1):
+            if i == 1:
+                writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                writer.writeheader()
+            writer.writerows(rows)
+            if i % len(scenarios()) == 0:
+                stream.flush()
+                print(i, "of", len(jobs), flush=True)
+
+
+if __name__ == "__main__":
+    main()

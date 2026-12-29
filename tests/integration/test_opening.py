@@ -122,7 +122,8 @@ class SwedenTests(unittest.TestCase):
         self.assertEqual(len(data), 277)
         self.assertEqual(sum(r["population"] for r in load(2012)), OPENING)
         self.assertEqual(data[2011][0], OPENING)
-        for year in range(2012, 2024):
+        # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+        for year in range(2012, 2025):
             for j, k in enumerate(("immigrants", "emigrants"), 3):
                 cells = profiles()[year, k]
                 self.assertEqual(len(cells), 202)

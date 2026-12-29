@@ -1,5 +1,9 @@
 # Operator documentation
 
+- [Ålder, uppskjutande och den svenska nedgången](aldersprov.md)
+
+- [Uppskjutande i de svenska ålderskurvorna](tidsforskjutning.md)
+
 - [Hur gammal vill jag vara när barnet är tonåring?](foraldrarnas-alder.md)
 
 - [Sveriges födelsetal och senare återhämtning](alder-och-aterhamtning.md)

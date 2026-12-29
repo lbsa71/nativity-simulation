@@ -1,6 +1,10 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/tempo60.csv","role":"config","trace":true},
+    {"path":"docs/scb-parent-age60.csv","role":"config","trace":true},
+    {"path":"docs/age-report59.csv","role":"config","trace":true},
+    {"path":"docs/age-panel59.csv","role":"config","trace":true},
     {"path":"docs/scb-catchup58.csv","role":"config","trace":true},
     {"path":"docs/scb-changes57.csv","role":"config","trace":true},
     {"path":"docs/scb-cohorts57.csv","role":"config","trace":true},

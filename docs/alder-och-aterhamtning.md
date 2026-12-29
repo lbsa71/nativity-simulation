@@ -1,5 +1,7 @@
 # Färre födda i Sverige – räcker åldersstrukturen som förklaring?
 
+[Uppföljning med uppskjutande, partnerålder och biologiska begränsningar](aldersprov.md) · [Förskjutning av den observerade kurvan](tidsforskjutning.md)
+
 **Nej. Mellan 2016 och 2024 minskade antalet födda med 18 974. Med 2016 års födelsetal i varje ålder skulle den förändrade kvinnliga befolkningen i stället ha gett omkring 8 300 fler födda.** Nedgången syns även i åldrarna 30–39. Hur mycket som kan tas igen senare är en annan fråga.
 
 [Källuttag](scb-cohorts57.csv) · [Förändringar](scb-changes57.csv) · [Födelsekullar](scb-catchup58.csv) · [Modellprovet](kvarstaende-effekt.md)

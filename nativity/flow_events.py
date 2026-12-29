@@ -4,6 +4,7 @@ from heapq import heappop, heappush
 from math import ceil, exp, inf, log1p
 from random import Random
 
+from .age_model import biological_age, father_age, risk, timing
 from .disturbance import adjust, exposure
 from .flow_graph import Signals, bounded
 from .flow_people import ZONES, Person, Population, Pregnancy, tick_probability
@@ -172,6 +173,14 @@ class World(Population):
             if left >= self.dt:
                 continue
             readiness = bounded(p.drive + p.wish["F"] - p.wish["G"])
+            # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+            if self.cfg.age_model:
+                change, closed = timing(
+                    self.cfg.age_model, self.time, self.time - p.born, True, p.perceived_shift
+                )
+                if closed:
+                    continue
+                readiness = bounded(readiness + change)
             rate = settings["solo"]
             if rate < 1:
                 rate *= readiness
@@ -368,9 +377,21 @@ class World(Population):
             return
         self.events["eligible"] += 1
         a, b = self.readiness(p), self.readiness(q)
+        # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+        model = self.cfg.age_model
+        closed = False
+        age = self.time - p.born
+        male_age = self.time - q.born
+        if model:
+            male_age = father_age(model, age, male_age)
+            female_change, female_closed = timing(model, self.time, age, True, p.perceived_shift)
+            male_change, male_closed = timing(model, self.time, male_age, False, q.perceived_shift)
+            a, b = bounded(a + female_change), bounded(b + male_change)
+            closed = female_closed or male_closed
         joint = min(a, b) if self.cfg.agreement == "both" else (a + b) / 2
         # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
-        consent = p.plan == q.plan == "open"
+        # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+        consent = p.plan == q.plan == "open" and not closed
         if not consent:
             p.trying = q.trying = False
         p.intention = q.intention = consent and (p.trying or joint >= 0.36)
@@ -393,7 +414,14 @@ class World(Population):
         p.protected = q.protected = not p.trying
         route = "planned" if p.trying else "default"
         rate = self.cfg.rates["conceive" if p.trying else "default"]
-        if 0 < rate < 1:
+        # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+        if model:
+            if model["biology"]:
+                limit = min(limit, p.menopause - age)
+                if offset >= limit:
+                    return
+            rate *= biological_age(model, age, male_age)
+        elif 0 < rate < 1:
             rate *= exp(-(((self.time - p.born - 27) / 13) ** 2))
         offset += delay(rate, self.rng.random())
         if offset >= limit:
@@ -405,9 +433,13 @@ class World(Population):
         rates = self.cfg.rates
         draw = self.rng.random()
         result = "live"
-        if draw < rates["loss"]:
+        # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+        loss = rates["loss"]
+        if self.cfg.age_model and self.cfg.age_model["biology"]:
+            loss = min(1 - rates["termination"], risk(self.time + offset - p.born) * loss / 0.14)
+        if draw < loss:
             result = "loss"
-        elif draw < rates["loss"] + rates["termination"]:
+        elif draw < loss + rates["termination"]:
             result = "termination"
         months = 9 if result == "live" else 3
         due = self.index + ceil((offset + months / 12) * self.cfg.ticks) - 1

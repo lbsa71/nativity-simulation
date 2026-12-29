@@ -1,5 +1,9 @@
 # Forskningsplan för Nativity
 
+[Ålder, uppskjutande och den svenska nedgången](aldersprov.md) I 336 körningar gav huvudscenariot färre första barn men fler syskon och fel riktning på totalen. Pröva nu andelen barnlösa, tiden mellan födslar och flera startår innan ytterligare anpassning.
+
+[Uppskjutande i de svenska ålderskurvorna](tidsforskjutning.md) Med en likformig förskjutning minskar avståndet till utfallet 2024 med cirka 3 300 födda jämfört med fasta åldersspecifika tal. Återstående avstånd är cirka 24 000.
+
 [Hur gammal vill jag vara när barnet är tonåring?](foraldrarnas-alder.md) I svenska ESS ligger den upplevda övre åldersgränsen cirka fem år högre för män. Sambandet med ideal pensionsålder är svagt och varierar. Pröva tidspress och framtida familjeliv separat från biologin.
 
 [Sveriges födelsetal och senare återhämtning](alder-och-aterhamtning.md) Med 2016 års födelsetal i varje ålder skulle 2024 års befolkning ha gett omkring 8 300 fler födda. I stället föddes 18 974 färre. Nästa prövning gäller uppskjutande, första barn och syskon var för sig med observerad åldersstruktur.

@@ -1,5 +1,7 @@
 # Hur gammal vill jag vara när barnet är tonåring?
 
+[Genomfört åldersprov](aldersprov.md) och [jämförelse med observerade ålderskurvor](tidsforskjutning.md). Hypoteserna nedan avser utgångsläget före provet. De nya reglerna är valbara scenarier.
+
 [Återhämtning efter 30](alder-och-aterhamtning.md) · [Tidigare svenska ESS-prov](ess-barnfrihet.md) · [Forskningsplan](forskningsplan.md)
 
 En person kan vilja ha barn och ändå vilja avstå från att börja om med småbarn vid en viss ålder. Ett par kan också tidigarelägga ett försök av exakt samma skäl. Pröva båda riktningarna. Den som är redo nu kan vara den som först vill sluta försöka om några år.

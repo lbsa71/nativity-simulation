@@ -12,8 +12,10 @@ class HistoricTests(unittest.TestCase):
         self.assertEqual(cfg.start, 2012)
         self.assertFalse(eligible(2012.2, 2012.25, 0.25))
         self.assertTrue(eligible(2012.0, 2012.25, 0.25))
+        # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+        Config(start=2012, opening="SE2012", family={}, migration="given", years=13)
         with self.assertRaises(ValueError):
-            Config(start=2012, opening="SE2012", family={}, migration="given", years=13)
+            Config(start=2012, opening="SE2012", family={}, migration="given", years=14)
         with self.assertRaises(ValueError):
             Config(
                 start=2012,

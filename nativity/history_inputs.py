@@ -36,16 +36,23 @@ def households() -> None:
         ),
         2011,
     )
+
+    migration()
+
+
+def migration() -> None:
+    # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+    # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
     profiles = fetch(
         "BE0101J/Flyttningar97",
         Region=["00"],
-        Tid=[str(y) for y in range(2012, 2024)],
+        Tid=[str(y) for y in range(2012, 2025)],
         ContentsCode=["BE0101AX", "BE0101AY"],
     )
     with (ROOT / "migration.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
         writer.writerow(["year", "age", "sex", "immigrants", "emigrants"])
-        for r in profiles:
+        for r in sorted(profiles, key=lambda x: x["key"][-1] == "2024"):
             _, age, sex, year = r["key"]
             if age != "tot":
                 writer.writerow([year, age.rstrip("+"), sex, *map(int, r["values"])])

@@ -129,6 +129,8 @@ class Config:
     warmup_limit: int = 140
     # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
     opening_variant: str = "base"
+    # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+    age_model: Signals | None = None
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -149,6 +151,11 @@ class Config:
                 raise ValueError("population, start, years and ticks must be positive integers")
         # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
         check(self.shocks, self.ticks)
+        # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+        if self.age_model is not None:
+            from .age_model import options as age_options
+
+            self.age_model = age_options(self.age_model, self.clock)
         # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
         if self.opening_variant != "base" and (
             not self.opening
@@ -194,12 +201,13 @@ class Config:
             or self.migration != "free"
             and (
                 self.opening != "SE2012"
-                or self.start + self.years > 2024
+                # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+                or self.start + self.years > 2025
                 or any("immigrate" in shock or "emigrate" in shock for shock in self.shocks)
             )
         ):
             raise ValueError(
-                "given migration requires SE2012 through 2023 without migration shocks"
+                "given migration requires SE2012 through 2024 without migration shocks"
             )
         if self.opening is not None and (
             (self.opening, self.start) not in (("SE2012", 2012), ("SE2024", 2024))
@@ -313,6 +321,9 @@ class Person:
     resume_at: float | None = None
     # @spec SPEC-054#REQ-001 @adr ADR-028#DEC-001
     warmup: bool = False
+    # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+    perceived_shift: float = 0.0
+    menopause: float = 51.5
 
     @property
     def household(self) -> int:
@@ -439,6 +450,11 @@ class Population:
             if mother and self.cfg.clock == "step"
             else int(born),
         )
+        # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
+        if self.cfg.age_model:
+            draws = Random(f"{self.cfg.seed}/age/{p.id}")
+            p.perceived_shift = draws.gauss(0, 2)
+            p.menopause = min(57, max(40, draws.gauss(51.5, 3)))
         self.next_id += 1
         if mother:
             p.mother, p.father = mother.id, father
