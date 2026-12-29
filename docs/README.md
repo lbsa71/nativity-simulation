@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Syskonvågen vid tre olika startår](paritet.md)
+
 - [Ålder, uppskjutande och den svenska nedgången](aldersprov.md)
 
 - [Uppskjutande i de svenska ålderskurvorna](tidsforskjutning.md)

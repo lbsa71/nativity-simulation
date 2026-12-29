@@ -1,5 +1,7 @@
 # Hur mycket förklarar uppskjutande, partnerålder och biologi?
 
+[Uppföljning med separat kalibrering för varje barnantal och tre startår](paritet.md)
+
 **Vi kan ännu inte tillskriva de tre mekanismerna en säker andel av Sveriges nedgång.** I Sverige minskade antalet födda med 18 974 mellan 2016 och 2024. Med alla tre mekanismerna aktiverade ger modellen i stället **12 881 fler**. Första barn minskar i modellen men syskon ökar ungefär dubbelt så mycket. Det ger en konkret ledtråd till nästa kontroll.
 
 [336 körningar](age-panel59.csv) · [Jämförelser och osäkerhet](age-report59.csv) · [Svenska ålderskurvor](tidsforskjutning.md) · [ESS om åldersnormer](foraldrarnas-alder.md) · [Protokoll](../adrs/ADR-033.md)

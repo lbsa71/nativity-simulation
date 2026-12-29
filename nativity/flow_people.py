@@ -131,6 +131,8 @@ class Config:
     opening_variant: str = "base"
     # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
     age_model: Signals | None = None
+    # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
+    parity_hazards: list[float] | None = None
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -151,6 +153,11 @@ class Config:
                 raise ValueError("population, start, years and ticks must be positive integers")
         # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
         check(self.shocks, self.ticks)
+        # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
+        if self.parity_hazards is not None:
+            if not isinstance(self.parity_hazards, list) or len(self.parity_hazards) != 4:
+                raise ValueError("Four maternal parity hazard multipliers required")
+            validate({str(i): x for i, x in enumerate(self.parity_hazards)}, set("0123"), 0.15, 6)
         # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
         if self.age_model is not None:
             from .age_model import options as age_options
@@ -200,17 +207,20 @@ class Config:
             self.migration not in ("given", "free", "pooled")
             or self.migration != "free"
             and (
-                self.opening != "SE2012"
+                # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+                self.opening not in ("SE2012", "SE2016", "SE2020")
                 # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
                 or self.start + self.years > 2025
                 or any("immigrate" in shock or "emigrate" in shock for shock in self.shocks)
             )
         ):
             raise ValueError(
-                "given migration requires SE2012 through 2024 without migration shocks"
+                "given migration needs a 2012, 2016 or 2020 start, no shocks, end by 2024"
             )
         if self.opening is not None and (
-            (self.opening, self.start) not in (("SE2012", 2012), ("SE2024", 2024))
+            # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+            (self.opening, self.start)
+            not in (("SE2012", 2012), ("SE2016", 2016), ("SE2020", 2020), ("SE2024", 2024))
             or self.family is None
             or self.cohorts != {1992: 1, 1996: 2, 2000: 1}
         ):

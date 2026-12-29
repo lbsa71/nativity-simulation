@@ -11,6 +11,7 @@ from typing import Any
 from .flow_events import World
 from .flow_graph import Signals
 from .flow_people import Config
+from .parity import ORDERS, bucket, source_order
 
 # @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
 type Row = dict[str, Any]
@@ -37,16 +38,35 @@ def scenarios() -> dict[str, Signals | None]:
     return cases
 
 
-def trial(job: tuple[int, str]) -> list[Row]:
+def trial(
+    job: tuple[int, str],
+    *,
+    start: int = 2012,
+    end: int = 2024,
+    factors: list[float] | None = None,
+    no_attempts: bool = False,
+    track: bool = False,
+) -> list[Row]:
     # @spec SPEC-059#REQ-002 @adr ADR-033#DEC-002
     seed, case = job
     raw = json.loads((ROOT / "examples/historik.json").read_text(encoding="utf-8"))
-    raw.update(seed=seed, years=len(YEARS), population=SIZE, age_model=scenarios()[case])
+    # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+    raw.update(
+        seed=seed,
+        years=end - start + 1,
+        population=SIZE,
+        age_model=scenarios()[case],
+        start=start,
+        opening=f"SE{start}",
+        parity_hazards=factors,
+        attempt_scale=0 if no_attempts else 1,
+    )
+    delivered: set[int] = set()
     world = World(Config(**raw))
     world.record = True
     born_at = {p.id: p.born for p in world.people.values()}
     rows = []
-    for year in YEARS:
+    for year in range(start, end + 1):
         opening = len(world.people)
         row: Row = dict(
             seed=seed,
@@ -67,9 +87,23 @@ def trial(job: tuple[int, str]) -> list[Row]:
             emigrants=0,
         )
         counts = list(row)[4:]
+        # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
+        if track:
+            row.update(
+                dict.fromkeys(
+                    (*ORDERS, "opening_siblings", "simulated_siblings", "multiple_siblings"), 0
+                )
+            )
+            exposure = [0] * 4
+            starts = [0] * 4
         under = mid = older = fathers = firsts = 0
         mother_sum = father_sum = gap_sum = 0.0
         for _ in range(world.cfg.ticks):
+            # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
+            if track:
+                for p in world.people.values():
+                    if p.female and 18 <= world.time - p.born < 50:
+                        exposure[bucket(p.parity)] += 1
             next_id = world.next_id
             world.tick()
             for i in range(next_id, world.next_id):
@@ -77,6 +111,18 @@ def trial(job: tuple[int, str]) -> list[Row]:
             for key in counts:
                 row[key] += world.events[key]
             for event in world.log:
+                # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+                if track and event["event"] == "attempts":
+                    starts[bucket(int(str(event["parity"])))] += 1
+                if track and event["event"] == "deliveries":
+                    pid = int(str(event["person"]))
+                    for i, origin in source_order(
+                        int(str(event["prior"])), int(str(event["children"])), pid in delivered
+                    ):
+                        row[ORDERS[i]] += 1
+                        if i:
+                            row[origin + "_siblings"] += 1
+                    delivered.add(pid)
                 if event["event"] == "deliveries" and event["prior"] == 0:
                     firsts += 1
                     mother_sum += float(str(event["at"])) - born_at[int(str(event["person"]))]
@@ -110,6 +156,19 @@ def trial(job: tuple[int, str]) -> list[Row]:
             != opening + row["born"] - row["deaths"] + row["immigrants"] - row["emigrants"]
         ):
             raise ValueError("Birth or population balance mismatch")
+        # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
+        if track:
+            if (
+                row["b1"] != firsts
+                or sum(row[k] for k in ORDERS) != row["born"]
+                or row["siblings"]
+                != sum(row[k + "_siblings"] for k in ("opening", "simulated", "multiple"))
+                or sum(starts) != row["attempts"]
+            ):
+                raise ValueError("Birth-order ledger mismatch")
+            for i in range(4):
+                row[f"women{i}"] = exposure[i] / world.cfg.ticks
+                row[f"starts{i}"] = starts[i]
         rows.append(row)
     return rows
 

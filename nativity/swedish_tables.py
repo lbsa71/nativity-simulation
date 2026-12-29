@@ -73,7 +73,9 @@ def prepare(
         return 2 * born[age, year] / (stock[age, year] + stock[age, year - 1])
 
     assert (
-        sum(g["population"] for g in groups.values()) == {2011: 9482855, 2023: 10551707}[year_end]
+        # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+        sum(g["population"] for g in groups.values())
+        == {2011: 9482855, 2015: 9851017, 2019: 10327589, 2023: 10551707}[year_end]
     )
     with (ROOT / f"se{year_end + 1}.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)

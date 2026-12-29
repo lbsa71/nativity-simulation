@@ -6,6 +6,11 @@ from nativity.sweden import load
 
 
 class SwedenTests(unittest.TestCase):
+    def test_restarts(self) -> None:
+        # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+        for y, n in [(2016, 9851017), (2020, 10327589)]:
+            self.assertEqual(sum(r["population"] for r in load(y)), n)
+
     def test_variants(self) -> None:
         # @spec SPEC-055#REQ-001 @adr ADR-029#DEC-001
         def start(case: str) -> World:

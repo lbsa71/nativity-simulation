@@ -1,5 +1,7 @@
 # Simulation code
 
+[Swedish parity calibration](../docs/paritet.md) adds four optional `parity_hazards` multipliers to planned attempts. Use parity_inputs.py for the Eurostat extract, parity_panel.py for the training, replay and restart runs, and parity_report.py for the checks. The calibrated values are experimental and never enabled by default.
+
 [Age mechanisms](../docs/aldersprov.md) use the optional continuous-clock `age_model` settings in age_model.py. age_panel.py runs the matched scenarios and age_report.py computes the paired comparisons. [Schedule shifts](../docs/tidsforskjutning.md) are a separate calculation in tempo.py.
 
 [Replication](../docs/kvarstaende-effekt.md) uses convergence.py with `--replication` for the larger matched panel and persistence.py for count decomposition and first motherhood. [Swedish counts and cohort recovery](../docs/alder-och-aterhamtning.md) use swedish_counts.py and catch_up.py. These data checks leave simulation parameters unchanged.

@@ -22,22 +22,29 @@ def annual() -> None:
 
 def households() -> None:
     # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
+    opening(2011)
+    migration()
+
+
+def opening(year_end: int) -> None:
+    # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
     prepare(
-        fetch("BE0101S/HushallT07", Tid=["2011"]),
+        fetch("BE0101S/HushallT07", Tid=[str(year_end)]),
         fetch(
             "BE0101A/BefolkningR1860N",
             Alder=[str(a) for a in range(15, 50)],
             Kon=["2"],
-            Tid=[str(y) for y in range(1967, 2012)],
+            Tid=[str(y) for y in range(1967, year_end + 1)],
         ),
-        fetch("BE0101H/FoddaK", Region=["00"], Tid=[str(y) for y in range(1968, 2012)]),
+        fetch("BE0101H/FoddaK", Region=["00"], Tid=[str(y) for y in range(1968, year_end + 1)]),
         fetch(
-            "BE0101S/HushallT04kon", Region=["00"], Tid=["2011"], Hushallstyp=["ESMB25", "SBMB25"]
+            "BE0101S/HushallT04kon",
+            Region=["00"],
+            Tid=[str(year_end)],
+            Hushallstyp=["ESMB25", "SBMB25"],
         ),
-        2011,
+        year_end,
     )
-
-    migration()
 
 
 def migration() -> None:

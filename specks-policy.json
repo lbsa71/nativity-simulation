@@ -1,6 +1,15 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/panel61.csv","role":"config","trace":true},
+    {"path":"docs/report61.csv","role":"config","trace":true},
+    {"path":"docs/restarts61.csv","role":"config","trace":true},
+    {"path":"docs/parity-check61.csv","role":"config","trace":true},
+    {"path":"docs/paths61.csv","role":"config","trace":true},
+    {"path":"nativity/se2016.csv","role":"config","trace":true},
+    {"path":"nativity/se2020.csv","role":"config","trace":true},
+    {"path":"docs/eurostat61.csv","role":"config","trace":true},
+    {"path":"docs/training61.csv","role":"config","trace":true},
     {"path":"docs/tempo60.csv","role":"config","trace":true},
     {"path":"docs/scb-parent-age60.csv","role":"config","trace":true},
     {"path":"docs/age-report59.csv","role":"config","trace":true},

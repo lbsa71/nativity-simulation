@@ -61,6 +61,7 @@
 - [SPEC-058 Swedish cohort catch-up](SPEC-058.md)
 - [SPEC-059 Age, timing and partner counterfactuals](SPEC-059.md)
 - [SPEC-060 Swedish timing diagnostic](SPEC-060.md)
+- [SPEC-061 Swedish parity calibration and restart experiment](SPEC-061.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.

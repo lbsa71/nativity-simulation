@@ -10,6 +10,8 @@ from .flow_people import Population
 # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
 type Profile = list[tuple[int, bool, float]]
 OPENING = 9482855
+# @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+OPENINGS = {2012: OPENING, 2016: 9851017, 2020: 10327589}
 
 
 @cache
@@ -73,7 +75,10 @@ def apply(w: Population) -> None:
             if w.cfg.migration == "pooled" and year >= 2016
             else profiles()[year, key]
         )
-        n = quota(sum(x[2] for x in cells), w.cfg.population / OPENING, w.cfg.ticks, step)
+        # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+        n = quota(
+            sum(x[2] for x in cells), w.cfg.population / OPENINGS[w.cfg.start], w.cfg.ticks, step
+        )
         group = sample(cells, n, rng.random())
         rng.shuffle(group)
         if key == "immigrants":

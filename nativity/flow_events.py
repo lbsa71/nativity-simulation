@@ -8,6 +8,7 @@ from .age_model import biological_age, father_age, risk, timing
 from .disturbance import adjust, exposure
 from .flow_graph import Signals, bounded
 from .flow_people import ZONES, Person, Population, Pregnancy, tick_probability
+from .parity import hazard
 
 
 def delay(annual: float, draw: float) -> float:
@@ -403,6 +404,8 @@ class World(Population):
                 if self.cfg.shocks:
                     factors = exposure(self.cfg.shocks, self.time, self.time - p.born, p.female)
                     rate = adjust(rate, factors.get("attempt", 1))
+                # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
+                rate = hazard(rate, self.cfg.parity_hazards, p.parity)
                 offset += delay(rate, self.rng.random())
                 if offset >= limit:
                     p.protected = q.protected = True

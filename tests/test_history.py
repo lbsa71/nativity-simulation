@@ -6,6 +6,15 @@ from nativity.migration import eligible, pooled, quota, sample
 
 
 class HistoricTests(unittest.TestCase):
+    def test_restarts(self) -> None:
+        # @spec SPEC-061#REQ-002 @adr ADR-035#DEC-002
+        for year in (2016, 2020):
+            Config(start=year, opening=f"SE{year}", family={}, migration="given", years=2025 - year)
+            with self.assertRaises(ValueError):
+                Config(
+                    start=year, opening=f"SE{year}", family={}, migration="given", years=2026 - year
+                )
+
     def test_calendar(self) -> None:
         # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
         cfg = Config(start=2012, opening="SE2012", family={}, migration="given", years=12)
