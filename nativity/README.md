@@ -1,5 +1,7 @@
 # Simulation code
 
+[Naming](../docs/namn.md) uses naming.py and the local SCB tables. [Population and clock comparisons](../docs/tillvaxt-tidssteg.md) are isolated in diagnostics.py.
+
 [SQLite runs](../docs/livslopp.md) stream through storage.py. Use livslopp.py to read one archive in the shared viewer. Projection and fictional names live in explore.py.
 
 [Local life viewer](../docs/familjeliv.md) uses explore.py for snapshots and viewer.html for navigation. The optional family settings live in flow_people.py.

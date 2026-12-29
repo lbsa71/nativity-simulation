@@ -1,0 +1,12 @@
+{
+  "change": 0.5,
+  "initial": {"SCB": 1},
+  "immigrant": {"SCB": 3, "Finlandsexempel": 1},
+  "traditions": {
+    "Finlandsexempel": {
+      "F": {"Aino": 1, "Kerttu": 1, "Venla": 1, "Kaisa": 1},
+      "M": {"Eero": 1, "Mikko": 1, "Juho": 1, "Onni": 1},
+      "S": {"Korhonen": 1, "Nieminen": 1, "Laine": 1, "Heikkinen": 1}
+    }
+  }
+}

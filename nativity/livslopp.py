@@ -70,6 +70,8 @@ def connect(path: Path) -> sqlite3.Connection:
     # @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
     db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
+    # @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+    db.create_function("name_lower", 1, str.lower, deterministic=True)
     db.execute("PRAGMA query_only=ON")
     db.execute("PRAGMA trusted_schema=OFF")
     # @spec SPEC-042#REQ-003 @adr ADR-017#DEC-003
@@ -82,16 +84,25 @@ def connect(path: Path) -> sqlite3.Connection:
 def manifest(db: sqlite3.Connection) -> dict[str, Any]:
     # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
     row = db.execute("SELECT version,scenario,fields FROM metadata").fetchone()
-    if not row or row[0] != 1 or json.loads(row[2]) != list(FIELDS):
+    if not row or row[0] not in (1, 2) or json.loads(row[2]) != list(FIELDS):
         raise ValueError("Incomplete or incompatible life archive")
     return dict(
         scenario=json.loads(row[1]),
         fields=FIELDS,
         people={},
         sqlite=True,
+        # @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+        naming=json.loads(db.execute("SELECT options FROM naming").fetchone()[0])
+        if row[0] == 2
+        else None,
         frames=[dict(f) for f in db.execute("SELECT * FROM frames ORDER BY tick")],
         cohorts=[r[0] for r in db.execute("SELECT DISTINCT cohort FROM people ORDER BY cohort")],
     )
+
+
+# @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+AS_OF = """coalesce((SELECT detail FROM events e WHERE e.id=p.id AND e.kind='name_change'
+             AND e.tick<=:t ORDER BY e.tick DESC,e.rowid DESC LIMIT 1),p.name)"""
 
 
 def selection_sql(q: Selection, now: float) -> tuple[str, dict[str, Any]]:
@@ -117,7 +128,8 @@ def selection_sql(q: Selection, now: float) -> tuple[str, dict[str, Any]]:
             src += " AND p.id=:pid"
             params["pid"] = digits if not digits.startswith("0") else "none"
         else:
-            src += " AND instr(p.search,:term)>0"
+            # @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+            src += f" AND instr(name_lower({AS_OF}),:term)>0"
             params["term"] = q.search.lower()
     return src, params
 
@@ -152,10 +164,15 @@ def read_page(db: sqlite3.Connection, cfg: dict[str, Any], q: Selection) -> dict
     states = {}
     series = {}
     for pid in set(ids + [selected]) - {0}:
-        person = db.execute("SELECT * FROM people WHERE id=?", (pid,)).fetchone()
+        # @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+        person = db.execute(
+            f"SELECT p.*,{AS_OF} AS current FROM people p WHERE p.id=:id", {"id": pid, "t": q.tick}
+        ).fetchone()
         if not person:
             raise ValueError("Unknown person")
         people[pid] = dict(person)
+        people[pid]["name"] = people[pid].pop("current")
+        people[pid].pop("search")
         if person["exit"] is not None and person["exit"] > q.tick:
             people[pid]["exit"] = None
         current = db.execute(
@@ -181,7 +198,10 @@ def read_page(db: sqlite3.Connection, cfg: dict[str, Any], q: Selection) -> dict
             }
         for pid in relatives - {0} - people.keys():
             people[pid] = dict(
-                db.execute("SELECT born,female,name FROM people WHERE id=?", (pid,)).fetchone()
+                db.execute(
+                    f"SELECT born,female,{AS_OF} AS name FROM people p WHERE p.id=:id",
+                    {"id": pid, "t": q.tick},
+                ).fetchone()
             )
     return dict(
         ids=ids,

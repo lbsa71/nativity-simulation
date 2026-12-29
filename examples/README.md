@@ -1,3 +1,5 @@
 # Körbara scenarier
 
+[namn.json](namn.json) är ett valfritt test med en konstruerad namntradition. F, M och S är relativa vikter för tilltalsnamn för kvinnor respektive män samt efternamn. initial och immigrant styr fördelning av traditioner. change är sannolikheten för gemensamt efternamn vid vigsel när efternamnen skiljer sig. [Underlag och antaganden](../docs/namn.md).
+
 [familjeliv.json](familjeliv.json) väljer 300 vuxna, startår 2024, 35 år, fyra steg per år och frö 71. family aktiverar modellens experimentella familjevägar med standardvärden. [Körning och tolkning](../docs/familjeliv.md).

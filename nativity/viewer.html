@@ -622,7 +622,7 @@
   <script>
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
     // @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
-    const { frames: shots, people: initial, fields, scenario: cfg, sqlite, cohorts } = __ARCHIVE__;
+    const { frames: shots, people: initial, fields, scenario: cfg, sqlite, cohorts, naming } = __ARCHIVE__;
     let people = initial;
     const $ = (id) => document.getElementById(id);
     const last = shots.length - 1,
@@ -643,8 +643,14 @@
     const status = (s) =>
       s.married ? "Gift" : s.partner ? (cfg.family ? "Sambo" : "I par") : "Utan partner";
     // @spec SPEC-042#REQ-002 @adr ADR-017#DEC-002
-    const first = (id) => people[id].name.split(" ")[0];
-    const personName = (id) => people[id].name;
+    // @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+    const personName = (id) => {
+      const p = people[id];
+      if (sqlite) return p.name;
+      const change = p.events.findLast((e) => e[0] <= current() && e[1] === "name_change");
+      return change ? change[3] : p.name;
+    };
+    const first = (id) => personName(id).split(" ")[0];
 
     // @spec SPEC-041#REQ-002 @adr ADR-016#DEC-003
     function face(id, size = 42) {
@@ -715,13 +721,15 @@
           .reverse()
           .map(([t, k, other, detail]) => {
             const title =
-              k === "start"
-                ? "Med vid starten"
-                : k === "moves"
-                  ? "Flyttade till " + (detail === "city" ? "staden" : "landet")
-                  : detail === "blended"
-                    ? "Bildade par med tidigare barn"
-                    : labels[k];
+              k === "name_change"
+                ? "Bytte namn till " + detail
+                : k === "start"
+                  ? "Med vid starten"
+                  : k === "moves"
+                    ? "Flyttade till " + (detail === "city" ? "staden" : "landet")
+                    : detail === "blended"
+                      ? "Bildade par med tidigare barn"
+                      : labels[k];
             const route = routes[detail] ? " · " + routes[detail] : "";
             const date = year(Math.max(0, t - 1));
             const peer = other
@@ -816,7 +824,8 @@
       for (const e of historyOf(id)) if (e[1] === "child") add(e[2], "Barn");
       $("person").innerHTML =
         `<section class="panel"><div class="row profile">${face(id, 100)}<div class="fill">
-   <div class="label">Person #${id} · Årskull ${p.cohort}</div><h1>${personName(id)}</h1><p class="meta">${meta}</p></div></div>
+   <div class="label">Person #${id} · Årskull ${p.cohort}</div><h1>${personName(id)}</h1><p class="meta">${meta}</p>
+   ${p.source ? "<small>Tilltalsnamn · " + p.source + "</small>" : ""}</div></div>
    <div class="row family wrap"><h3>Familj</h3>${kin.join("") || '<span class="small">Inga registrerade familjeband här ännu.</span>'}</div></section>
    <div class="sections"><section class="panel block"><div class="row between"><h2>Livshändelser</h2><button class="link" id="toggle">${full ? "Höjdpunkter" : "Visa alla"}</button></div><div id="events">${highlights(id)}</div></section>
    <section class="panel block"><h2>Ekonomi</h2>${finances(id, s)}</section></div>`;
@@ -1049,7 +1058,11 @@
         "Stresstest med solo = 1. Varje berättigad person påbörjar behandling varje möjligt steg. " +
         $("description").textContent;
     }
-    $("scenario").textContent = JSON.stringify(cfg, null, 2);
+    // @spec SPEC-043#REQ-001 @adr ADR-018#DEC-001
+    if (naming)
+      $("description").textContent +=
+        " Namnen är syntetiska. SCB avser fördelningen inom publicerade namnlistor. Lånat år betyder att årskullen ligger utanför serien. Namntraditioner, arv och byten är scenarioantaganden.";
+    $("scenario").textContent = JSON.stringify(naming ? { ...cfg, naming } : cfg, null, 2);
     $("info").onclick = () => {
       pause();
       $("about").showModal();

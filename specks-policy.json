@@ -1,6 +1,9 @@
 {
   "version": 1,
   "rules": [
+    {"path":"nativity/scb-names.json","role":"config","trace":true},
+    {"path":"examples/namn.json","role":"config","trace":true},
+    {"path":"docs/tidssteg-44.csv","role":"config","trace":true},
     {
       "path": "tests/integration/test_livslopp_db.py",
       "role": "non-unit",

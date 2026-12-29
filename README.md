@@ -1,5 +1,7 @@
 # nativity-simulation
 
+**[Varför växer befolkningen och varför spelar tidssteget roll?](docs/tillvaxt-tidssteg.md)** · 48 motprov och en kontroll med identiska väntetider. [Historiska namn och familjenamn i Livslopp](docs/namn.md).
+
 **[Kör Livslopp med SQLite](docs/livslopp.md)** · Följ generationer från ett lokalt arkiv. Se uppmätt kapacitet och körkommandon.
 
 **[Öppna Livslopp och följ en simulerad familj](docs/familjeliv.md)** · Utforska befolkningen, klicka på anhöriga och följ ekonomin över tid i en lokal HTML-fil.

@@ -1,5 +1,8 @@
 # Operator documentation
 
+- [Namn efter årskull, tradition och vigsel](namn.md)
+- [Befolkningstillväxt, graviditetsutfall och tidssteg](tillvaxt-tidssteg.md)
+
 - [Livslopp med SQLite, släktlinjer och lokal kapacitet](livslopp.md)
 
 - [Livslopp, familjehändelser och två hem efter en separation](familjeliv.md)

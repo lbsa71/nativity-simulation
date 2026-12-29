@@ -13,6 +13,8 @@ python -m nativity.livslopp outputs/Livslopp-1000-4-90.sqlite --open
 
 **Om filen redan finns räcker andra raden.** Välj ett nytt filnamn för en ny simulering. Lägg till `--port 8842` för en fast port. Normalt väljer operativsystemet en ledig port. Adressen skrivs i terminalen och fungerar medan läsaren körs. Avsluta med Ctrl+C. Endast lokala anslutningar till 127.0.0.1 används. Öppna egna genererade arkiv.
 
+[Nya körningar använder svenska namnvikter och ärvda efternamn](namn.md). Namnen i exemplen nedan kommer från det äldre kapacitetsprovet. ID och släktlänkar är oförändrade.
+
 Sök efter **#6710** vid slutläget i kvartalskörningen ovan. Klicka på far, far, mor och mor. Du kan följa fem generationer i samma släktlinje.
 
 | ID | Syntetiskt namn | Årskull |
@@ -23,7 +25,7 @@ Sök efter **#6710** vid slutläget i kvartalskörningen ovan. Klicka på far, f
 | 1047 | Moa Rosén | 2025 |
 | 822 | Moa Berg | 2000 |
 
-Välj ett årtal i händelselistan för att återvända till det första sparade läget efter händelsen. Tidslinjen börjar vid ingången till 2024 och slutar vid ingången till 2114. Ett namn kan återkomma. [Namnfunktionen](../nativity/explore.py) väljer bland 25 kvinnonamn, 25 mansnamn och 24 efternamn med hjälp av ID, modellerat kön och frö. Namnen kommer inte från SCB. Efternamnen ärvs inte. Släktskap fastställs av föräldra-ID.
+Välj ett årtal i händelselistan för att återvända till det första sparade läget efter händelsen. Tidslinjen börjar vid ingången till 2024 och slutar vid ingången till 2114. Ett namn kan återkomma. I arkivversion 1 valdes illustrationernas namn från korta fasta listor. Släktskap fastställs av föräldra-ID.
 
 ## Vad SQLite förändrar
 
@@ -49,6 +51,8 @@ Sista läget var även det största sparade läget i varje prov. Unika personer 
 I det stora provet kan du söka efter **#92428** i slutläget. Följ mor, far, far, far och mor. Kedjan går från Leo Jansson (2112) via Elin Karlsson (2091), Elias Ahl (2067), Sam Persson (2046) och Nils Persson (2026) till Maja Berg (1996). Båda exempelkedjorna har kontrollerats i webbläsaren.
 
 Databasen för det stora provet innehöll 3 189 616 personlägen och 1 018 443 personhändelser. Medianen för att slå upp ett ID och skapa svaret med historik var 3,1 ms. En sida med 50 invånare och ett valt liv tog 5,9 ms. En namnsökning på Ellen tog 14 ms och urvalet av personer som upplevt skilsmässa tog 556 ms. Mätningarna använder read_page inklusive JSON-kodning vid slutläget, 20 anrop för ID respektive sida och 6 för vardera filtret. Webbläsarens rendering och nätverkstid tillkommer. Cache och annan belastning påverkar tiderna.
+
+[Tillväxten och effekten av tidssteg har nu undersökts i 48 motprov](tillvaxt-tidssteg.md).
 
 ## Praktiskt val av storlek
 

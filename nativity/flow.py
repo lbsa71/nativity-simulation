@@ -14,6 +14,7 @@ from .explore import Archive, render
 from .flow_events import World
 from .flow_graph import EDGES, NAMES
 from .flow_people import MOTIVES, Config, Person
+from .naming import NameBook
 from .storage import record
 
 # @spec SPEC-038#REQ-003 @adr ADR-015#DEC-003
@@ -161,6 +162,10 @@ def main() -> None:
     parser.add_argument("--history", type=Path)
     # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
     # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
+    # @spec SPEC-043#REQ-001 @adr ADR-018#DEC-001
+    parser.add_argument(
+        "--naming", type=Path, help="Optional naming traditions JSON for either viewer"
+    )
     viewer = parser.add_mutually_exclusive_group()
     viewer.add_argument("--explore", type=Path, help="Standalone HTML life viewer")
     viewer.add_argument("--sqlite", type=Path, help="Create a new SQLite life archive")
@@ -186,7 +191,14 @@ def main() -> None:
     try:
         paths = [
             file.resolve()
-            for file in (args.output, args.config, args.history, args.explore, args.sqlite)
+            for file in (
+                args.output,
+                args.config,
+                args.history,
+                args.explore,
+                args.sqlite,
+                args.naming,
+            )
             if file
         ]
         if args.stride is not None and not (args.explore or args.sqlite):
@@ -206,12 +218,18 @@ def main() -> None:
         cfg = Config.parse(json.dumps(data))
         # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
         stride = cfg.ticks if args.stride is None else args.stride
-        archive = Archive(stride) if args.explore else None
+        # @spec SPEC-043#REQ-001 @adr ADR-018#DEC-001
+        if args.naming and not (args.explore or args.sqlite):
+            raise ValueError("--naming requires --explore or --sqlite")
+        book = NameBook.load(cfg.seed, args.naming) if args.sqlite or args.explore else None
+        archive = Archive(stride, book) if args.explore else None
         for path in (args.history, args.output, args.explore, args.sqlite):
             if path:
                 path.parent.mkdir(parents=True, exist_ok=True)
         with ExitStack() as stack:
-            sink = stack.enter_context(record(args.sqlite, stride)) if args.sqlite else archive
+            sink = (
+                stack.enter_context(record(args.sqlite, stride, book)) if args.sqlite else archive
+            )
             writer = None
             if args.history:
                 f = stack.enter_context(args.history.open("w", encoding="utf-8"))

@@ -43,6 +43,8 @@
 - [SPEC-040 Experimental family paths](SPEC-040.md)
 - [SPEC-041 Inspect a synthetic population offline](SPEC-041.md)
 - [SPEC-042 Follow multi-generation runs in SQLite](SPEC-042.md)
+- [SPEC-043 Dated synthetic names](SPEC-043.md)
+- [SPEC-044 Explain population growth and time steps](SPEC-044.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.

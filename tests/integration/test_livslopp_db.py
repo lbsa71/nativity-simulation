@@ -8,6 +8,7 @@ from nativity.explore import Archive
 from nativity.flow import run
 from nativity.flow_people import Config
 from nativity.livslopp import PAGE, Selection, connect, manifest, read_page
+from nativity.naming import NameBook
 from nativity.storage import record
 
 
@@ -57,6 +58,39 @@ class ArchiveTests(unittest.TestCase):
                     read_page(db, scenario, Selection(1))
             with self.assertRaises(FileExistsError), record(path, 1):
                 self.fail("overwrote a completed archive")
+
+    def test_dated_names_in_both_archives(self) -> None:
+        # @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+        cfg = Config(population=60, years=6, ticks=4, family={"marry": 1.0})
+        archive = Archive(1, NameBook.load(cfg.seed))
+        self.assertEqual(run(cfg, observer=archive.observe), run(cfg))
+        changed = [
+            (pid, e)
+            for pid, p in archive.people.items()
+            for e in p["events"]
+            if e[1] == "name_change"
+        ]
+        self.assertTrue(changed)
+        pid, event = changed[0]
+        before = archive.people[pid]["name"]
+        after = event[3]
+        self.assertNotEqual(before, after)
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "names.sqlite"
+            with record(path, 1, NameBook.load(cfg.seed)) as rec:
+                run(cfg, observer=rec.observe)
+            with closing(connect(path)) as db:
+                info = manifest(db)
+                for tick, name, other in [(event[0] - 1, before, after), (event[0], after, before)]:
+                    result = read_page(db, info["scenario"], Selection(tick, pid=pid, search=name))
+                    self.assertIn(pid, result["ids"])
+                    self.assertEqual(result["people"][pid]["name"], name)
+                    self.assertNotIn(
+                        pid, read_page(db, info["scenario"], Selection(tick, search=other))["ids"]
+                    )
+                for i, p in archive.people.items():
+                    result = read_page(db, info["scenario"], Selection(24, pid=i))
+                    self.assertEqual(result["people"][i]["events"], p["events"])
 
     def test_reject_incomplete(self) -> None:
         # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001

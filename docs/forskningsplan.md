@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+**[Tillväxt och tidssteg](tillvaxt-tidssteg.md)** har prövats över 90 år i 48 körningar. Årsavrundade graviditetsutfall förklarar en stor del av skillnaden i medelvärde. Prioritera interna händelsetider och separat rapportintervall före kalibrering. Kontrollera därefter startfamiljer, åldrar, första barn, tid mellan födslar och beslutet att fortsätta efter varje barn. [Namn i Livslopp](namn.md) har kontrollerats separat och påverkar inte födelserisker.
+
 **[Lokal uppföljning över generationer](livslopp.md)** fungerar nu med SQLite. Skilj teknisk kapacitet från empirisk giltighet. Innan en rikskörning behöver vi pröva ingående hushåll, överlevnad, pensioner och hur tidsstegen påverkar tillväxten. Prioritera en profilerad jämförelse med fasta frön och åldersspecifika referenser.
 
 **[Livslopp och familjevägar](familjeliv.md)** har prövats i 70 syntetiska körningar. Utan separationer ökade födda i alla tio fröpar, främst genom fler syskon. Solobehandling var ovanlig i grundfallet. Nästa prövning kräver ingående familjer och åldersstruktur. Håll senare års skilsmässor, barn som berörs av separation och födda efter behandling utanför kalibreringen. Beslut om empiriska antaganden kvarstår.

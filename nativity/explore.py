@@ -7,6 +7,7 @@ from typing import Any, cast
 
 from .flow_events import World
 from .flow_people import Person
+from .naming import NameBook
 
 # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
 FIELDS = (
@@ -60,8 +61,24 @@ def snapshot(p: Person) -> list[Any]:
     return [round(v) if isinstance(v, float) else v for v in (getattr(p, k) for k in FIELDS)]
 
 
+def person_label(p: Person, w: World, book: NameBook | None) -> tuple[str, str]:
+    # @spec SPEC-043#REQ-001 @adr ADR-018#DEC-001
+    if book is None:
+        return display_name(p.id, p.female, w.cfg.seed), ""
+    year = w.cfg.start + max(0, w.index - 1) // w.cfg.ticks
+    identity = book.enter(
+        p.id, p.female, p.cohort, year, p.mother, p.father, immigrant=bool(w.index and not p.mother)
+    )
+    source = identity.tradition
+    if identity.reference:
+        source += f" {identity.reference}"
+        if identity.reference != p.cohort:
+            source += " (lånat år)"
+    return identity.full, source
+
+
 def event_rows(
-    e: dict[str, Any], residents: Container[int]
+    e: dict[str, Any], residents: Container[int], book: NameBook | None = None
 ) -> Iterator[tuple[int, int, str, int, str]]:
     # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
     pid, t, kind = e["person"], e["tick"], e["event"]
@@ -72,6 +89,11 @@ def event_rows(
     yield pid, t, kind, peer, detail
     if kind in PAIRED and peer:
         yield peer, t, kind, pid, detail
+    # @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+    if kind == "marriages" and book:
+        change = book.marry(pid, peer, t)
+        if change:
+            yield change[0], t, "name_change", 0, change[1]
     if kind in {"deaths", "emigrants"} and peer:
         yield peer, t, "partner_" + kind, pid, ""
     if kind == "born":
@@ -81,25 +103,28 @@ def event_rows(
 
 
 class Archive:
-    def __init__(self, stride: int):
+    def __init__(self, stride: int, book: NameBook | None = None):
         # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
         if type(stride) is not int or stride < 1:
             raise ValueError("stride must be a positive integer")
         self.stride = stride
+        self.book = book
         self.people: dict[int, dict[str, Any]] = {}
         self.data: dict[str, Any] = {"frames": [], "people": self.people, "fields": FIELDS}
 
-    def enter(self, p: Person, tick: int) -> None:
-        # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
+    def enter(self, p: Person, w: World) -> None:
+        # @spec SPEC-043#REQ-001 @adr ADR-018#DEC-001
+        name, source = person_label(p, w, self.book)
         self.people[p.id] = dict(
             mother=p.mother,
             father=p.father,
             born=p.born,
             cohort=p.cohort,
             female=p.female,
-            entered=tick,
+            entered=w.index,
             exit=None,
-            name=display_name(p.id, p.female, self.data["scenario"]["seed"]),
+            name=name,
+            source=source,
             events=[],
         )
 
@@ -107,13 +132,14 @@ class Archive:
         # @spec SPEC-041#REQ-001 @adr ADR-016#DEC-003
         if w.index == 0:
             self.data["scenario"] = asdict(w.cfg)
+            self.data["naming"] = self.book.options if self.book else None
             for person in w.people.values():
-                self.enter(person, 0)
+                self.enter(person, w)
         for event in w.log:
             if event["event"] in ("born", "immigrants"):
-                self.enter(w.people[cast(int, event["person"])], w.index)
+                self.enter(w.people[cast(int, event["person"])], w)
             # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
-            for pid, t, kind, peer, detail in event_rows(event, w.people):
+            for pid, t, kind, peer, detail in event_rows(event, w.people, self.book):
                 self.people[pid]["events"].append([t, kind, peer, detail])
                 if kind in {"deaths", "emigrants"}:
                     self.people[pid]["exit"] = t

@@ -8,16 +8,17 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import cast
 
-from .explore import FIELDS, display_name, event_rows, snapshot
+from .explore import FIELDS, event_rows, person_label, snapshot
 from .flow_events import World
 from .flow_people import Person
+from .naming import NameBook
 
 # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
 SCHEMA = """
 CREATE TABLE metadata (version INTEGER, scenario TEXT, fields TEXT);
 CREATE TABLE people (
  id INTEGER PRIMARY KEY, born REAL, cohort INTEGER, female INTEGER, mother INTEGER,
- father INTEGER, entered INTEGER, exit INTEGER, name TEXT, search TEXT
+ father INTEGER, entered INTEGER, exit INTEGER, name TEXT, search TEXT, source TEXT
 );
 CREATE TABLE frames (
  tick INTEGER PRIMARY KEY, population INTEGER, minors INTEGER, pairs INTEGER, married INTEGER
@@ -29,21 +30,37 @@ CREATE TABLE states (
 CREATE INDEX life ON states(id,tick);
 CREATE TABLE events (id INTEGER, tick INTEGER, kind TEXT, peer INTEGER, detail TEXT);
 CREATE INDEX timeline ON events(id,tick);
+-- @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
+CREATE INDEX renames ON events(id,tick) WHERE kind='name_change';
+CREATE TABLE naming(options TEXT);
 """
 
 
 class Recorder:
-    def __init__(self, db: sqlite3.Connection, stride: int):
+    def __init__(self, db: sqlite3.Connection, stride: int, book: NameBook | None):
         # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
         self.db = db
+        self.book = book
         self.stride = stride
 
     def enter(self, p: Person, w: World) -> None:
         # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
-        name = display_name(p.id, p.female, w.cfg.seed)
+        # @spec SPEC-043#REQ-001 @adr ADR-018#DEC-001
+        name, source = person_label(p, w, self.book)
         self.db.execute(
-            "INSERT INTO people VALUES (?,?,?,?,?,?,?,NULL,?,?)",
-            (p.id, p.born, p.cohort, p.female, p.mother, p.father, w.index, name, name.lower()),
+            "INSERT INTO people VALUES (?,?,?,?,?,?,?,NULL,?,?,?)",
+            (
+                p.id,
+                p.born,
+                p.cohort,
+                p.female,
+                p.mother,
+                p.father,
+                w.index,
+                name,
+                name.lower(),
+                source,
+            ),
         )
 
     def observe(self, w: World) -> None:
@@ -57,7 +74,9 @@ class Recorder:
                 self.enter(w.people[cast(int, e["person"])], w)
             elif e["event"] in ("deaths", "emigrants"):
                 db.execute("UPDATE people SET exit=? WHERE id=?", (w.index, e["person"]))
-            db.executemany("INSERT INTO events VALUES (?,?,?,?,?)", event_rows(e, w.people))
+            db.executemany(
+                "INSERT INTO events VALUES (?,?,?,?,?)", event_rows(e, w.people, self.book)
+            )
         final = w.index == w.cfg.years * w.cfg.ticks
         if w.index % self.stride and not final:
             return
@@ -88,19 +107,24 @@ class Recorder:
             ),
         )
         if final:
+            # @spec SPEC-043#REQ-002 @adr ADR-018#DEC-002
             db.execute(
-                "INSERT INTO metadata VALUES(1,?,?)",
+                "INSERT INTO naming VALUES(?)",
+                (json.dumps(self.book.options if self.book else None),),
+            )
+            db.execute(
+                "INSERT INTO metadata VALUES(2,?,?)",
                 (json.dumps(asdict(w.cfg)), json.dumps(FIELDS)),
             )
         db.commit()
 
 
 @contextmanager
-def record(path: Path, stride: int) -> Iterator[Recorder]:
+def record(path: Path, stride: int, book: NameBook | None = None) -> Iterator[Recorder]:
     # @spec SPEC-042#REQ-001 @adr ADR-017#DEC-001
     if stride < 1:
         raise ValueError("stride must be positive")
     path.touch(exist_ok=False)
     with closing(sqlite3.connect(path)) as db:
         db.executescript(SCHEMA)
-        yield Recorder(db, stride)
+        yield Recorder(db, stride, book)
