@@ -8,6 +8,10 @@ En fast önskan är ett jämförelsefall. I fas 1 A–C hålls fördelningen av 
 
 Prioritera frågan om [vem som behöver motivera sitt val](normer.md) och följ [förlossningsrädsla och vårderfarenheter](forlossning.md) redan före första graviditeten. [Litteraturkartan för familjers vardag](aterkopplingar-evidens.md) anger vilka mellanled som kan observeras. Nästa prövning är att inventera jämförbara frågor före och efter beslut i svenska material. Registrera vilka som faktiskt har fått frågorna. Begränsa slutsatsen till avsikt eller födsel om mått på längtan, undvikande eller försöksstart saknas.
 
+### Flytt och sociala nätverk
+
+[Stad, land och ett meningsfullt liv utan barn](stad-och-land.md) kopplar inrikes flytt till bostad, partner, vänner och normer. Pröva först ren omflyttning med oförändrade födslar i riket. Jämför sedan ändrade materiella villkor och ändrade sociala kontakter separat och i samspel. Följ var beslutet fattades och var barnet föddes.
+
 ## Arbetshypotes om välfärd, jämlikhet och teknik
 
 Kan den moderna jämlika välfärdsstaten och teknikutvecklingen tillsammans göra att färre barn föds, även om den grundläggande barnönskan är stabil? Det finns flera tänkbara vägar. De kan ha olika betydelse för första barnet och för beslutet om ytterligare ett barn.

@@ -4,6 +4,8 @@
 
 Detta är vår hypotes, formulerad i nutida språk. Frågorna är inga belagda citat från 1826. [Barnönskan, särskilt D5 och D7](barnonskan.md) · [Föräldraideal och omgivning](aterkopplingar-evidens.md) · [Historisk spårbarhet](forskningssparbarhet.md)
 
+Fördjupning om [stad, land och ett meningsfullt liv utan barn](stad-och-land.md). Hur påverkar ortens storlek vilka förebilder, vänner och potentiella partner man möter?
+
 ## Tre förändringar som kan gå i olika takt
 
 1. **Vad andra förväntar sig.** Den som väljer ett barnfritt liv kan möta färre krav på att försvara beslutet.
