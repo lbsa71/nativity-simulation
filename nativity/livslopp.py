@@ -198,6 +198,15 @@ def read_page(db: sqlite3.Connection, cfg: dict[str, Any], q: Selection) -> dict
             (selected, q.tick),
         )
         p["events"] = [list(e) for e in events]
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        p["parent_exits"] = {
+            pid: [tick, kind]
+            for pid, tick, kind in db.execute(
+                """SELECT id,tick,kind FROM events WHERE id IN (?,?) AND tick<=?
+                AND kind IN ('deaths','emigrants')""",
+                (p["mother"], p["father"], q.tick),
+            )
+        }
         relatives = {p["mother"], p["father"], *(event[2] for event in p["events"])}
         if selected in states:
             relatives.add(states[selected][FIELDS.index("partner")])

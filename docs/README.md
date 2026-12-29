@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Föräldrar och tidigare generationer vid start](startfamiljer.md)
+
 - [Historisk kalibrering och given migration](historisk-kalibrering.md)
 
 - [Ålderspyramid och tidsbegränsade störningar](chocker.md)

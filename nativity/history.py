@@ -32,7 +32,7 @@ def rates(data: Series) -> dict[str, float]:
     )
 
 
-def run(job: tuple[int, float, str, int, dict[str, float]]) -> list[Row]:
+def run(job: tuple[int, float, str, int, dict[str, float]], *, ancestry: bool = False) -> list[Row]:
     # @spec SPEC-050#REQ-002 @adr ADR-024#DEC-002
     seed, attempt, mode, years, base = job
     cfg = Config(
@@ -43,6 +43,8 @@ def run(job: tuple[int, float, str, int, dict[str, float]]) -> list[Row]:
         seed=seed,
         population=N,
         opening="SE2012",
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        ancestry=ancestry,
         opening_shift=1,
         family={},
         stopping={},

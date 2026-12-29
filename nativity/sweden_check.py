@@ -24,6 +24,8 @@ def trial(
         clock="continuous",
         seed=seed,
         opening="SE2024",
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        ancestry=False,
         family={},
         stopping={} if case == "choice" else None,
     )

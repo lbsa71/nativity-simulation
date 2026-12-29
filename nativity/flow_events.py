@@ -236,6 +236,8 @@ class World(Population):
                     abs(a.born - b.born) > 12
                     or (a.mother and a.mother == b.mother)
                     or (a.father and a.father == b.father)
+                    # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+                    or (self.cfg.ancestry and self.related(a, b))
                 ):
                     continue
                 self.events["meet_eligible"] += 1

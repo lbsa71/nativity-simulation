@@ -6,6 +6,7 @@
   "seed": 71,
   "clock": "continuous",
   "opening": "SE2024",
+  "ancestry": false,
   "family": {},
   "stopping": {},
   "shocks": [

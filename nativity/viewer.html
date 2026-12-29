@@ -767,7 +767,8 @@
     };
     const routes = { ivf: "IVF", iui: "insemination", opening: "graviditet vid start" };
     function highlights(id) {
-      const list = historyOf(id).filter(
+      // @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+      const list = historyOf(id).filter(e=>!e[1].startsWith("prior_loss_")).filter(
         (e) =>
           full ||
           (!["plan_open", "attempts", "deliveries", "pregnancy_exit"].includes(e[1]) &&
@@ -879,8 +880,24 @@
           );
       }
       add(s?.partner, "Partner");
-      add(p.mother, "Mor");
-      add(p.father, "Far");
+      // @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+      const openingKin = cfg.ancestry && p.entered === 0;
+      const missing = [];
+      for (const [key,label] of [["mother","Mor"],["father","Far"]]) {
+        const parent = p[key];
+        if (!parent) {
+          if (openingKin) {
+            const loss = historyOf(id).some(e=>e[1] === "prior_loss_"+key);
+            missing.push(label + (loss ? " antas ha avlidit före start" : " saknar länk, orsak okänd"));
+          }
+          continue;
+        }
+        const exit = sqlite ? p.parent_exits?.[parent] :
+          historyOf(parent).find(e=>["deaths","emigrants"].includes(e[1]));
+        add(parent, exit ? label+" · "+labels[exit[1]]+" "+year(exit[0]-1) : label);
+      }
+      const kinNote = openingKin ? "Föräldralänkar vid start är uppskattade."+
+        (missing.length ? " "+missing.join(". ")+".": "") : "";
       for (const e of historyOf(id)) if (["initial_child", "child"].includes(e[1])) add(e[2], "Barn");
       $("person").innerHTML =
         `<section class="panel"><div class="row profile">${face(id, 100)}<div class="fill">
@@ -888,7 +905,8 @@
    ${p.source ? "<small>Tilltalsnamn · " + p.source + "</small>" : ""}
    ${decision ? "<p>Senaste beslut · " + labels[decision[1]] + "</p>" : ""}
    </div></div>
-   <div class="row family wrap"><h3>Familj</h3>${kin.join("") || '<span class="small">Inga registrerade familjeband här ännu.</span>'}</div></section>
+   <div class="row family wrap"><h3>Familj</h3>${kin.join("") || '<span class="small">Inga registrerade familjeband här ännu.</span>'}
+   ${kinNote ? '<span class="small" style="flex-basis:100%">'+kinNote+'</span>' : ""}</div></section>
    <div class="sections"><section class="panel block"><div class="row between"><h2>Livshändelser</h2><button class="link" id="toggle">${full ? "Höjdpunkter" : "Visa alla"}</button></div><div id="events">${highlights(id)}</div></section>
    <section class="panel block"><h2>Ekonomi</h2>${finances(id, s)}</section></div>`;
       $("toggle").onclick = () => {

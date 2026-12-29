@@ -48,6 +48,8 @@ def settings(case: str, seed: int, years: int) -> Config:
         ticks=4,
         clock="continuous",
         opening="SE2024",
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        ancestry=False,
         family={},
         stopping={},
         rates=rates,

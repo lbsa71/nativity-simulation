@@ -1,6 +1,9 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/ancestry53.csv","role":"config","trace":true},
+    {"path":"nativity/parents.csv","role":"config","trace":true},
+    {"path":"examples/slakt.json","role":"config","trace":true},
     {"path":"docs/exposure.csv","role":"config","trace":true},
     {"path":"docs/backtest.csv","role":"config","trace":true},
     {"path":"nativity/annual.csv","role":"config","trace":true},

@@ -6,6 +6,7 @@
   "seed": 401,
   "clock": "continuous",
   "opening": "SE2012",
+  "ancestry": false,
   "opening_shift": 1,
   "family": {},
   "stopping": {},

@@ -121,6 +121,8 @@ class Config:
     shocks: list[Shock] = field(default_factory=list)
     # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
     migration: str = "free"
+    # @spec SPEC-053#REQ-001 @adr ADR-027#DEC-001
+    ancestry: bool | None = None
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -141,6 +143,11 @@ class Config:
                 raise ValueError("population, start, years and ticks must be positive integers")
         # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
         check(self.shocks, self.ticks)
+        # @spec SPEC-053#REQ-001 @adr ADR-027#DEC-001
+        if self.ancestry is None:
+            self.ancestry = bool(self.opening)
+        if type(self.ancestry) is not bool or (self.ancestry and not self.opening):
+            raise ValueError("ancestry needs a Swedish opening and a boolean")
         if type(self.seed) is not int or type(self.split_first) is not bool:
             raise ValueError("invalid seed or split_first")
         # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
@@ -313,6 +320,8 @@ class Population:
         # @spec SPEC-039#REQ-001 @adr ADR-015#DEC-004
         self.norm = {z: self.net.start("norm") for z in ZONES}
         self.people: dict[int, Person] = {}
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        self.parents: dict[int, set[int]] = {}
         # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
         self.observed_splits = dict.fromkeys(ZONES, 0.0)
         self.just_split: set[int] = set()
@@ -344,6 +353,11 @@ class Population:
             from .sweden import seed
 
             seed(self)
+            # @spec SPEC-053#REQ-001 @adr ADR-027#DEC-001
+            if self.cfg.ancestry:
+                from .ancestry import link
+
+                link(self)
             for child in self.people.values():
                 for pid in (child.mother, child.father):
                     if pid:
@@ -392,7 +406,26 @@ class Population:
             p.owner = rng.random() < self.cfg.rates["owner"]
             p.savings = rng.random() * 150_000
         self.people[p.id] = p
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        if mother and self.cfg.ancestry:
+            self.remember(p)
         return p
+
+    def remember(self, p: Person) -> None:
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        if p.mother or p.father:
+            self.parents[p.id] = {p.mother, p.father} - {0}
+
+    def ancestors(self, p: Person) -> set[int]:
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        parents = self.parents.get(p.id, set())
+        return parents.union(*(self.parents.get(i, set()) for i in parents))
+
+    def related(self, a: Person, b: Person) -> bool:
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        from .ancestry import close_kin
+
+        return close_kin(a.id, self.ancestors(a), b.id, self.ancestors(b))
 
     def event(self, p: Person, kind: str, **details: object) -> None:
         # @spec SPEC-038#REQ-003 @adr ADR-015#DEC-003

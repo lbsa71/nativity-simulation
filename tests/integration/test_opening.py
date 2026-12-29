@@ -6,6 +6,66 @@ from nativity.sweden import load
 
 
 class SwedenTests(unittest.TestCase):
+    def test_adult_kin(self) -> None:
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        from collections import defaultdict
+
+        for year in (2012, 2024):
+            cfg = Config(start=year, opening=f"SE{year}", family={}, seed=401, population=5000)
+            old = World(
+                Config(
+                    start=year,
+                    opening=f"SE{year}",
+                    family={},
+                    seed=401,
+                    population=5000,
+                    ancestry=False,
+                )
+            )
+            w = World(cfg)
+            children: dict[int, list[float]] = defaultdict(list)
+            links = 0
+            self.assertEqual(len(w.people), 5000)
+            self.assertFalse(w.events)
+            for p in w.people.values():
+                before = old.people[p.id]
+                self.assertEqual(
+                    (p.parity, p.partner, p.zone, p.born, p.pregnancy, p.trying),
+                    (
+                        before.parity,
+                        before.partner,
+                        before.zone,
+                        before.born,
+                        before.pregnancy,
+                        before.trying,
+                    ),
+                )
+                if year - p.born < 18:
+                    self.assertEqual((p.mother, p.father), (before.mother, before.father))
+                elif p.mother or p.father:
+                    links += 1
+                for pid in (p.mother, p.father):
+                    if pid:
+                        self.assertLess(pid, p.id)
+                        self.assertGreaterEqual(p.born - w.people[pid].born, 16)
+                        self.assertEqual(w.people[pid].female, pid == p.mother)
+                        children[pid].append(p.born)
+                if p.mother and p.father and w.people[p.mother].partner == p.father:
+                    self.assertLessEqual(w.people[p.mother].relation_since, p.born)
+                    self.assertEqual(
+                        w.people[p.mother].relation_since, w.people[p.father].relation_since
+                    )
+                if p.partner:
+                    self.assertFalse(w.related(p, w.people[p.partner]))
+            self.assertGreater(links, 1000)
+            for pid, dates in children.items():
+                self.assertLessEqual(len(dates), w.people[pid].parity)
+                dates.sort()
+                self.assertTrue(all(b - a >= 1.25 for a, b in zip(dates, dates[1:], strict=False)))
+            self.assertEqual(
+                sum(map(len, children.values())), sum(e["event"] == "initial_child" for e in w.log)
+            )
+
     def test_histories(self) -> None:
         # @spec SPEC-050#REQ-001 @adr ADR-024#DEC-001
         from pathlib import Path
@@ -51,6 +111,8 @@ class SwedenTests(unittest.TestCase):
         template = Path(__file__).resolve().parents[2] / "nativity" / "viewer.html"
         html = render(archive.data, template.read_text(encoding="utf-8"))
         self.assertIn("Historiskt sammanhang", html)
+        # @spec SPEC-053#REQ-002 @adr ADR-027#DEC-002
+        self.assertIn("Föräldralänkar vid start", html)
 
     def test_scoped_opening(self) -> None:
         # @spec SPEC-046#REQ-001 @adr ADR-020#DEC-001
