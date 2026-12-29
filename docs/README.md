@@ -7,6 +7,7 @@
 - [README draft review and decisions requiring approval](specks-draft-review.md)
 - [Spårbarhet för forskningsunderlag, partnerhypotes och svenska datakällor](forskningssparbarhet.md)
 - [Forskningsplan för Nativity](forskningsplan.md)
+- [Återkopplingar i familjebeslut, hypoteser och motprov](aterkopplingar.md)
 - [Årsvis individ- och hushållsmodell med svenska källor och validering](individmodell.md)
 - [Hushållens sparande, prislistor och kört bostadsprisprov](hushallssparande-bostadspriser.md)
 - [Konsumentverkets referensbudgetar och källfiler 2024–2027](konsumentverkets-referensbudget.md)

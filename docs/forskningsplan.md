@@ -12,6 +12,8 @@ Kan den moderna jämlika välfärdsstaten och teknikutvecklingen tillsammans gö
 
 Pröva mekanismerna var för sig och i samspel under samma övriga villkor. Följ önskan, försök, oplanerade födslar, ålder vid första födseln och fullbordat barnantal separat. En modell som förklarar uppskjutande behöver också prövas mot om födslarna tas igen senare. Låt samma mekanismer möta både historiska uppgångar och nedgångar utanför anpassningen. Val av källor, historiska institutionspaket och kriterier för prövningen ligger i de öppna forskningsbesluten. [Konkurrerande förklaringar](../specs/SPEC-023.md) · [Historiska motprov](../specs/SPEC-028.md) · [Prövning med konstant grundönskan](../specs/SPEC-029.md).
 
+På [kartan över återkopplingar](aterkopplingar.md) finns tio möjliga förstärkningar och fem bromsar. Varje hypotes har ett motprov. Börja med bostadskonkurrens och egen ekonomi, pendling och hjälp med hämtning samt föräldrakrav och försörjningstid. Pröva både hur villkoren samverkar i samma beslut och hur beslutet ändrar villkoren för nästa hushåll.
+
 ### Barnets roll i hushållet och kraven på föräldrarna
 
 Två kedjor kan förstärka varandra om föräldrarna räknar med att försörja varje barn under fler år och samtidigt upplever att varje år kräver mer av dem. Frågan inför ett syskon kan då bli ”Kan vi ge alla barn det vi redan har lovat det första?”.
