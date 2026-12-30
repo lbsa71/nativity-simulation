@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 576" role="img" aria-labelledby="title description">
+<!-- @spec SPEC-075#REQ-004 @adr ADR-049#DEC-004 -->
+<title id="title">Syskonfödslar i Sverige med observerade förstfödda</title>
+<desc id="description">Modellen med ekonomisk press missar nedgången 2022 med 5 463 barn. Felet minskar till 799 barn 2024. Utan denna ändring blir felet 7 550 barn 2024.</desc>
+<rect width="1060" height="576" fill="#faf9f4" rx="15"/>
+<g font-family="Segoe UI, sans-serif">
+<text x="32" y="45" fill="#1c3745" font-size="31" font-weight="700" text-anchor="start">Syskonfödslar i Sverige</text>
+<text x="32" y="80" fill="#1c3745" font-size="19" font-weight="400" text-anchor="start">Första barnet följer Sveriges utfall i båda körningarna. Antal andra och senare barn.</text>
+<rect x="390" y="130" width="342" height="380" fill="#eeeae1"/>
+<text x="400" y="121" fill="#776b56" font-size="15" font-weight="600" text-anchor="start">Ekonomiprovet börjar 2022</text>
+<path d="M88 500H735" stroke="#d0d7d3"/><text x="77" y="506" fill="#48616c" font-size="15" font-weight="400" text-anchor="end">54 000</text>
+<path d="M88 450H735" stroke="#d0d7d3"/><text x="77" y="456" fill="#48616c" font-size="15" font-weight="400" text-anchor="end">56 000</text>
+<path d="M88 400H735" stroke="#d0d7d3"/><text x="77" y="406" fill="#48616c" font-size="15" font-weight="400" text-anchor="end">58 000</text>
+<path d="M88 350H735" stroke="#d0d7d3"/><text x="77" y="356" fill="#48616c" font-size="15" font-weight="400" text-anchor="end">60 000</text>
+<path d="M88 300H735" stroke="#d0d7d3"/><text x="77" y="306" fill="#48616c" font-size="15" font-weight="400" text-anchor="end">62 000</text>
+<path d="M88 250H735" stroke="#d0d7d3"/><text x="77" y="256" fill="#48616c" font-size="15" font-weight="400" text-anchor="end">64 000</text>
+<path d="M88 200H735" stroke="#d0d7d3"/><text x="77" y="206" fill="#48616c" font-size="15" font-weight="400" text-anchor="end">66 000</text>
+<path d="M88 150H735" stroke="#d0d7d3"/><text x="77" y="156" fill="#48616c" font-size="15" font-weight="400" text-anchor="end">68 000</text>
+<text x="90" y="535" fill="#1c3745" font-size="16" font-weight="600" text-anchor="middle">2019</text><text x="210" y="535" fill="#1c3745" font-size="16" font-weight="600" text-anchor="middle">2020</text><text x="330" y="535" fill="#1c3745" font-size="16" font-weight="600" text-anchor="middle">2021</text><text x="450" y="535" fill="#1c3745" font-size="16" font-weight="600" text-anchor="middle">2022</text><text x="570" y="535" fill="#1c3745" font-size="16" font-weight="600" text-anchor="middle">2023</text><text x="690" y="535" fill="#1c3745" font-size="16" font-weight="600" text-anchor="middle">2024</text><polyline points="90,165 210,168 330,189 450,205 570,227 690,275" fill="none" stroke="#84674c" stroke-width="4" stroke-dasharray="8 5"/>
+<circle cx="90" cy="165" r="5" fill="#84674c" stroke="white" stroke-width="1.5"/><circle cx="210" cy="168" r="5" fill="#84674c" stroke="white" stroke-width="1.5"/><circle cx="330" cy="189" r="5" fill="#84674c" stroke="white" stroke-width="1.5"/><circle cx="450" cy="205" r="5" fill="#84674c" stroke="white" stroke-width="1.5"/><circle cx="570" cy="227" r="5" fill="#84674c" stroke="white" stroke-width="1.5"/><circle cx="690" cy="275" r="5" fill="#84674c" stroke="white" stroke-width="1.5"/><path d="M700 275L746 275" fill="none" stroke="#84674c"/>
+<text x="757" y="281" fill="#84674c" font-size="18" font-weight="600" text-anchor="start">Utan tillägg</text><text x="1032" y="281" fill="#84674c" font-size="18" font-weight="700" text-anchor="end">62 994</text>
+<polyline points="330,189 450,221 570,398 690,444" fill="none" stroke="#bd531e" stroke-width="4" />
+<circle cx="330" cy="189" r="5" fill="#bd531e" stroke="white" stroke-width="1.5"/><circle cx="450" cy="221" r="5" fill="#bd531e" stroke="white" stroke-width="1.5"/><circle cx="570" cy="398" r="5" fill="#bd531e" stroke="white" stroke-width="1.5"/><circle cx="690" cy="444" r="5" fill="#bd531e" stroke="white" stroke-width="1.5"/><path d="M700 444L746 432" fill="none" stroke="#bd531e"/>
+<text x="757" y="438" fill="#bd531e" font-size="18" font-weight="600" text-anchor="start">Med ekonomisk press</text><text x="1032" y="438" fill="#bd531e" font-size="18" font-weight="700" text-anchor="end">56 243</text>
+<polyline points="90,200 210,232 330,188 450,358 570,445 690,464" fill="none" stroke="#00656a" stroke-width="4" />
+<circle cx="90" cy="200" r="5" fill="#00656a" stroke="white" stroke-width="1.5"/><circle cx="210" cy="232" r="5" fill="#00656a" stroke="white" stroke-width="1.5"/><circle cx="330" cy="188" r="5" fill="#00656a" stroke="white" stroke-width="1.5"/><circle cx="450" cy="358" r="5" fill="#00656a" stroke="white" stroke-width="1.5"/><circle cx="570" cy="445" r="5" fill="#00656a" stroke="white" stroke-width="1.5"/><circle cx="690" cy="464" r="5" fill="#00656a" stroke="white" stroke-width="1.5"/><path d="M700 464L746 477" fill="none" stroke="#00656a"/>
+<text x="757" y="483" fill="#00656a" font-size="18" font-weight="600" text-anchor="start">Sverige</text><text x="1032" y="483" fill="#00656a" font-size="18" font-weight="700" text-anchor="end">55 444</text>
+<text x="32" y="563" fill="#48616c" font-size="14" font-weight="400" text-anchor="start">Källa  HFD Sverige och Nativity  ·  1 000 jämförelsebanor per scenario</text></g></svg>

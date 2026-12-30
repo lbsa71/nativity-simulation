@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Syskonfödslar och ekonomiskt utrymme före graviditeten](syskon-ekonomi.md)
+
 - [Var avviker Nativity från Sverige?](avvikelser.md) · [Sökbar jämförelse](avvikelser.html) · [Parameterlista](inventory74.csv)
 
 - [Första barnet, parbildning, arbete, boende och uppskjutande](forsta-barnet.md)

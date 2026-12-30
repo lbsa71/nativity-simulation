@@ -1,5 +1,9 @@
 # Forskningsplan för Nativity
 
+[Syskonbeslutet och hushållsekonomin 2022–2024](syskon-ekonomi.md) Med givna förstfödda minskar syskonfelet 2022 med 11 % när priser, räntor, boende och inkomster tas med. Effekten blir större 2023–2024. Alla 27 scenarier missar det gemensamma målet.
+
+Nästa steg är att pröva om uppgången 2021 flyttade syskonfödslar från 2022. Följ årskullar efter tid sedan senaste födsel och jämför inom samma intervall. Håll isär 1→2 och 2→3. Pröva exponering för lån och elprisområden mot grupper med lägre kostnadsökningar. Behåll de tidigare felgränserna.
+
 [Var avviker Nativity från Sverige?](avvikelser.md) · [Sökbar jämförelse](avvikelser.html) · [Parameterlista](inventory74.csv)
 
 Nästa prov ska skilja syskonfelet 2022 från ökningen av förstfödda 2023–2024. Upprepa 1→2 och 2→3 med givna förstfödslar och pröva 0→1 för 25–34 år med bättre uppgifter om antalet barnlösa vid årsskiftet. Kontrollera dödsrisker för män 70–79 år och jämför upplåtelseformer inom hushållstyper innan vi ändrar generella parametrar.

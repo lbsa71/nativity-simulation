@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Syskonbeslutet och hushållsekonomin 2022–2024](docs/syskon-ekonomi.md) Med givna förstfödda minskar syskonfelet 2022 med 11 % när priser, räntor, boende och inkomster tas med. Effekten blir större 2023–2024. Alla 27 scenarier missar det gemensamma målet.
+
 [Var avviker Nativity från Sverige?](docs/avvikelser.md) · [Sökbar jämförelse](docs/avvikelser.html) · [Parameterlista](docs/inventory74.csv)
 
 Av 8 199 för många födda 2022 är 6 672 syskon. År 2024 dominerar i stället förstfödda. Jämför 30 riksscenarier, individkörningar och hushållsekonomi var för sig.

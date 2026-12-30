@@ -55,6 +55,9 @@ class Inputs:
     matched: bool = False
     # @spec SPEC-073#REQ-002 @adr ADR-047#DEC-002
     entry: dict[int, dict[int, float]] | None = None
+    # @spec SPEC-075#REQ-003 @adr ADR-049#DEC-003
+    forced_first: dict[int, list[int]] | None = None
+    yearly_plans: dict[int, Schedule] | None = None
 
 
 def composition(families: Families, year: int) -> Vector:
@@ -102,7 +105,10 @@ def trial(
             state = replace(state, rates=inputs.risks[y])
         if plan:
             # @spec SPEC-072#REQ-001 @adr ADR-046#DEC-001
-            fixed = None
+            # @spec SPEC-075#REQ-003 @adr ADR-049#DEC-003
+            fixed = inputs.forced_first[y] if inputs.forced_first is not None else None
+            if fixed is not None and (reference or inputs.entry or plan.rule != "conditional"):
+                raise ValueError("Incompatible first birth controls")
             if reference:
                 # @spec SPEC-072#REQ-005 @adr ADR-046#DEC-005
                 i = y - 2016
@@ -112,8 +118,9 @@ def trial(
                     int(reference.series["first"][i]),
                 )
             # @spec SPEC-073#REQ-002 @adr ADR-047#DEC-002
+            # @spec SPEC-075#REQ-003 @adr ADR-049#DEC-003
             counts, families = family_year(
-                plan,
+                inputs.yearly_plans[y] if inputs.yearly_plans is not None else plan,
                 families,
                 state.frame.residents,
                 first,

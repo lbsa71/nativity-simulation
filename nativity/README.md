@@ -1,5 +1,7 @@
 # Simulation code
 
+[Sibling pressure checks](../docs/syskon-ekonomi.md) use pressure_data.py for Swedish household inputs, pressure_budget.py for monthly cost changes and pressure_panel.py for the fixed and free first-birth runs. pressure_effects.py compares matched samples. pressure_observed.py handles the external checks.
+
 [Swedish discrepancy audit](../docs/avvikelser.md) uses audit_panel.py to compare national paths, historical individual runs and household benchmarks. Use audit_view.py on the aggregate tables for an offline comparison.
 
 [First births](../docs/forsta-barnet.md) uses entry_panel.py for the cohort comparisons and its --sales option for sale delays and purchase vintages. entry_context.py, entry_finance.py and entry_sales.py retrieve inputs. entry_rules.py sets first-birth risks, entry_effects.py compares matched paths and entry_observed.py audits the outcomes.

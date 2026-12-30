@@ -1,5 +1,7 @@
 # Var avviker Nativity från Sverige?
 
+[Uppföljning av syskonfelet 2022 och ekonomiska villkor](syskon-ekonomi.md)
+
 [Öppna den sökbara jämförelsen](avvikelser.html) · [Forskningsplan](forskningsplan.md) · [Specifikation](../specs/SPEC-074.md) · [Metodbeslut](../adrs/ADR-048.md)
 
 **Börja med syskonen 2022 och första barnet 2023–2024.** Riksmodellen ger 8 199 för många födda 2022. Av dessa är 6 672 syskon. Två år senare står första barnet ensamt för 10 312 av 19 263 för många födda. Att sänka alla födelserisker lika mycket skulle förvärra underskottet 2016–2018.
