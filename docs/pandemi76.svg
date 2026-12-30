@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 537" role="img" aria-labelledby="title description">
+<!-- @spec SPEC-076#REQ-003 @adr ADR-050#DEC-003 -->
+<title id="title">Syskonfödslar i Sverige 2019–2024</title>
+<desc id="description">Med tidigareläggning och återgång till arbetsplatsen får modellen en topp 2021 men överskattar antalet syskon med 1 233 det året och 3 093 nästa år. Av överskottet 2022 gäller 1 505 tredje barnet.</desc>
+<rect width="1060" height="537" rx="14" fill="#faf9f4"/>
+<g font-family="Segoe UI, sans-serif" fill="#183743"><text x="32" y="44" font-weight="700" font-size="30" text-anchor="start" fill="#183743">Toppen blir tydligare, men ligger för högt</text>
+<text x="32" y="76" font-weight="400" font-size="19" text-anchor="start" fill="#183743">Syskonfödslar med givna förstfödda i Sverige  •  tusental</text>
+<path d="M75 425H643" stroke="#d3d9d4"/>
+<text x="58" y="431" font-weight="400" font-size="16" text-anchor="end" fill="#183743">54</text>
+<path d="M75 385H643" stroke="#d3d9d4"/>
+<text x="58" y="391" font-weight="400" font-size="16" text-anchor="end" fill="#183743">56</text>
+<path d="M75 345H643" stroke="#d3d9d4"/>
+<text x="58" y="351" font-weight="400" font-size="16" text-anchor="end" fill="#183743">58</text>
+<path d="M75 305H643" stroke="#d3d9d4"/>
+<text x="58" y="311" font-weight="400" font-size="16" text-anchor="end" fill="#183743">60</text>
+<path d="M75 265H643" stroke="#d3d9d4"/>
+<text x="58" y="271" font-weight="400" font-size="16" text-anchor="end" fill="#183743">62</text>
+<path d="M75 225H643" stroke="#d3d9d4"/>
+<text x="58" y="231" font-weight="400" font-size="16" text-anchor="end" fill="#183743">64</text>
+<path d="M75 185H643" stroke="#d3d9d4"/>
+<text x="58" y="191" font-weight="400" font-size="16" text-anchor="end" fill="#183743">66</text>
+<path d="M75 145H643" stroke="#d3d9d4"/>
+<text x="58" y="151" font-weight="400" font-size="16" text-anchor="end" fill="#183743">68</text>
+<text x="93" y="454" font-weight="400" font-size="17" text-anchor="middle" fill="#183743">2019</text>
+<text x="198" y="454" font-weight="400" font-size="17" text-anchor="middle" fill="#183743">2020</text>
+<text x="303" y="454" font-weight="400" font-size="17" text-anchor="middle" fill="#183743">2021</text>
+<text x="408" y="454" font-weight="400" font-size="17" text-anchor="middle" fill="#183743">2022</text>
+<text x="513" y="454" font-weight="400" font-size="17" text-anchor="middle" fill="#183743">2023</text>
+<text x="618" y="454" font-weight="400" font-size="17" text-anchor="middle" fill="#183743">2024</text>
+<path d="M93,157 198,159 303,176 408,202 513,344 618,380 M154 109h26" stroke="#a15e23" stroke-width="3.7" fill="none" stroke-dasharray="7 5"/>
+<text x="187" y="115" font-weight="400" font-size="16" text-anchor="start" fill="#183743">Ekonomi</text>
+<path d="M93,157 198,157 303,151 408,249 513,355 618,375 M319 109h26" stroke="#00786e" stroke-width="3.7" fill="none" />
+<text x="352" y="115" font-weight="400" font-size="16" text-anchor="start" fill="#183743">+ timing och arbetsplats</text>
+<circle cx="93" cy="157" r="4.7" fill="#00786e"/>
+<circle cx="198" cy="157" r="4.7" fill="#00786e"/>
+<circle cx="303" cy="151" r="4.7" fill="#00786e"/>
+<circle cx="408" cy="249" r="4.7" fill="#00786e"/>
+<circle cx="513" cy="355" r="4.7" fill="#00786e"/>
+<circle cx="618" cy="375" r="4.7" fill="#00786e"/><path d="M93,185 198,211 303,176 408,311 513,381 618,396 M34 109h26" stroke="#173a49" stroke-width="3.7" fill="none" />
+<text x="67" y="115" font-weight="400" font-size="16" text-anchor="start" fill="#183743">Sverige</text>
+<circle cx="93" cy="185" r="4.7" fill="#173a49"/>
+<circle cx="198" cy="211" r="4.7" fill="#173a49"/>
+<circle cx="303" cy="176" r="4.7" fill="#173a49"/>
+<circle cx="408" cy="311" r="4.7" fill="#173a49"/>
+<circle cx="513" cy="381" r="4.7" fill="#173a49"/>
+<circle cx="618" cy="396" r="4.7" fill="#173a49"/><rect x="682" y="106" width="346" height="347" rx="11" fill="#e9f1ed"/><text x="704" y="146" font-weight="700" font-size="23" text-anchor="start" fill="#183743">Överskott 2022</text>
+<text x="704" y="175" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Med båda tilläggen</text>
+<text x="704" y="217" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Andra barnet</text>
+<text x="1003" y="217" font-weight="600" font-size="19" text-anchor="end" fill="#183743">+888</text>
+<rect x="704" y="228" width="160" height="10" fill="#00786e"/><text x="704" y="278" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Tredje barnet</text>
+<text x="1003" y="278" font-weight="600" font-size="19" text-anchor="end" fill="#183743">+1 505</text>
+<rect x="704" y="289" width="271" height="10" fill="#00786e"/><text x="704" y="339" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Fjärde och senare</text>
+<text x="1003" y="339" font-weight="600" font-size="19" text-anchor="end" fill="#183743">+701</text>
+<rect x="704" y="350" width="126" height="10" fill="#00786e"/><text x="704" y="411" font-weight="700" font-size="20" text-anchor="start" fill="#183743">Totalt</text>
+<text x="1003" y="411" font-weight="700" font-size="23" text-anchor="end" fill="#183743">+3 093</text>
+<text x="32" y="505" font-weight="400" font-size="17" text-anchor="start" fill="#183743">HFD Sverige och Nativity  •  medel av 1 000 körningar per scenario  •  värden avrundas separat</text>
+</g>
+</svg>

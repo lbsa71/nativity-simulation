@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Syskonfödslar under pandemin och återgång till arbetsplatsen](pandemi-syskon.md)
+
 - [Syskonfödslar och ekonomiskt utrymme före graviditeten](syskon-ekonomi.md)
 
 - [Var avviker Nativity från Sverige?](avvikelser.md) · [Sökbar jämförelse](avvikelser.html) · [Parameterlista](inventory74.csv)

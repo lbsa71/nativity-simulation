@@ -1,5 +1,7 @@
 # Simulation code
 
+[Pandemic timing controls](../docs/pandemi-syskon.md) use pandemic.py for cohort transfers, pandemic_work.py for SCB windows and pandemic_panel.py for the matched comparisons. The optional spacing weights in sibling_risk.py leave ordinary runs unchanged.
+
 [Sibling pressure checks](../docs/syskon-ekonomi.md) use pressure_data.py for Swedish household inputs, pressure_budget.py for monthly cost changes and pressure_panel.py for the fixed and free first-birth runs. pressure_effects.py compares matched samples. pressure_observed.py handles the external checks.
 
 [Swedish discrepancy audit](../docs/avvikelser.md) uses audit_panel.py to compare national paths, historical individual runs and household benchmarks. Use audit_view.py on the aggregate tables for an offline comparison.

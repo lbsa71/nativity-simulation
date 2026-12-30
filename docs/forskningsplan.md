@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[Pandemi, syskon och arbetsplats](pandemi-syskon.md) 22 scenarier körda. En tidigareläggning 2021 är förenlig med svenska register. Det återstår 3 093 för många syskon 2022 i huvudscenariot, varav 1 505 tredje barn. Nästa prövning gäller om familjerna kommer ikapp inom 48 månader efter förra födseln. Vi behöver svenska tabeller över intervall och riskgrupper för att avgöra det.
+
 [Syskonbeslutet och hushållsekonomin 2022–2024](syskon-ekonomi.md) Med givna förstfödda minskar syskonfelet 2022 med 11 % när priser, räntor, boende och inkomster tas med. Effekten blir större 2023–2024. Alla 27 scenarier missar det gemensamma målet.
 
 Nästa steg är att pröva om uppgången 2021 flyttade syskonfödslar från 2022. Följ årskullar efter tid sedan senaste födsel och jämför inom samma intervall. Håll isär 1→2 och 2→3. Pröva exponering för lån och elprisområden mot grupper med lägre kostnadsökningar. Behåll de tidigare felgränserna.

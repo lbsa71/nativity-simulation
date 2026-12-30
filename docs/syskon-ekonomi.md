@@ -1,5 +1,7 @@
 # Syskonbeslutet och hushållsekonomin 2022–2024
 
+[Uppföljningen om pandemin](pandemi-syskon.md) prövar tidigarelagda andrabarn och återgång till arbetsplatsen med samma ekonomiska antaganden.
+
 **Den ekonomiska pressen kommer för sent för att förklara merparten av fallet 2022 i det här försöket.** Sverige fick 6 771 färre syskon än 2021. Med första barnet givet efter år och ålder ger referensen en nedgång på 640. När vi lägger till ändrade priser, räntor, boendeutgifter och inkomster ökar nedgången till 1 300. Ekonomin bidrar därmed med ungefär 660 färre syskon i modellen. Det motsvarar knappt en tiondel av den observerade minskningen. Vi har ingen skattning av hur många par som faktiskt ändrade sitt beslut av ekonomiska skäl.
 
 ![Svenska syskonfödslar med och utan ekonomisk press](syskon75.svg)

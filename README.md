@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Kom syskonen tidigare under pandemin?](docs/pandemi-syskon.md) Svenska register pekar på kortare intervall 2021. Tidigareläggning och återgång till arbetsplatsen minskar syskonfelet 2022 med 43 % i huvudscenariot, men toppen 2021 blir för hög.
+
 [Syskonbeslutet och hushållsekonomin 2022–2024](docs/syskon-ekonomi.md) Med givna förstfödda minskar syskonfelet 2022 med 11 % när priser, räntor, boende och inkomster tas med. Effekten blir större 2023–2024. Alla 27 scenarier missar det gemensamma målet.
 
 [Var avviker Nativity från Sverige?](docs/avvikelser.md) · [Sökbar jämförelse](docs/avvikelser.html) · [Parameterlista](docs/inventory74.csv)

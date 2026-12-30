@@ -108,7 +108,8 @@ def configure(name: str, path: Path) -> tuple[Inputs, list[Row], list[Row]]:
     return replace(inputs, yearly_plans=plans), margins, factors
 
 
-def results(runs: list[Sample], actual: Sample) -> tuple[list[Row], Draws]:
+def results(runs: list[Sample], actual: Sample, start: int = 2022) -> tuple[list[Row], Draws]:
+    # @spec SPEC-076#REQ-003 @adr ADR-050#DEC-003
     # @spec SPEC-075#REQ-004 @adr ADR-049#DEC-004
     draws: Draws = {}
     rows = []
@@ -121,7 +122,7 @@ def results(runs: list[Sample], actual: Sample) -> tuple[list[Row], Draws]:
                     metric=key, year=y, mean=fmean(values), observed=obs, error=fmean(values) - obs
                 )
             )
-            if y >= 2022:
+            if y >= start:
                 draws[key, str(y)] = values
         draws[key, "2022-24"] = [sum(s.series[key][-3:]) for s in runs]
     return rows, draws
@@ -131,6 +132,14 @@ def compare(job: tuple[str, Path]) -> tuple[dict[str, list[Row]], Draws]:
     # @spec SPEC-075#REQ-003 @adr ADR-049#DEC-003
     name, path = job
     inputs, margins, factors = configure(name, path)
+    return evaluate(name, path, inputs, margins, factors)
+
+
+def evaluate(
+    name: str, path: Path, inputs: Inputs, margins: list[Row], factors: list[Row], start: int = 2022
+) -> tuple[dict[str, list[Row]], Draws]:
+    # @spec SPEC-076#REQ-003 @adr ADR-050#DEC-003
+    # @spec SPEC-075#REQ-003 @adr ADR-049#DEC-003
     locked = inputs.forced_first is not None
     samples = []
     for i in range(1400):
@@ -154,7 +163,7 @@ def compare(job: tuple[str, Path]) -> tuple[dict[str, list[Row]], Draws]:
     )
     accuracy, annual = precision(actual, runs)
     _, balance = ledger(data, mean_path(runs))
-    summary, draws = results(runs, actual)
+    summary, draws = results(runs, actual, start)
     output = {"margins": margins, "factors": factors}
     for key, rows in (
         ("ranks", ranks),

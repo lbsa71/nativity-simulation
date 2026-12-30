@@ -22,6 +22,8 @@ class Schedule:
     rates: Cells
     missed: float
     rule: str
+    # @spec SPEC-076#REQ-001 @adr ADR-050#DEC-001
+    spacing: dict[tuple[int, int], Vector] | None = None
 
 
 def history(path: Path) -> tuple[Grid, Grid]:
@@ -196,7 +198,9 @@ def family_year(
                 if rule != "conditional" or fixed is not None:
                     raise ValueError("First births require a free childless risk set")
                 prob = entry[a] * shock
-            if prob < 0 or prob * max(factors[k]) > 1:
+            # @spec SPEC-076#REQ-001 @adr ADR-050#DEC-001
+            wts = schedule.spacing.get((a, k), factors[k]) if schedule.spacing else factors[k]
+            if prob < 0 or prob * max(wts) > 1 or min(wts) < 0:
                 raise ValueError("Invalid fertility rate")
             # @spec SPEC-072#REQ-005 @adr ADR-046#DEC-005
             if fixed is not None and k == 0:
@@ -210,8 +214,7 @@ def family_year(
             else:
                 draw = first if not k else sibling
                 drawn = [
-                    draw(int(x), prob * w) if x else 0
-                    for x, w in zip(pools[k], factors[k], strict=True)
+                    draw(int(x), prob * w) if x else 0 for x, w in zip(pools[k], wts, strict=True)
                 ]
             cells[a, k + 1] = sum(drawn)
             used.append(drawn)
