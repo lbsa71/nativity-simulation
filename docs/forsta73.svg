@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 525" role="img" aria-labelledby="t d">
+<!-- @spec SPEC-073#REQ-004 @adr ADR-047#DEC-004 -->
+<!-- @spec SPEC-073#REQ-006 @adr ADR-047#DEC-006 -->
+<title id="t">Antal förstfödda i Sverige 2016–2024</title>
+<desc id="d">Den nya modellen följer nedgången 2021–2022, men vänder därefter upp. Sverige fortsätter ned och får 10 312 färre förstfödda än modellen 2024.</desc>
+<rect width="1010" height="525" fill="#faf8f3"/>
+<g font-family="Segoe UI, sans-serif" fill="#193949" font-size="16">
+<text x="34" y="42" font-weight="700" font-size="26">Modellen vänder upp efter 2022. Sverige fortsätter ned.</text>
+<text x="35" y="73">Tusental förstfödda per år. Det ljusa fältet visar huvudmodellens 95 % prediktionsintervall per år.</text>
+<path d="M84 436h760" stroke="#d7dad8"/><text x="63" y="441" text-anchor="end">42</text>
+<path d="M84 400h760" stroke="#d7dad8"/><text x="63" y="405" text-anchor="end">44</text>
+<path d="M84 364h760" stroke="#d7dad8"/><text x="63" y="369" text-anchor="end">46</text>
+<path d="M84 328h760" stroke="#d7dad8"/><text x="63" y="333" text-anchor="end">48</text>
+<path d="M84 292h760" stroke="#d7dad8"/><text x="63" y="297" text-anchor="end">50</text>
+<path d="M84 256h760" stroke="#d7dad8"/><text x="63" y="261" text-anchor="end">52</text>
+<path d="M84 220h760" stroke="#d7dad8"/><text x="63" y="225" text-anchor="end">54</text>
+<path d="M84 184h760" stroke="#d7dad8"/><text x="63" y="189" text-anchor="end">56</text>
+<text x="84" y="475" text-anchor="middle">2016</text>
+<text x="179" y="475" text-anchor="middle">2017</text>
+<text x="274" y="475" text-anchor="middle">2018</text>
+<text x="369" y="475" text-anchor="middle">2019</text>
+<text x="464" y="475" text-anchor="middle">2020</text>
+<text x="559" y="475" text-anchor="middle">2021</text>
+<text x="654" y="475" text-anchor="middle">2022</text>
+<text x="749" y="475" text-anchor="middle">2023</text>
+<text x="844" y="475" text-anchor="middle">2024</text>
+<polygon points="84,332.6 179,320.9 274,318.9 369,283.5 464,277.5 559,320.7 654,346.4 749,302.6 844,224.2 844,240.2 749,317.3 654,361.8 559,336.3 464,292.5 369,299.3 274,334.3 179,336.3 84,347.4" fill="#f3d9b8"/><path d="M55 108h34" stroke="#666679" stroke-width="3.5" stroke-dasharray="6 4"/><text x="101" y="114">Fasta risker</text>
+<polyline points="84,247.8 179,225.9 274,207.5 369,194 464,186.1 559,187.7 654,189.7 749,191.2 844,199.6" fill="none" stroke="#666679" stroke-width="3.4" stroke-dasharray="6 4"/>
+<circle cx="84" cy="247.8" r="4.3" fill="#666679"/>
+<circle cx="179" cy="225.9" r="4.3" fill="#666679"/>
+<circle cx="274" cy="207.5" r="4.3" fill="#666679"/>
+<circle cx="369" cy="194" r="4.3" fill="#666679"/>
+<circle cx="464" cy="186.1" r="4.3" fill="#666679"/>
+<circle cx="559" cy="187.7" r="4.3" fill="#666679"/>
+<circle cx="654" cy="189.7" r="4.3" fill="#666679"/>
+<circle cx="749" cy="191.2" r="4.3" fill="#666679"/>
+<circle cx="844" cy="199.6" r="4.3" fill="#666679"/>
+<text x="862" y="205.6" font-weight="bold" font-size="19" fill="#666679">55 134</text>
+<path d="M285 108h34" stroke="#b54b1e" stroke-width="3.5" /><text x="331" y="114">Alla fyra villkor</text>
+<polyline points="84,340.1 179,328.4 274,326.6 369,291.5 464,285 559,328.4 654,353.8 749,309.4 844,232.3" fill="none" stroke="#b54b1e" stroke-width="3.4" />
+<circle cx="84" cy="340.1" r="4.3" fill="#b54b1e"/>
+<circle cx="179" cy="328.4" r="4.3" fill="#b54b1e"/>
+<circle cx="274" cy="326.6" r="4.3" fill="#b54b1e"/>
+<circle cx="369" cy="291.5" r="4.3" fill="#b54b1e"/>
+<circle cx="464" cy="285" r="4.3" fill="#b54b1e"/>
+<circle cx="559" cy="328.4" r="4.3" fill="#b54b1e"/>
+<circle cx="654" cy="353.8" r="4.3" fill="#b54b1e"/>
+<circle cx="749" cy="309.4" r="4.3" fill="#b54b1e"/>
+<circle cx="844" cy="232.3" r="4.3" fill="#b54b1e"/>
+<text x="862" y="238.3" font-weight="bold" font-size="19" fill="#b54b1e">53 319</text>
+<path d="M550 108h34" stroke="#005274" stroke-width="3.5" /><text x="596" y="114">Sverige, HFD</text>
+<polyline points="84,290.3 179,311.7 274,303.3 369,318.6 464,321.4 559,331.7 654,381.3 749,403 844,417.9" fill="none" stroke="#005274" stroke-width="3.4" />
+<circle cx="84" cy="290.3" r="4.3" fill="#005274"/>
+<circle cx="179" cy="311.7" r="4.3" fill="#005274"/>
+<circle cx="274" cy="303.3" r="4.3" fill="#005274"/>
+<circle cx="369" cy="318.6" r="4.3" fill="#005274"/>
+<circle cx="464" cy="321.4" r="4.3" fill="#005274"/>
+<circle cx="559" cy="331.7" r="4.3" fill="#005274"/>
+<circle cx="654" cy="381.3" r="4.3" fill="#005274"/>
+<circle cx="749" cy="403" r="4.3" fill="#005274"/>
+<circle cx="844" cy="417.9" r="4.3" fill="#005274"/>
+<text x="862" y="423.9" font-weight="bold" font-size="19" fill="#005274">43 007</text>
+<path d="M759 108h34" stroke="#674092" stroke-width="3.3" stroke-dasharray="3 4"/>
+<text x="805" y="114">Med ny låneränta</text>
+<polyline points="84,259.9 179,249.1 274,253.2 369,218.2 464,216.9 559,269.4 654,295.4 749,314.5 844,342.8" fill="none" stroke="#674092" stroke-width="3.3" stroke-dasharray="3 4"/>
+<circle cx="84" cy="259.9" fill="#674092" r="3.6"/>
+<circle cx="179" cy="249.1" fill="#674092" r="3.6"/>
+<circle cx="274" cy="253.2" fill="#674092" r="3.6"/>
+<circle cx="369" cy="218.2" fill="#674092" r="3.6"/>
+<circle cx="464" cy="216.9" fill="#674092" r="3.6"/>
+<circle cx="559" cy="269.4" fill="#674092" r="3.6"/>
+<circle cx="654" cy="295.4" fill="#674092" r="3.6"/>
+<circle cx="749" cy="314.5" fill="#674092" r="3.6"/>
+<circle cx="844" cy="342.8" fill="#674092" r="3.6"/>
+<text x="862" y="348.8" font-weight="bold" font-size="19" fill="#674092">47 176</text>
+</g></svg>

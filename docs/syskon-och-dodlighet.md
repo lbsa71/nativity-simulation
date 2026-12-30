@@ -1,5 +1,7 @@
 # Syskon, dödlighet och registerförändringar 2016–2024
 
+Fortsättning i [Första barnet och bostadsmarknaden](forsta-barnet.md).
+
 **Antalet tidigare barn hjälper oss att förutsäga syskon. De valda intervallvikterna ger ingen samlad förbättring. Dödligheten kommer betydligt närmare Sveriges utfall.** Alla 13 modeller förkastas i det gemensamma statistiska provet och missar de stränga precisionskraven.
 
 ![Ackumulerat fel i födda respektive döda](fel72.svg)

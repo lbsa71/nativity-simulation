@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Första barnet och bostadsmarknaden 2016–2024](docs/forsta-barnet.md) I huvudmodellen minskar överskottet av förstfödda från 69 415 till 15 746. Längre säljtider och färre affärer ger olika utslag. Inget av 30 scenarier klarar målen.
+
 [Syskon, dödlighet och registerförändringar](docs/syskon-och-dodlighet.md) Tidigare barnantal förbättrar syskonprovet. Intervallets antagna vikt ger ingen samlad vinst. Dödlighetsfelet för hela perioden sjunker till −0,71 % men kravet vid varje årsslut missas. Alla 13 modeller förkastas. Prioritera nu första barnet och fortsätt jämföra syskon med samma simulerade förstfödda.
 
 [Slump och träffsäkerhet 2016–2024](docs/slump-och-precision.md) Huvudmodellen förkastas (p ≈ 0,001) och ger 11,07 % för många födda när den fortsätter med egna utfall. Pröva nu andrabarn, långsiktig dödlighet och registerdifferenser med samma stränga precisionsmål.

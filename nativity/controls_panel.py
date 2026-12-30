@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -18,6 +19,7 @@ from .historical_bridge import DOCS, load
 from .mortality_trend import fit, project
 from .register_ledger import ledger, reconcile
 from .sibling_risk import AGES, Families, Schedule, calibrate, family_year, history, integer_counts
+from .turning_data import Cells
 from .turning_panel import signals
 from .turning_signals import signal
 
@@ -51,6 +53,8 @@ class Inputs:
     risks: dict[int, Vector]
     errors: list[Pair]
     matched: bool = False
+    # @spec SPEC-073#REQ-002 @adr ADR-047#DEC-002
+    entry: dict[int, dict[int, float]] | None = None
 
 
 def composition(families: Families, year: int) -> Vector:
@@ -60,7 +64,9 @@ def composition(families: Families, year: int) -> Vector:
     return [fmean(group[k] / sum(group) for group in groups) for k in range(5)]
 
 
-def trial(inputs: Inputs, index: int) -> Sample:
+def trial(
+    inputs: Inputs, index: int, observe: Callable[[int, Cells, Families], None] | None = None
+) -> Sample:
     # @spec SPEC-072#REQ-004 @adr ADR-046#DEC-004
     initial = inputs.initial
     plan = inputs.schedule
@@ -101,9 +107,20 @@ def trial(inputs: Inputs, index: int) -> Sample:
                     [stock[2 * a - 1] * plan.rates[min(45, max(19, a)), 0] for a in AGES],
                     int(reference.series["first"][i]),
                 )
+            # @spec SPEC-073#REQ-002 @adr ADR-047#DEC-002
             counts, families = family_year(
-                plan, families, state.frame.residents, first, sibling, shock[0], fixed
+                plan,
+                families,
+                state.frame.residents,
+                first,
+                sibling,
+                shock[0],
+                fixed,
+                entry=inputs.entry[y] if inputs.entry is not None else None,
             )
+            # @spec SPEC-073#REQ-004 @adr ADR-047#DEC-004
+            if observe is not None:
+                observe(y, counts, families)
             state = step(state, inputs.migration[y], {}, (1.0, shock[1]), draws, births=counts)
             if plan.rule != "age":
                 parity = composition(families, y)

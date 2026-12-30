@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Första barnet, parbildning, arbete, boende och uppskjutande](forsta-barnet.md)
+
 - [Syskonfödslar, dödlighet och SCB:s justeringsposter](syskon-och-dodlighet.md)
 
 - [Statistisk förenlighet och ackumulerade fel](slump-och-precision.md)

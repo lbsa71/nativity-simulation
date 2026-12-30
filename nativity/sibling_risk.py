@@ -176,6 +176,8 @@ def family_year(
     sibling: Draw,
     shock: float,
     fixed: list[int] | None = None,
+    *,
+    entry: dict[int, float] | None = None,
 ) -> tuple[Cells, Families]:
     # @spec SPEC-072#REQ-001 @adr ADR-046#DEC-001
     rule = schedule.rule
@@ -189,6 +191,11 @@ def family_year(
         used: Pools = []
         for k in range(5):
             prob = schedule.rates[min(45, max(19, a)), k] * shock
+            # @spec SPEC-073#REQ-002 @adr ADR-047#DEC-002
+            if entry is not None and k == 0:
+                if rule != "conditional" or fixed is not None:
+                    raise ValueError("First births require a free childless risk set")
+                prob = entry[a] * shock
             if prob < 0 or prob * max(factors[k]) > 1:
                 raise ValueError("Invalid fertility rate")
             # @spec SPEC-072#REQ-005 @adr ADR-046#DEC-005

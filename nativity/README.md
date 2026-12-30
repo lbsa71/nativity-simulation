@@ -1,5 +1,7 @@
 # Simulation code
 
+[First births](../docs/forsta-barnet.md) uses entry_panel.py for the cohort comparisons and its --sales option for sale delays and purchase vintages. entry_context.py, entry_finance.py and entry_sales.py retrieve inputs. entry_rules.py sets first-birth risks, entry_effects.py compares matched paths and entry_observed.py audits the outcomes.
+
 [Swedish controls](../docs/syskon-och-dodlighet.md) combine sibling_risk.py and mortality_trend.py in controls_panel.py. register_ledger.py checks published adjustments after scoring.
 
 [Monte Carlo comparison](../docs/slump-och-precision.md) uses chance_path.py for recursive draws, chance_score.py for whole-path ranks and chance_accuracy.py for cumulative error limits. Run chance_panel.py with the local Swedish archive.
