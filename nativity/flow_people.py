@@ -135,6 +135,8 @@ class Config:
     parity_hazards: list[float] | None = None
     # @spec SPEC-062#REQ-001 @adr ADR-036#DEC-001
     sibling_wait_months: Signals | None = None
+    # @spec SPEC-067#REQ-001 @adr ADR-041#DEC-001
+    fecundability: Signals | None = None
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -155,6 +157,11 @@ class Config:
                 raise ValueError("population, start, years and ticks must be positive integers")
         # @spec SPEC-049#REQ-001 @adr ADR-023#DEC-001
         check(self.shocks, self.ticks)
+        # @spec SPEC-067#REQ-001 @adr ADR-041#DEC-001
+        if self.fecundability is not None:
+            from .fecundability import check as check_fertility
+
+            check_fertility(self.fecundability)
         # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
         if self.parity_hazards is not None:
             if not isinstance(self.parity_hazards, list) or len(self.parity_hazards) != 4:

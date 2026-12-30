@@ -1,6 +1,15 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/scenarios67.csv","role":"config","trace":true},
+    {"path":"docs/former67.csv","role":"config","trace":true},
+    {"path":"docs/partners67.csv","role":"config","trace":true},
+    {"path":"docs/stages67.csv","role":"config","trace":true},
+    {"path":"docs/paths67.csv","role":"config","trace":true},
+    {"path":"docs/rates67.csv","role":"config","trace":true},
+    {"path":"docs/contrasts67.csv","role":"config","trace":true},
+    {"path":"docs/paired67.csv","role":"config","trace":true},
+    {"path":"docs/effects67.csv","role":"config","trace":true},
     {"path":"docs/waiting66.csv","role":"config","trace":true},
     {"path":"docs/stages66.csv","role":"config","trace":true},
     {"path":"docs/paths66.csv","role":"config","trace":true},

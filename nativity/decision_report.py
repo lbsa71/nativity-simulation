@@ -51,7 +51,7 @@ def waiting(rows: list[Row]) -> list[Row]:
     return result
 
 
-def stages(rows: list[Row]) -> list[Row]:
+def stages(rows: list[Row], rules: tuple[str, ...] = RULES) -> list[Row]:
     # @spec SPEC-066#REQ-002 @adr ADR-040#DEC-002
     data = {}
     for r in rows:
@@ -72,7 +72,8 @@ def stages(rows: list[Row]) -> list[Row]:
         if r["rule"] == "control" and r["label"] == "all" and r["group"] == "birth"
     }
     result = []
-    for rule in RULES:
+    # @spec SPEC-067#REQ-003 @adr ADR-041#DEC-003
+    for rule in rules:
         for prior in (1, 2):
             for m in (12, 24, 36, 60, 96):
                 totals: Counter[str] = Counter()

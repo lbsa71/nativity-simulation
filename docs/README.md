@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Individuell fertilitet, parkombinationer och partnerbyte](partnerbyte.md)
+
 - [Varför börjar 1 092 öppna par inte försöka?](beslutstid.md)
 
 - [Biologiska skillnader mellan parkombinationer](parfertilitet.md)

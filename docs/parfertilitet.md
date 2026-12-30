@@ -27,9 +27,9 @@ En [översikt om partnerspecifik reproduktionsbiologi](https://www.frontiersin.o
 
 ## Hur vi kan pröva hypotesen i Nativity
 
-I den [nuvarande modellen](../nativity/age_model.py) påverkar bådas ålder sannolikheten för befruktning. Kvinnans simulerade menopaus begränsar tiden och åldern påverkar förlustrisken. [Beslutsflödet](../nativity/flow_events.py) skiljer på att börja försöka, bli gravid och föda. Det finns ännu ingen bestående fertilitetsvariation mellan i övrigt likvärdiga individer eller unika parkombinationer. Det finns heller ingen väg från en tidigare infertilitetsutredning till att ett par avstår från nya försök.
+I den [nuvarande modellen](../nativity/age_model.py) påverkar bådas ålder sannolikheten för befruktning. Kvinnans simulerade menopaus begränsar tiden och åldern påverkar förlustrisken. [Beslutsflödet](../nativity/flow_events.py) skiljer på att börja försöka, bli gravid och föda. [Provet om partnerbyte](partnerbyte.md) inför valfri bestående variation mellan individer och unika parkombinationer. Det finns ännu ingen väg från en tidigare infertilitetsutredning till att ett par avstår från nya försök.
 
-Följande är en föreslagen prövning, utan antagna svenska effektstorlekar.
+Den ursprungliga planen nedan omfattar även fortsatta prov. Separata pareffekter på graviditetsförlust och uppdelning efter donation återstår.
 
 - **Nollmodell.** Behåll ålder och slump. Följ hela gruppen som börjar försöka, inklusive par som slutar försöka, separerar, aldrig hittar nya partner eller aldrig får barn.
 - **Individmodell.** Låt en bestående del av sannolikheten att bli gravid följa vardera personen vid partnerbyte. Jämför samma individer med olika partner.

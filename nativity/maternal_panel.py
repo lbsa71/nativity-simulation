@@ -82,6 +82,12 @@ def simulate(
             # @spec SPEC-064#REQ-001 @adr ADR-038#DEC-001
             seed_sweden(self, rebuild)
 
+        def tick(self) -> None:
+            # @spec SPEC-067#REQ-002 @adr ADR-041#DEC-002
+            super().tick()
+            if observer:
+                observer(self)
+
     class RebuiltLive(LiveWorld):
         def seed_population(self) -> None:
             # @spec SPEC-064#REQ-001 @adr ADR-038#DEC-001

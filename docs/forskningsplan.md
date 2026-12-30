@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[Vad händer vid partnerbyte?](partnerbyte.md) En parspecifik effekt förstärker skillnaden efter ett år utan graviditet i det kontrollerade provet. Vid lika stor spridning syns ingen säker skillnad i 1→2 eller 2→3 i befolkningen. Behåll pareffekten som känslighetsprov och pröva försöksstart efter tid sedan föregående barn.
+
 [Varför börjar 1 092 öppna par inte försöka?](beslutstid.md) För 707 fanns tid när alla villkor var uppfyllda. Kortare väntan påverkar andrabarnen mer än sänkt tröskel. Pröva nu hur försöksstart varierar med tid sedan första barnet och kontrollera oplanerade graviditeter under väntan.
 
 [Biologiska skillnader mellan parkombinationer](parfertilitet.md) Forskning och förslag till separat prövning av individ, par och slump efter försöksstart.

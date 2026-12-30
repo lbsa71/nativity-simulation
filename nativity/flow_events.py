@@ -7,6 +7,7 @@ from random import Random
 from .age_model import biological_age, father_age, risk, timing
 from .decision_history import Opportunity
 from .disturbance import adjust, exposure
+from .fecundability import adjusted, score
 from .flow_graph import Signals, bounded
 from .flow_people import ZONES, Person, Population, Pregnancy, tick_probability
 from .parity import hazard
@@ -463,6 +464,9 @@ class World(Population):
             rate *= biological_age(model, age, male_age)
         elif 0 < rate < 1:
             rate *= exp(-(((self.time - p.born - 27) / 13) ** 2))
+        # @spec SPEC-067#REQ-001 @adr ADR-041#DEC-001
+        if self.cfg.fecundability:
+            rate = adjusted(rate, score(self.cfg.seed, p.id, q.id, self.cfg.fecundability))
         offset += delay(rate, self.rng.random())
         if offset >= limit:
             return
