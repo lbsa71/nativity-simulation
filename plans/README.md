@@ -38,6 +38,7 @@
 - [PLAN-068 Responses to waiting and inherited pair traits](PLAN-068.md)
 - [PLAN-069 National and age-specific population trajectories](PLAN-069.md)
 - [PLAN-070 Swedish birth turning points](PLAN-070.md)
+- [PLAN-071 Statistical compatibility](PLAN-071.md)
 <!-- /specks:index -->
 
 Design every plan and task to maximize safe subagent parallelism. Keep small plans simple. For large efforts, the supervisor groups independent lanes under an Epic. Use one scoped plan per milestone. Set Lane and Milestone together. State the outcome, file ownership, test inputs and acceptance evidence. Agree on interfaces first. List only real prerequisites in Requires as comma-separated SPEC-NNN#REQ-NNN IDs. Each must pass review before dispatch. Plans sharing a spec take turns. Explain any task ordering.

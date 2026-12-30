@@ -1,5 +1,7 @@
 # Simulation code
 
+[Monte Carlo comparison](../docs/slump-och-precision.md) uses chance_path.py for recursive draws, chance_score.py for whole-path ranks and chance_accuracy.py for cumulative error limits. Run chance_panel.py with the local Swedish archive.
+
 [Birth turning points](../docs/vandpunkter.md) use turning_data.py for HFD exposure, turning_signals.py for dated hypotheses and turning_dates.py for timing. Run turning_panel.py with the local Swedish archive.
 
 [Long Swedish paths](../docs/sverige69.md) use historical_bridge.py for the SCB join, cohort_path.py for annual projections and dated_changes.py for sensitivity tests. Run historic_panel.py to reproduce the scores.

@@ -1,6 +1,11 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/ranks71.csv","role":"config","trace":true},
+    {"path":"docs/bands71.csv","role":"config","trace":true},
+    {"path":"docs/checks71.csv","role":"config","trace":true},
+    {"path":"docs/accuracy71.csv","role":"config","trace":true},
+    {"path":"docs/annual71.csv","role":"config","trace":true},
     {"path":"docs/macro70.csv","role":"config","trace":true},
     {"path":"docs/components70.csv","role":"config","trace":true},
     {"path":"docs/signals70.csv","role":"config","trace":true},

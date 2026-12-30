@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Statistisk förenlighet och ackumulerade fel](slump-och-precision.md)
+
 - [Vändpunkter i barnafödandet och 95-procentsmålet](vandpunkter.md)
 
 - [Sveriges befolkning, punktvisa korrigeringar och 95-procentsmålet](sverige69.md)

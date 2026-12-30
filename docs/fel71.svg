@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 525" role="img" aria-labelledby="t d">
+<!-- @spec SPEC-071#REQ-005 @adr ADR-045#DEC-005 -->
+<title id="t">Ackumulerat fel i Sveriges födda och döda 2016–2024</title>
+<desc id="d">Modellen räknar 11,07 procent för många födda och 5,74 procent för många döda över nio år. Båda är utanför målområdet från 2017.</desc>
+<rect width="1010" height="525" fill="#faf8f3"/>
+<g font-family="Segoe UI, sans-serif" fill="#193949" font-size="16">
+<text x="35" y="43" font-weight="700" font-size="26">Så växer felet när modellen fortsätter på egen hand</text>
+<text x="36" y="74">Överskott eller underskott i procent av faktiskt antal sedan början av 2016</text>
+<rect x="88" y="407" width="784" height="53" fill="#d4e6d8"/>
+<text x="886" y="439" fill="#28573b" font-weight="600">Mål ±1 %</text>
+<path d="M88 433h784" stroke="#7b9b8e"/><text x="72" y="439" text-anchor="end">0 %</text>
+<path d="M88 380h784" stroke="#d8dbd9"/><text x="72" y="386" text-anchor="end">2 %</text>
+<path d="M88 327h784" stroke="#d8dbd9"/><text x="72" y="333" text-anchor="end">4 %</text>
+<path d="M88 274h784" stroke="#d8dbd9"/><text x="72" y="280" text-anchor="end">6 %</text>
+<path d="M88 221h784" stroke="#d8dbd9"/><text x="72" y="227" text-anchor="end">8 %</text>
+<path d="M88 168h784" stroke="#d8dbd9"/><text x="72" y="174" text-anchor="end">10 %</text>
+<path d="M88 115h784" stroke="#d8dbd9"/><text x="72" y="121" text-anchor="end">12 %</text>
+<text x="88" y="485" text-anchor="middle">2016</text>
+<text x="186" y="485" text-anchor="middle">2017</text>
+<text x="284" y="485" text-anchor="middle">2018</text>
+<text x="382" y="485" text-anchor="middle">2019</text>
+<text x="480" y="485" text-anchor="middle">2020</text>
+<text x="578" y="485" text-anchor="middle">2021</text>
+<text x="676" y="485" text-anchor="middle">2022</text>
+<text x="774" y="485" text-anchor="middle">2023</text>
+<text x="872" y="485" text-anchor="middle">2024</text>
+<polyline points="88,454 186,394 284,351 382,303 480,255 578,223 676,190 774,160 872,140" fill="none" stroke="#ac4622" stroke-width="3.5" />
+<circle cx="88" cy="454" r="4.5" fill="#ac4622"/>
+<circle cx="186" cy="394" r="4.5" fill="#ac4622"/>
+<circle cx="284" cy="351" r="4.5" fill="#ac4622"/>
+<circle cx="382" cy="303" r="4.5" fill="#ac4622"/>
+<circle cx="480" cy="255" r="4.5" fill="#ac4622"/>
+<circle cx="578" cy="223" r="4.5" fill="#ac4622"/>
+<circle cx="676" cy="190" r="4.5" fill="#ac4622"/>
+<circle cx="774" cy="160" r="4.5" fill="#ac4622"/>
+<circle cx="872" cy="140" r="4.5" fill="#ac4622"/>
+<g font-size="18" font-weight="600" fill="#ac4622"><text x="886" y="137">Födda</text><text x="886" y="160">+11,07 %</text></g>
+<polyline points="88,395 186,391 284,378 382,336 480,359 578,336 676,325 774,309 872,281" fill="none" stroke="#185878" stroke-width="3.5" stroke-dasharray="9 3"/>
+<circle cx="88" cy="395" r="4.5" fill="#185878"/>
+<circle cx="186" cy="391" r="4.5" fill="#185878"/>
+<circle cx="284" cy="378" r="4.5" fill="#185878"/>
+<circle cx="382" cy="336" r="4.5" fill="#185878"/>
+<circle cx="480" cy="359" r="4.5" fill="#185878"/>
+<circle cx="578" cy="336" r="4.5" fill="#185878"/>
+<circle cx="676" cy="325" r="4.5" fill="#185878"/>
+<circle cx="774" cy="309" r="4.5" fill="#185878"/>
+<circle cx="872" cy="281" r="4.5" fill="#185878"/>
+<g font-size="18" font-weight="600" fill="#185878"><text x="886" y="278">Döda</text><text x="886" y="301">+5,74 %</text></g>
+</g></svg>

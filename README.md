@@ -1,5 +1,7 @@
 # nativity-simulation
 
+[Slump och träffsäkerhet 2016–2024](docs/slump-och-precision.md) Huvudmodellen förkastas (p ≈ 0,001) och ger 11,07 % för många födda när den fortsätter med egna utfall. Pröva nu andrabarn, långsiktig dödlighet och registerdifferenser med samma stränga precisionsmål.
+
 [Vändpunkter i barnafödandet](docs/vandpunkter.md) En efterhandsvariant klarar alla fyra nivåkrav under 52 av 54 år, men prickar inget av de 16 vändåren. Nästa prov bör använda månadsvisa födslar och sysselsättning före födseln och utvärderas på andra grupper. Följ både nivåer och tidpunkter.
 
 [Sveriges befolkningsutveckling och 95-procentsmålet](docs/sverige69.md) Återspelningen når nu 1966–2024. Den sammanhängande åldersmodellen med årlig uppdatering och given migration klarar alla fyra gränser under 44 av 54 år. Födslarna avgör de tio missarna. Prioritera ålder, tidigare barn och daterade förändringar. [Vektoridén](docs/arv-och-avstand.md) är parkerad.

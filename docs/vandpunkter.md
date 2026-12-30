@@ -1,5 +1,7 @@
 # När vänder Sveriges födelsetal?
 
+[Uppföljning med statistiskt prov och strängare felgränser](slump-och-precision.md) När den årliga tillförseln av svenska födelse- och dödstal upphör missar modellen båda kraven.
+
 **Den bästa efterhandsvarianten klarar nivåkraven under 52 av 54 år (96,3 %), men prickar inget av de 16 exakta vändåren.** Med ett års tolerans fångar den 12 av 16. Den ger också sju extra vändningar. Historiska förändringar tycks ha påverkat första barn och syskon på olika sätt. Det är särskilt tydligt när vi jämför uppgången 1985–1990 med nedgången 2021–2023.
 
 ![Födda och årsavvikelse 1971–2024](vandningar70.svg)
