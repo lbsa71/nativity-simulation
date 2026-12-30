@@ -1,5 +1,7 @@
 # Simulation code
 
+[Waiting feedback](../docs/vantans-foljder.md) uses waiting_response.py during active attempts. Run waiting_panel.py followed by waiting_report.py. The optional [coordinate experiment](../docs/arv-och-avstand.md) in inheritance.py is independent of Swedish forecasts.
+
 [Persistent fertility profiles and partner changes](../docs/partnerbyte.md) use fecundability.py and partner_controls.py. Run fecundity_panel.py, fecundity_openings.py and fecundity_report.py in that order. Profiles are disabled by default.
 
 [Decision opportunities](../docs/beslutstid.md) are captured in decision_history.py. The optional trace uses existing draws in flow_events.py. Run decision_panel.py and decision_report.py for the seven paired policies. Defaults remain unchanged.

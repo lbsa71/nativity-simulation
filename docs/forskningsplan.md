@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[När en graviditet dröjer](vantans-foljder.md) Pauser och nya beslut minskar 1→2 efter åtta år i känslighetsprovet. Högre separationsrisk ger inget tydligt extra bidrag. Träffen mot svenska andrabarn försämras. Nästa steg är att pröva tid till första försöket och omstart separat. [Arv och avstånd över 100 generationer](arv-och-avstand.md) visar hur urvalsregeln ändrar spridningen.
+
 [Vad händer vid partnerbyte?](partnerbyte.md) En parspecifik effekt förstärker skillnaden efter ett år utan graviditet i det kontrollerade provet. Vid lika stor spridning syns ingen säker skillnad i 1→2 eller 2→3 i befolkningen. Behåll pareffekten som känslighetsprov och pröva försöksstart efter tid sedan föregående barn.
 
 [Varför börjar 1 092 öppna par inte försöka?](beslutstid.md) För 707 fanns tid när alla villkor var uppfyllda. Kortare väntan påverkar andrabarnen mer än sänkt tröskel. Pröva nu hur försöksstart varierar med tid sedan första barnet och kontrollera oplanerade graviditeter under väntan.

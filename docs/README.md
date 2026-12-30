@@ -1,5 +1,8 @@
 # Operator documentation
 
+- [Hur utebliven graviditet påverkar fortsatta försök och separation](vantans-foljder.md)
+- [Arv och avstånd över 100 generationer](arv-och-avstand.md)
+
 - [Individuell fertilitet, parkombinationer och partnerbyte](partnerbyte.md)
 
 - [Varför börjar 1 092 öppna par inte försöka?](beslutstid.md)

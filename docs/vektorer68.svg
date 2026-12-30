@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-labelledby="title description">
+<!-- @spec SPEC-068#REQ-003 @adr ADR-042#DEC-003 -->
+<title id="title">Medelavstånd mellan slumpmässiga partner över 100 generationer</title>
+<desc id="description">Med kort avstånd som fördel går avståndet för 5 000 personer från 0,52 till 0,07. I kontrollen blir det 0,51 och om större avstånd gynnas 0,80. Streckade linjer visar mindre populationer.</desc>
+<rect width="920" height="470" fill="#faf8f2"/>
+<g font-family="Segoe UI, sans-serif" fill="#253b48" font-size="16">
+<text x="36" y="41" font-weight="700" font-size="25">Avstånd mellan slumpmässigt parade individer</text>
+<text x="36" y="73">Heldraget för 5 000 personer  ·  Streckat för 500  ·  Medel av 24 körningar</text>
+<path d="M75 394H692" stroke="#d7dcd8"/><text x="56" y="399" text-anchor="end">0,0</text>
+<path d="M75 324H692" stroke="#d7dcd8"/><text x="56" y="329" text-anchor="end">0,2</text>
+<path d="M75 254H692" stroke="#d7dcd8"/><text x="56" y="259" text-anchor="end">0,4</text>
+<path d="M75 184H692" stroke="#d7dcd8"/><text x="56" y="189" text-anchor="end">0,6</text>
+<path d="M75 114H692" stroke="#d7dcd8"/><text x="56" y="119" text-anchor="end">0,8</text>
+<text x="75" y="419" text-anchor="middle">0</text>
+<text x="136.7" y="419" text-anchor="middle">10</text>
+<text x="229.25" y="419" text-anchor="middle">25</text>
+<text x="383.5" y="419" text-anchor="middle">50</text>
+<text x="537.75" y="419" text-anchor="middle">75</text>
+<text x="692" y="419" text-anchor="middle">100</text>
+<polyline points="75,211.16 81.17,213.94 105.85,225.4 136.7,248.71 229.25,299.68 383.5,348.37 692,383.65" fill="none" stroke="#07705c" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="75,211.75 81.17,214.79 105.85,227.78 136.7,245.27 229.25,294.18 383.5,339.14 692,369.39" fill="none" stroke="#07705c" stroke-width="3.5" />
+<circle cx="75" cy="211.75" r="4" fill="#07705c"/><circle cx="81.17" cy="214.79" r="4" fill="#07705c"/><circle cx="105.85" cy="227.78" r="4" fill="#07705c"/><circle cx="136.7" cy="245.27" r="4" fill="#07705c"/><circle cx="229.25" cy="294.18" r="4" fill="#07705c"/><circle cx="383.5" cy="339.14" r="4" fill="#07705c"/><circle cx="692" cy="369.39" r="4" fill="#07705c"/>
+<text x="713" y="374.39" fill="#07705c" font-weight="600">Kort avstånd gynnas</text>
+<polyline points="75,211.16 81.17,210.74 105.85,214.43 136.7,214.74 229.25,227.25 383.5,232.66 692,267.77" fill="none" stroke="#57657f" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="75,211.75 81.17,212.09 105.85,212 136.7,211.83 229.25,212.56 383.5,211.71 692,215.08" fill="none" stroke="#57657f" stroke-width="3.5" />
+<circle cx="75" cy="211.75" r="4" fill="#57657f"/><circle cx="81.17" cy="212.09" r="4" fill="#57657f"/><circle cx="105.85" cy="212" r="4" fill="#57657f"/><circle cx="136.7" cy="211.83" r="4" fill="#57657f"/><circle cx="229.25" cy="212.56" r="4" fill="#57657f"/><circle cx="383.5" cy="211.71" r="4" fill="#57657f"/><circle cx="692" cy="215.08" r="4" fill="#57657f"/>
+<text x="713" y="220.08" fill="#57657f" font-weight="600">Ingen fördel</text>
+<polyline points="75,211.16 81.17,207.95 105.85,197.81 136.7,187.79 229.25,166.06 383.5,145.45 692,135.41" fill="none" stroke="#a64425" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="75,211.75 81.17,209.07 105.85,197.31 136.7,182.45 229.25,156.82 383.5,131.05 692,115.64" fill="none" stroke="#a64425" stroke-width="3.5" />
+<circle cx="75" cy="211.75" r="4" fill="#a64425"/><circle cx="81.17" cy="209.07" r="4" fill="#a64425"/><circle cx="105.85" cy="197.31" r="4" fill="#a64425"/><circle cx="136.7" cy="182.45" r="4" fill="#a64425"/><circle cx="229.25" cy="156.82" r="4" fill="#a64425"/><circle cx="383.5" cy="131.05" r="4" fill="#a64425"/><circle cx="692" cy="115.64" r="4" fill="#a64425"/>
+<text x="713" y="120.64" fill="#a64425" font-weight="600">Långt avstånd gynnas</text>
+<text x="385" y="450" text-anchor="middle">Generation</text></g></svg>

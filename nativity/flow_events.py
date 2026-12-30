@@ -12,6 +12,7 @@ from .flow_graph import Signals, bounded
 from .flow_people import ZONES, Person, Population, Pregnancy, tick_probability
 from .parity import hazard
 from .spacing import eligible_offset
+from .waiting_response import Waiting
 
 
 def delay(annual: float, draw: float) -> float:
@@ -41,6 +42,9 @@ class World(Population):
         self.log.clear()
         self.rng = Random(f"{self.cfg.seed}/{self.index}/population")
         incoming = self.mobility()
+        # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+        if self.cfg.waiting_response:
+            self.review_waits()
         self.local_feedback()
         self.rng = Random(f"{self.cfg.seed}/{self.index}/relations")
         # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
@@ -205,6 +209,22 @@ class World(Population):
             if self.rng.random() < settings[route + "_success"]:
                 self.conceive(p, None, route, at)
 
+    def review_waits(self) -> None:
+        # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+        settings = self.cfg.waiting_response
+        assert settings
+        for p in self.people.values():
+            if not p.waiting or not p.waiting.due():
+                continue
+            q = self.people[p.partner]
+            draw = Random(f"wait/{self.cfg.seed}/{self.index}/{p.id}/{q.id}").random()
+            self.event(p, "wait_review", partner=q.id, parity=p.parity)
+            if p.waiting.review(self.time, settings.get("pause", 0), draw):
+                for person in (p, q):
+                    person.trying = person.intention = False
+                    person.protected = True
+                self.event(p, "wait_pause", partner=q.id, parity=p.parity)
+
     def separate(self) -> None:
         # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
         settings = self.cfg.family
@@ -218,7 +238,17 @@ class World(Population):
             risk = settings["divorce"] if settings and p.married else self.cfg.rates["split"]
             if 0 < risk < 1:
                 risk *= 0.7 + 0.6 * self.place[p.zone]["U"]
+            # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+            exposed = p.waiting and self.time < p.waiting.response_until
+            if exposed and p.waiting and self.cfg.waiting_response:
+                risk = p.waiting.risk(
+                    bounded(risk), self.time, self.cfg.waiting_response.get("split", 1)
+                )
+                self.event(p, "wait_exposed", partner=q.id, parity=p.parity)
             if self.rng.random() < tick_probability(bounded(risk), self.cfg.ticks):
+                # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+                if exposed:
+                    self.event(p, "wait_split", partner=q.id, parity=p.parity)
                 # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
                 self.event(p, "separations", partner=p.partner, married=p.married)
                 if settings:
@@ -405,6 +435,9 @@ class World(Population):
         # @spec SPEC-047#REQ-001 @adr ADR-021#DEC-001
         # @spec SPEC-059#REQ-001 @adr ADR-033#DEC-001
         consent = p.plan == q.plan == "open" and not closed
+        # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+        if p.waiting and p.waiting.paused(self.time + offset):
+            consent = False
         if not consent:
             p.trying = q.trying = False
         # @spec SPEC-066#REQ-001 @adr ADR-040#DEC-001
@@ -449,6 +482,12 @@ class World(Population):
                     p.protected = q.protected = True
                     return
                 p.trying = q.trying = True
+                # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+                if p.waiting and p.waiting.restarting:
+                    p.waiting.restarting = False
+                    self.event(
+                        p, "wait_restart", partner=q.id, parity=p.parity, at=self.time + offset
+                    )
                 self.event(p, "attempts", partner=q.id, parity=p.parity, at=self.time + offset)
                 # @spec SPEC-039#REQ-002 @adr ADR-015#DEC-004
                 self.events["later_attempts" if p.parity else "first_attempts"] += 1
@@ -467,8 +506,14 @@ class World(Population):
         # @spec SPEC-067#REQ-001 @adr ADR-041#DEC-001
         if self.cfg.fecundability:
             rate = adjusted(rate, score(self.cfg.seed, p.id, q.id, self.cfg.fecundability))
+        start = offset
         offset += delay(rate, self.rng.random())
         if offset >= limit:
+            # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+            if self.cfg.waiting_response and p.trying:
+                if p.waiting is None:
+                    p.waiting = Waiting()
+                p.waiting.add(start, limit)
             return
         self.conceive(p, q, route, offset)
 
@@ -492,6 +537,8 @@ class World(Population):
         wants = self.rng.random() < p.birth["B"]
         # @spec SPEC-040#REQ-002 @adr ADR-016#DEC-001
         father = q.id if q else 0
+        # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+        p.waiting = None
         p.pregnancy = Pregnancy(self.index, due, father, route, result, home, planned, wants)
         # @spec SPEC-045#REQ-001 @adr ADR-019#DEC-001
         if self.cfg.clock == "continuous":

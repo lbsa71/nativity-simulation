@@ -9,6 +9,7 @@ from random import Random
 from .disturbance import Shock, adjust, check, exposure
 from .flow_graph import Network, Signals, bounded, validate
 from .household_policy import child_transfers, income_based_daily_benefit, reference_child_costs
+from .waiting_response import Waiting
 from .warmup import Warmup
 
 # @spec SPEC-040#REQ-001 @adr ADR-016#DEC-001
@@ -137,6 +138,8 @@ class Config:
     sibling_wait_months: Signals | None = None
     # @spec SPEC-067#REQ-001 @adr ADR-041#DEC-001
     fecundability: Signals | None = None
+    # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+    waiting_response: Signals | None = None
 
     @classmethod
     def parse(cls, raw: str) -> "Config":
@@ -162,6 +165,11 @@ class Config:
             from .fecundability import check as check_fertility
 
             check_fertility(self.fecundability)
+        # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+        if self.waiting_response is not None:
+            from .waiting_response import check as check_waiting
+
+            check_waiting(self.waiting_response)
         # @spec SPEC-061#REQ-001 @adr ADR-035#DEC-001
         if self.parity_hazards is not None:
             if not isinstance(self.parity_hazards, list) or len(self.parity_hazards) != 4:
@@ -318,6 +326,8 @@ class Person:
     relation_since: float = 0.0
     intention: bool = False
     trying: bool = False
+    # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+    waiting: Waiting | None = None
     protected: bool = True
     graduated: bool = False
     student: bool = False
@@ -548,6 +558,8 @@ class Population:
                 a.partner = 0
                 a.restarts += 1
                 a.intention = a.trying = False
+                # @spec SPEC-068#REQ-001 @adr ADR-042#DEC-001
+                a.waiting = None
                 a.protected = True
 
     def mobility(self) -> int:
