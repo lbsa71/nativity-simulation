@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Sveriges befolkning, punktvisa korrigeringar och 95-procentsmålet](sverige69.md)
+
 - [Hur utebliven graviditet påverkar fortsatta försök och separation](vantans-foljder.md)
 - [Arv och avstånd över 100 generationer](arv-och-avstand.md)
 

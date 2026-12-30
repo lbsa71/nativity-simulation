@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 503" role="img" aria-labelledby="heading desc">
+<!-- @spec SPEC-069#REQ-003 @adr ADR-043#DEC-003 -->
+<title id="heading">Födda i Sverige 1971–2024, observationer och två sammanhängande körningar</title>
+<desc id="desc">Tre justeringar ger för höga födelsetal på 1990-talet och i slutet. Föregående års tal per kvinna följer kurvan med fördröjning.</desc>
+<rect width="932" height="503" fill="#faf8f3"/>
+<g font-family="Segoe UI, sans-serif" fill="#233e4a" font-size="16">
+<text x="34" y="40" font-weight="700" font-size="25">Födda i Sverige per år, tusental</text>
+<text x="35" y="69">Samma startbefolkning 1970 och observerad in- och utvandring i båda körningarna</text>
+<path d="M76 403H882" stroke="#dbdedc"/><text x="60" y="408" text-anchor="end">80</text>
+<path d="M76 357H882" stroke="#dbdedc"/><text x="60" y="362" text-anchor="end">90</text>
+<path d="M76 311H882" stroke="#dbdedc"/><text x="60" y="316" text-anchor="end">100</text>
+<path d="M76 265H882" stroke="#dbdedc"/><text x="60" y="270" text-anchor="end">110</text>
+<path d="M76 219H882" stroke="#dbdedc"/><text x="60" y="224" text-anchor="end">120</text>
+<path d="M76 173H882" stroke="#dbdedc"/><text x="60" y="178" text-anchor="end">130</text>
+<path d="M76 127H882" stroke="#dbdedc"/><text x="60" y="132" text-anchor="end">140</text>
+<text x="76" y="428" text-anchor="middle">1971</text>
+<text x="212.8" y="428" text-anchor="middle">1980</text>
+<text x="288.8" y="428" text-anchor="middle">1985</text>
+<text x="364.8" y="428" text-anchor="middle">1990</text>
+<text x="516.8" y="428" text-anchor="middle">2000</text>
+<text x="668.8" y="428" text-anchor="middle">2010</text>
+<text x="744.8" y="428" text-anchor="middle">2015</text>
+<text x="881.6" y="428" text-anchor="middle">2024</text>
+<path d="M288.8 110V403" stroke="#b65527" stroke-dasharray="3 4"/>
+<path d="M516.8 110V403" stroke="#b65527" stroke-dasharray="3 4"/>
+<path d="M744.8 110V403" stroke="#b65527" stroke-dasharray="3 4"/>
+<polyline points="76,231.71 91.2,230.07 106.4,229.39 121.6,229.34 136.8,226.88 152,224.25 167.2,220.4 182.4,215.28 197.6,209.3 212.8,201.93 228,195.07 243.2,189.72 258.4,184.99 273.6,182.24 288.8,331.78 304,329.86 319.2,327.36 334.4,325.71 349.6,324.74 364.8,323.54 380,322.99 395.2,323.34 410.4,323.65 425.6,322.64 440.8,319.66 456,318.45 471.2,316.8 486.4,314.88 501.6,312.36 516.8,312.82 532,312.86 547.2,312.6 562.4,312.18 577.6,311.44 592.8,310.91 608,310.32 623.2,308.4 638.4,306.91 653.6,305.52 668.8,304.56 684,304.5 699.2,304.82 714.4,304.33 729.6,302.47 744.8,226.41 760,222.77 775.2,217.19 790.4,212.67 805.6,209.04 820.8,206.96 836,207.5 851.2,207.31 866.4,206.67 881.6,208.43" fill="none" stroke="#b65527" stroke-width="2.8" stroke-linejoin="round" />
+<path d="M480 469h35" stroke="#b65527" stroke-width="3" /><text x="523" y="474" fill="#b65527" font-weight="600">Uppdatering 1985, 2000, 2015</text>
+<polyline points="76,259.51 91.2,242.76 106.4,253.81 121.6,266.22 136.8,263.24 152,291.98 167.2,315.4 182.4,325.01 197.6,337.56 212.8,322.42 228,319.14 243.2,334.29 258.4,340.9 273.6,346.86 288.8,337.96 304,316.2 319.2,300.35 334.4,288.64 349.6,255.47 364.8,237.09 380,201.56 395.2,203.67 410.4,207.77 425.6,228.44 440.8,252.58 456,295.38 471.2,332.39 486.4,354.25 501.6,360.57 516.8,363.86 532,352.9 547.2,347.85 562.4,327.59 577.6,311.79 592.8,303.83 608,301.85 623.2,279.27 638.4,272.87 653.6,264.38 668.8,253.34 684,236.61 699.2,254.95 714.4,247.58 729.6,244.17 744.8,236.68 760,237.04 775.2,222.33 790.4,232.81 805.6,231.95 820.8,239.59 836,249.05 851.2,243.08 866.4,287.3 881.6,311.36" fill="none" stroke="#008376" stroke-width="2.8" stroke-linejoin="round" />
+<path d="M232 469h35" stroke="#008376" stroke-width="3" /><text x="275" y="474" fill="#008376" font-weight="600">Föregående års tal</text>
+<polyline points="76,244.37 91.2,254.54 106.4,266.55 121.6,265.58 136.8,294.29 152,318.61 167.2,329.14 182.4,342.06 197.6,328.23 212.8,324.51 228,338.3 243.2,344.36 258.4,348.81 273.6,339.11 288.8,318.07 304,302.03 319.2,289.38 334.4,255.43 349.6,237.29 364.8,200.89 380,201.81 395.2,205.9 410.4,228.21 425.6,254.62 440.8,295.26 456,332.63 471.2,354.69 486.4,361.47 501.6,365.4 516.8,354.97 532,350.26 547.2,330.25 562.4,314.88 577.6,306.73 592.8,304.81 608,283.8 623.2,276.86 638.4,268.22 653.6,256.72 668.8,239.05 684,256.86 699.2,250.39 714.4,248.47 729.6,242.43 744.8,242.6 760,230.84 775.2,240.09 790.4,238.17 805.6,244.19 820.8,250.85 836,245.39 851.2,289.22 866.4,310.77 881.6,318.13" fill="none" stroke="#213750" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<path d="M76 469h35" stroke="#213750" stroke-width="3" stroke-dasharray="6 3"/><text x="119" y="474" fill="#213750" font-weight="600">SCB</text></g></svg>

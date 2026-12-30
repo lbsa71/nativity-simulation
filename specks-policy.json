@@ -1,6 +1,15 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/swedish69.csv","role":"config","trace":true},
+    {"path":"docs/legacy69.csv","role":"config","trace":true},
+    {"path":"docs/bridge69.csv","role":"config","trace":true},
+    {"path":"docs/bands69.csv","role":"config","trace":true},
+    {"path":"docs/paths69.csv","role":"config","trace":true},
+    {"path":"docs/profiles69.csv","role":"config","trace":true},
+    {"path":"docs/errors69.csv","role":"config","trace":true},
+    {"path":"docs/scores69.csv","role":"config","trace":true},
+    {"path":"docs/events69.csv","role":"config","trace":true},
     {"path":"docs/vectors68.csv","role":"config","trace":true},
     {"path":"docs/reviews68.csv","role":"config","trace":true},
     {"path":"docs/stages68.csv","role":"config","trace":true},

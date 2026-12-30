@@ -1,5 +1,7 @@
 # Simulation code
 
+[Long Swedish paths](../docs/sverige69.md) use historical_bridge.py for the SCB join, cohort_path.py for annual projections and dated_changes.py for sensitivity tests. Run historic_panel.py to reproduce the scores.
+
 [Waiting feedback](../docs/vantans-foljder.md) uses waiting_response.py during active attempts. Run waiting_panel.py followed by waiting_report.py. The optional [coordinate experiment](../docs/arv-och-avstand.md) in inheritance.py is independent of Swedish forecasts.
 
 [Persistent fertility profiles and partner changes](../docs/partnerbyte.md) use fecundability.py and partner_controls.py. Run fecundity_panel.py, fecundity_openings.py and fecundity_report.py in that order. Profiles are disabled by default.

@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[Sveriges befolkningsutveckling och 95-procentsmålet](sverige69.md) Återspelningen når nu 1966–2024. Den sammanhängande åldersmodellen med årlig uppdatering och given migration klarar alla fyra gränser under 44 av 54 år. Födslarna avgör de tio missarna. Prioritera ålder, tidigare barn och daterade förändringar. [Vektoridén](arv-och-avstand.md) är parkerad.
+
 [När en graviditet dröjer](vantans-foljder.md) Pauser och nya beslut minskar 1→2 efter åtta år i känslighetsprovet. Högre separationsrisk ger inget tydligt extra bidrag. Träffen mot svenska andrabarn försämras. Nästa steg är att pröva tid till första försöket och omstart separat. [Arv och avstånd över 100 generationer](arv-och-avstand.md) visar hur urvalsregeln ändrar spridningen.
 
 [Vad händer vid partnerbyte?](partnerbyte.md) En parspecifik effekt förstärker skillnaden efter ett år utan graviditet i det kontrollerade provet. Vid lika stor spridning syns ingen säker skillnad i 1→2 eller 2→3 i befolkningen. Behåll pareffekten som känslighetsprov och pröva försöksstart efter tid sedan föregående barn.

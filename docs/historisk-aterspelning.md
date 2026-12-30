@@ -1,5 +1,7 @@
 # Historisk återspelning från 1966
 
+[Den sammanhängande återspelningen är nu förlängd till 2024](sverige69.md). Här följer de ursprungliga kontrollerna fram till 1999.
+
 Nativity återspelar Sveriges observerade födslar, dödsfall, invandringar och utvandringar efter kön och uppnådd ålder. Ettårsprovet startar om från föregående observerade stock varje år. Den sammanhängande körningen startar en gång och använder sedan sina beräknade stockar. Årliga observationer efter öppningsåret används för jämförelse. Residualer visas som observerat minus beräknat. En negativ beräknad cell stoppar den sammanhängande körningen och ettårsproven fortsätter. [SPEC-031](../specs/031-historical-replay/specks.md) · [ADR-009](../adrs/ADR-009.md).
 
 ## Körda steg bakåt
