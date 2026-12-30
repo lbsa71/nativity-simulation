@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="title description">
+<!-- @spec SPEC-077#REQ-003 @adr ADR-051#DEC-003 -->
+<title id="title">Tredje barn i Sverige 2024</title>
+<desc id="description">Sverige fick 12 813 tredje barn. Ett eller två års väntan ger för många tredje barn i simuleringen. Tre års väntan och stopp har exakt samma resultat till och med 2024.</desc>
+<rect width="1000" height="500" rx="14" fill="#faf9f4"/>
+<g font-family="Segoe UI, sans-serif" fill="#183743"><text x="32" y="45" font-weight="700" font-size="31" text-anchor="start" fill="#183743">Tredje barnet 2024</text>
+<text x="32" y="76" font-weight="400" font-size="19" text-anchor="start" fill="#183743">Antal födda i Sverige jämfört med fyra antaganden om hur länge familjer väntar</text>
+<path d="M275 139V387" stroke="#d3d9d4"/>
+<text x="275" y="412" font-weight="400" font-size="15" text-anchor="middle" fill="#183743">12 000</text>
+<path d="M393 139V387" stroke="#d3d9d4"/>
+<text x="393" y="412" font-weight="400" font-size="15" text-anchor="middle" fill="#183743">12 500</text>
+<path d="M510 139V387" stroke="#d3d9d4"/>
+<text x="510" y="412" font-weight="400" font-size="15" text-anchor="middle" fill="#183743">13 000</text>
+<path d="M628 139V387" stroke="#d3d9d4"/>
+<text x="628" y="412" font-weight="400" font-size="15" text-anchor="middle" fill="#183743">13 500</text>
+<path d="M745 139V387" stroke="#d3d9d4"/>
+<text x="745" y="412" font-weight="400" font-size="15" text-anchor="middle" fill="#183743">14 000</text>
+<path d="M863 139V387" stroke="#d3d9d4"/>
+<text x="863" y="412" font-weight="400" font-size="15" text-anchor="middle" fill="#183743">14 500</text>
+<path d="M466 131V387" stroke="#183743" stroke-dasharray="6 3" stroke-width="2.5"/><text x="466" y="121" font-weight="700" font-size="18" text-anchor="middle" fill="#183743">Sverige 12 813</text>
+<text x="28" y="175" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Alla väntar ett år</text>
+<path d="M668 169H769 M668 161v16 M769 161v16" stroke="#ae5428" stroke-width="3"/><circle cx="719" cy="169" r="7" fill="#ae5428"/><text x="963" y="175" font-weight="700" font-size="19" text-anchor="end" fill="#ae5428">13 891</text>
+<text x="28" y="238" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Alla väntar två år</text>
+<path d="M707 232H817 M707 224v16 M817 224v16" stroke="#ae5428" stroke-width="3"/><circle cx="762" cy="232" r="7" fill="#ae5428"/><text x="963" y="238" font-weight="700" font-size="19" text-anchor="end" fill="#ae5428">14 073</text>
+<text x="28" y="301" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Hälften får barn efter två år</text>
+<path d="M541 295H648 M541 287v16 M648 287v16" stroke="#ae5428" stroke-width="3"/><circle cx="593" cy="295" r="7" fill="#ae5428"/><text x="963" y="301" font-weight="700" font-size="19" text-anchor="end" fill="#ae5428">13 352</text>
+<text x="28" y="364" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Tre år eller stopp</text>
+<path d="M373 358H472 M373 350v16 M472 350v16" stroke="#00786e" stroke-width="3"/><circle cx="422" cy="358" r="7" fill="#00786e"/><text x="963" y="364" font-weight="700" font-size="19" text-anchor="end" fill="#00786e">12 627</text>
+<text x="32" y="453" font-weight="400" font-size="17" text-anchor="start" fill="#183743">Punkt och linje visar medelvärde och 95-procentsintervall för 1 000 körningar per scenario.</text>
+<text x="32" y="480" font-weight="400" font-size="15" text-anchor="start" fill="#183743">HFD Sverige och Nativity  •  Förstfödda givna efter år och ålder  •  Samma antagna störning i alla fyra scenarier</text>
+</g>
+</svg>

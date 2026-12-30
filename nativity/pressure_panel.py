@@ -3,6 +3,7 @@
 import argparse
 import csv
 from collections import defaultdict
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from math import isfinite
@@ -22,7 +23,7 @@ from .pressure_budget import Factors, Scenario, budget
 from .pressure_data import calendar, save
 from .pressure_effects import Draws, effects, factorial
 from .register_ledger import ledger
-from .sibling_risk import AGES, integer_counts
+from .sibling_risk import AGES, Third, integer_counts
 from .turning_data import Cells
 
 # @spec SPEC-075#REQ-002 @adr ADR-049#DEC-002
@@ -136,14 +137,22 @@ def compare(job: tuple[str, Path]) -> tuple[dict[str, list[Row]], Draws]:
 
 
 def evaluate(
-    name: str, path: Path, inputs: Inputs, margins: list[Row], factors: list[Row], start: int = 2022
+    name: str,
+    path: Path,
+    inputs: Inputs,
+    margins: list[Row],
+    factors: list[Row],
+    start: int = 2022,
+    # @spec SPEC-077#REQ-003 @adr ADR-051#DEC-003
+    factory: Callable[[int], Third] | None = None,
 ) -> tuple[dict[str, list[Row]], Draws]:
     # @spec SPEC-076#REQ-003 @adr ADR-050#DEC-003
     # @spec SPEC-075#REQ-003 @adr ADR-049#DEC-003
     locked = inputs.forced_first is not None
     samples = []
     for i in range(1400):
-        sample = trial(inputs, i)
+        # @spec SPEC-077#REQ-003 @adr ADR-051#DEC-003
+        sample = trial(inputs, i, third=factory(i) if factory else None)
         if locked and sample.series["first"] != [r["fixed_first"] for r in factors]:
             raise ValueError("First births changed")
         samples.append(outcomes(sample, locked))

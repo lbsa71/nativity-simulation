@@ -1,6 +1,7 @@
 """Attained-age cohorts with previous children and calendar time at risk."""
 
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from zipfile import ZipFile
@@ -170,6 +171,10 @@ def integer_counts(values: Vector, total: int) -> list[int]:
     return result
 
 
+# @spec SPEC-077#REQ-002 @adr ADR-051#DEC-002
+type Third = Callable[[int, int, int, int, float, Draw], int]
+
+
 def family_year(
     schedule: Schedule,
     previous: Families,
@@ -180,6 +185,8 @@ def family_year(
     fixed: list[int] | None = None,
     *,
     entry: dict[int, float] | None = None,
+    # @spec SPEC-077#REQ-002 @adr ADR-051#DEC-002
+    third: tuple[int, Third] | None = None,
 ) -> tuple[Cells, Families]:
     # @spec SPEC-072#REQ-001 @adr ADR-046#DEC-001
     rule = schedule.rule
@@ -211,6 +218,13 @@ def family_year(
                 if k == 0 and pools:
                     count = min(count, int(pools[0][0]))
                 drawn = [count]
+            # @spec SPEC-077#REQ-002 @adr ADR-051#DEC-002
+            elif k == 2 and third is not None:
+                year, transition = third
+                drawn = [
+                    transition(year, a, d, int(x), prob * w, sibling)
+                    for d, (x, w) in enumerate(zip(pools[k], wts, strict=True), 1)
+                ]
             else:
                 draw = first if not k else sibling
                 drawn = [

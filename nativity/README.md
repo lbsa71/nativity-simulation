@@ -1,5 +1,7 @@
 # Simulation code
 
+[Third-birth follow-up](../docs/tredje-barnet.md) uses third_data.py for Swedish age, cohort and household evidence, third_queue.py for delayed or cancelled third births and third_panel.py for the matched comparisons. An optional per-trial callback keeps pending groups out of ordinary draws.
+
 [Pandemic timing controls](../docs/pandemi-syskon.md) use pandemic.py for cohort transfers, pandemic_work.py for SCB windows and pandemic_panel.py for the matched comparisons. The optional spacing weights in sibling_risk.py leave ordinary runs unchanged.
 
 [Sibling pressure checks](../docs/syskon-ekonomi.md) use pressure_data.py for Swedish household inputs, pressure_budget.py for monthly cost changes and pressure_panel.py for the fixed and free first-birth runs. pressure_effects.py compares matched samples. pressure_observed.py handles the external checks.

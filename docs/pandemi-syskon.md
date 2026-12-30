@@ -1,5 +1,7 @@
 # Kom syskonen tidigare under pandemin?
 
+[Uppföljningen om tredje barnet](tredje-barnet.md) jämför kort och lång väntan med att fler stannar vid två barn.
+
 **Ja, det finns svenskt stöd för att en del andrabarn kom tidigare under 2021. För 2020 är stödet svagt.** Tidigareläggning kan förklara en del av svängningen 2021–2022. Underlaget räcker inte för att säga hur många familjer som ändrade sina planer eller om mer tid hemma var orsaken.
 
 ![Syskonfödslar och fel per ordning](pandemi76.svg)

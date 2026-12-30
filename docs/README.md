@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Tredje barnet, uppskjutande och ekonomisk osäkerhet](tredje-barnet.md)
+
 - [Syskonfödslar under pandemin och återgång till arbetsplatsen](pandemi-syskon.md)
 
 - [Syskonfödslar och ekonomiskt utrymme före graviditeten](syskon-ekonomi.md)

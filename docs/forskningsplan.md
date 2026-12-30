@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[Tredje barnet efter pandemin](tredje-barnet.md) 27 scenarier körda. Givet samma störning passar minst tre års väntan och stopp lika bra till och med 2024. Behåll båda som separata hypoteser. Pröva först mot 2025 års tredje födslar utan omjustering, sedan mot 2026–2027 och intervall efter andra barnet. Undersök också överskottet på 1 137 tredje födslar redan 2020.
+
 [Pandemi, syskon och arbetsplats](pandemi-syskon.md) 22 scenarier körda. En tidigareläggning 2021 är förenlig med svenska register. Det återstår 3 093 för många syskon 2022 i huvudscenariot, varav 1 505 tredje barn. Nästa prövning gäller om familjerna kommer ikapp inom 48 månader efter förra födseln. Vi behöver svenska tabeller över intervall och riskgrupper för att avgöra det.
 
 [Syskonbeslutet och hushållsekonomin 2022–2024](syskon-ekonomi.md) Med givna förstfödda minskar syskonfelet 2022 med 11 % när priser, räntor, boende och inkomster tas med. Effekten blir större 2023–2024. Alla 27 scenarier missar det gemensamma målet.

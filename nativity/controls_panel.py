@@ -18,7 +18,16 @@ from .cohort_path import Frame, Vector, frames, learn
 from .historical_bridge import DOCS, load
 from .mortality_trend import fit, project
 from .register_ledger import ledger, reconcile
-from .sibling_risk import AGES, Families, Schedule, calibrate, family_year, history, integer_counts
+from .sibling_risk import (
+    AGES,
+    Families,
+    Schedule,
+    Third,
+    calibrate,
+    family_year,
+    history,
+    integer_counts,
+)
 from .turning_data import Cells
 from .turning_panel import signals
 from .turning_signals import signal
@@ -73,6 +82,8 @@ def trial(
     observe: Callable[[int, Cells, Families], None] | None = None,
     # @spec SPEC-074#REQ-003 @adr ADR-048#DEC-003
     record: Callable[[int, Frame], None] | None = None,
+    # @spec SPEC-077#REQ-002 @adr ADR-051#DEC-002
+    third: Third | None = None,
 ) -> Sample:
     # @spec SPEC-072#REQ-004 @adr ADR-046#DEC-004
     initial = inputs.initial
@@ -128,6 +139,8 @@ def trial(
                 shock[0],
                 fixed,
                 entry=inputs.entry[y] if inputs.entry is not None else None,
+                # @spec SPEC-077#REQ-002 @adr ADR-051#DEC-002
+                third=(y, third) if third else None,
             )
             # @spec SPEC-073#REQ-004 @adr ADR-047#DEC-004
             if observe is not None:
