@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Vändpunkter i barnafödandet och 95-procentsmålet](vandpunkter.md)
+
 - [Sveriges befolkning, punktvisa korrigeringar och 95-procentsmålet](sverige69.md)
 
 - [Hur utebliven graviditet påverkar fortsatta försök och separation](vantans-foljder.md)

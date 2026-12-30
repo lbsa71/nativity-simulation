@@ -1,6 +1,15 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/macro70.csv","role":"config","trace":true},
+    {"path":"docs/components70.csv","role":"config","trace":true},
+    {"path":"docs/signals70.csv","role":"config","trace":true},
+    {"path":"docs/errors70.csv","role":"config","trace":true},
+    {"path":"docs/scores70.csv","role":"config","trace":true},
+    {"path":"docs/windows70.csv","role":"config","trace":true},
+    {"path":"docs/check70.csv","role":"config","trace":true},
+    {"path":"docs/dates70.csv","role":"config","trace":true},
+    {"path":"docs/timing70.csv","role":"config","trace":true},
     {"path":"docs/swedish69.csv","role":"config","trace":true},
     {"path":"docs/legacy69.csv","role":"config","trace":true},
     {"path":"docs/bridge69.csv","role":"config","trace":true},

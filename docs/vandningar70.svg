@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 620" role="img" aria-labelledby="heading desc">
+<!-- @spec SPEC-070#REQ-006 @adr ADR-044#DEC-006 -->
+<title id="heading">Sveriges födelsetal och modellens vändår</title>
+<desc id="desc">Under 52 av 54 år ligger antalet födda inom fem procent från Sveriges utfall. Modellen får ofta en topp eller botten ett år senare än Sverige.</desc>
+<rect width="1024" height="620" fill="#faf8f3"/>
+<g font-family="Segoe UI, sans-serif" fill="#233e4a" font-size="16">
+<text x="34" y="41" font-weight="700" font-size="26">Modellen följer nivån men ligger ofta ett år efter</text>
+<text x="35" y="78">Födda per år i tusental</text>
+<path d="M470 72h36" stroke="#1b4253" stroke-width="3"/><text x="517" y="78">SCB</text>
+<path d="M606 72h36" stroke="#c45c28" stroke-width="3" stroke-dasharray="7 3"/><text x="654" y="78">Modell med direkt ersättningssvar</text>
+<path d="M76 333H967" stroke="#d7dddb"/><text x="60" y="338" text-anchor="end">80</text>
+<path d="M76 291H967" stroke="#d7dddb"/><text x="60" y="296" text-anchor="end">90</text>
+<path d="M76 249H967" stroke="#d7dddb"/><text x="60" y="254" text-anchor="end">100</text>
+<path d="M76 207H967" stroke="#d7dddb"/><text x="60" y="212" text-anchor="end">110</text>
+<path d="M76 165H967" stroke="#d7dddb"/><text x="60" y="170" text-anchor="end">120</text>
+<path d="M76 123H967" stroke="#d7dddb"/><text x="60" y="128" text-anchor="end">130</text>
+<text x="76" y="357" text-anchor="middle">1971</text><text x="76" y="589" text-anchor="middle">1971</text>
+<text x="227.2" y="357" text-anchor="middle">1980</text><text x="227.2" y="589" text-anchor="middle">1980</text>
+<text x="395.2" y="357" text-anchor="middle">1990</text><text x="395.2" y="589" text-anchor="middle">1990</text>
+<text x="563.2" y="357" text-anchor="middle">2000</text><text x="563.2" y="589" text-anchor="middle">2000</text>
+<text x="731.2" y="357" text-anchor="middle">2010</text><text x="731.2" y="589" text-anchor="middle">2010</text>
+<text x="899.2" y="357" text-anchor="middle">2020</text><text x="899.2" y="589" text-anchor="middle">2020</text>
+<text x="966.4" y="357" text-anchor="middle">2024</text><text x="966.4" y="589" text-anchor="middle">2024</text>
+<polyline points="76,188.17 92.8,197.45 109.6,208.42 126.4,207.53 143.2,233.75 160,255.95 176.8,265.56 193.6,277.36 210.4,264.73 227.2,261.33 244,273.93 260.8,279.46 277.6,283.52 294.4,274.67 311.2,255.46 328,240.81 344.8,229.26 361.6,198.26 378.4,181.7 395.2,148.46 412,149.3 428.8,153.04 445.6,173.41 462.4,197.52 479.2,234.63 496,268.75 512.8,288.89 529.6,295.08 546.4,298.67 563.2,289.15 580,284.84 596.8,266.58 613.6,252.54 630.4,245.1 647.2,243.35 664,224.17 680.8,217.83 697.6,209.94 714.4,199.44 731.2,183.31 748,199.57 764.8,193.66 781.6,191.91 798.4,186.39 815.2,186.55 832,175.81 848.8,184.25 865.6,182.51 882.4,188 899.2,194.08 916,189.1 932.8,229.12 949.6,248.79 966.4,255.51" fill="none" stroke="#1b4253" stroke-width="3" stroke-linejoin="round" />
+<polyline points="76,193.68 92.8,178.02 109.6,203.25 126.4,215.74 143.2,216.48 160,255.9 176.8,269.08 193.6,272.99 210.4,287.18 227.2,262.86 244,255.41 260.8,275.87 277.6,277.34 294.4,289.2 311.2,272.15 328,246.24 344.8,223.43 361.6,212.35 378.4,168.09 395.2,168.35 412,126.43 428.8,146.12 445.6,151.42 462.4,179.05 479.2,219.2 496,259.3 512.8,285.62 529.6,294.25 546.4,299.57 563.2,302.1 580,285.91 596.8,284.81 613.6,259.76 630.4,248.52 647.2,245.39 664,246.38 680.8,216.83 697.6,216.92 714.4,206.24 731.2,192.45 748,172.8 764.8,204.18 781.6,185.11 798.4,184.68 815.2,176.4 832,180.32 848.8,160.2 865.6,180.7 882.4,175.17 899.2,186.16 916,195.72 932.8,213.41 949.6,244.79 966.4,261.93" fill="none" stroke="#c45c28" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 3"/><text x="35" y="402" font-size="19" font-weight="600">Årsfel i procent</text><text x="295" y="402">Positiva värden betyder att modellen ger för många födda</text>
+<rect x="68" y="435" width="908" height="100" fill="#e1ebe6"/>
+<path d="M68 435H976M68 535H976" stroke="#80968b" stroke-dasharray="4 3"/>
+<text x="55" y="540" text-anchor="end">-5</text>
+<text x="55" y="490" text-anchor="end">0</text>
+<text x="55" y="440" text-anchor="end">+5</text>
+<rect x="71.0" width="10" y="485.00" height="11.47" fill="#247468"/>
+<rect x="87.8" width="10" y="443.78" height="41.22" fill="#247468"/>
+<rect x="104.6" width="10" y="473.78" height="11.22" fill="#247468"/>
+<rect x="121.4" width="10" y="485.00" height="17.80" fill="#247468"/>
+<rect x="138.2" width="10" y="445.32" height="39.68" fill="#247468"/>
+<rect x="155.0" width="10" y="484.87" height="0.13" fill="#247468"/>
+<rect x="171.8" width="10" y="485.00" height="8.72" fill="#247468"/>
+<rect x="188.6" width="10" y="473.84" height="11.16" fill="#247468"/>
+<rect x="205.4" width="10" y="485.00" height="55.54" fill="#b64626"/><text x="210.4" y="561" text-anchor="middle" fill="#a93813" font-weight="700">1979</text>
+<rect x="222.2" width="10" y="485.00" height="3.74" fill="#247468"/>
+<rect x="239.0" width="10" y="438.14" height="46.86" fill="#247468"/>
+<rect x="255.8" width="10" y="475.78" height="9.22" fill="#247468"/>
+<rect x="272.6" width="10" y="468.97" height="16.03" fill="#247468"/>
+<rect x="289.4" width="10" y="485.00" height="36.86" fill="#247468"/>
+<rect x="306.2" width="10" y="485.00" height="40.38" fill="#247468"/>
+<rect x="323.0" width="10" y="485.00" height="12.69" fill="#247468"/>
+<rect x="339.8" width="10" y="471.74" height="13.26" fill="#247468"/>
+<rect x="356.6" width="10" y="485.00" height="29.92" fill="#247468"/>
+<rect x="373.4" width="10" y="457.07" height="27.93" fill="#247468"/>
+<rect x="390.2" width="10" y="485.00" height="38.21" fill="#247468"/>
+<rect x="407.0" width="10" y="440.99" height="44.01" fill="#247468"/>
+<rect x="423.8" width="10" y="471.59" height="13.41" fill="#247468"/>
+<rect x="440.6" width="10" y="440.64" height="44.36" fill="#247468"/>
+<rect x="457.4" width="10" y="445.83" height="39.17" fill="#247468"/>
+<rect x="474.2" width="10" y="449.48" height="35.52" fill="#247468"/>
+<rect x="491.0" width="10" y="461.39" height="23.61" fill="#247468"/>
+<rect x="507.8" width="10" y="476.41" height="8.59" fill="#247468"/>
+<rect x="524.6" width="10" y="482.78" height="2.22" fill="#247468"/>
+<rect x="541.4" width="10" y="485.00" height="2.43" fill="#247468"/>
+<rect x="558.2" width="10" y="485.00" height="34.10" fill="#247468"/>
+<rect x="575.0" width="10" y="485.00" height="2.78" fill="#247468"/>
+<rect x="591.8" width="10" y="485.00" height="45.30" fill="#247468"/>
+<rect x="608.6" width="10" y="485.00" height="17.33" fill="#247468"/>
+<rect x="625.4" width="10" y="485.00" height="8.07" fill="#247468"/>
+<rect x="642.2" width="10" y="485.00" height="4.81" fill="#247468"/>
+<rect x="659.0" width="10" y="485.00" height="49.94" fill="#247468"/>
+<rect x="675.8" width="10" y="482.78" height="2.22" fill="#247468"/>
+<rect x="692.6" width="10" y="485.00" height="15.21" fill="#247468"/>
+<rect x="709.4" width="10" y="485.00" height="14.50" fill="#247468"/>
+<rect x="726.2" width="10" y="485.00" height="18.81" fill="#247468"/>
+<rect x="743.0" width="10" y="427.98" height="57.02" fill="#b64626"/><text x="748" y="421" text-anchor="middle" fill="#a93813" font-weight="700">2011</text>
+<rect x="759.8" width="10" y="485.00" height="22.15" fill="#247468"/>
+<rect x="776.6" width="10" y="470.74" height="14.26" fill="#247468"/>
+<rect x="793.4" width="10" y="481.45" height="3.55" fill="#247468"/>
+<rect x="810.2" width="10" y="463.97" height="21.03" fill="#247468"/>
+<rect x="827.0" width="10" y="485.00" height="9.13" fill="#247468"/>
+<rect x="843.8" width="10" y="435.39" height="49.61" fill="#247468"/>
+<rect x="860.6" width="10" y="481.29" height="3.71" fill="#247468"/>
+<rect x="877.4" width="10" y="458.33" height="26.67" fill="#247468"/>
+<rect x="894.2" width="10" y="468.34" height="16.66" fill="#247468"/>
+<rect x="911.0" width="10" y="485.00" height="13.80" fill="#247468"/>
+<rect x="927.8" width="10" y="449.30" height="35.70" fill="#247468"/>
+<rect x="944.6" width="10" y="475.49" height="9.51" fill="#247468"/>
+<rect x="961.4" width="10" y="485.00" height="15.53" fill="#247468"/><path d="M68 485H976" stroke="#314c52"/></g></svg>

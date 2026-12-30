@@ -1,6 +1,6 @@
 """Expected residents by single attained age and sex under given gross migration."""
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from math import isclose
 
@@ -94,14 +94,23 @@ def distance(a: Sequence[float], b: Sequence[float]) -> float:
     return 50 * sum(abs(x / sa - y / sb) for x, y in zip(a, b, strict=True))
 
 
-def path(data: dict[int, Frame], models: Model, start: int, last: int, mode: str) -> list[Row]:
+def path(
+    data: dict[int, Frame],
+    models: Model,
+    start: int,
+    last: int,
+    mode: str,
+    *,
+    predict: Callable[[int, Vector], Vector] | None = None,
+) -> list[Row]:
     # @spec SPEC-069#REQ-002 @adr ADR-043#DEC-002
     result = []
     v = data[start - 1].residents
     for y in range(start, last + 1):
         # @spec SPEC-069#REQ-004 @adr ADR-043#DEC-004
         b, d = (start, start) if mode in ("one", "five") else vintage(mode, y)
-        births = [x * fertile(v) for x in models[b][0]]
+        # @spec SPEC-070#REQ-003 @adr ADR-044#DEC-003
+        births = predict(y, v) if predict else [x * fertile(v) for x in models[b][0]]
         opening = sum(v)
         current = data[y]
         pool = exposed(v, births, current)

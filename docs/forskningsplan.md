@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[Vändpunkter i barnafödandet](vandpunkter.md) En efterhandsvariant klarar alla fyra nivåkrav under 52 av 54 år, men prickar inget av de 16 vändåren. Nästa prov bör använda månadsvisa födslar och sysselsättning före födseln och utvärderas på andra grupper. Följ både nivåer och tidpunkter.
+
 [Sveriges befolkningsutveckling och 95-procentsmålet](sverige69.md) Återspelningen når nu 1966–2024. Den sammanhängande åldersmodellen med årlig uppdatering och given migration klarar alla fyra gränser under 44 av 54 år. Födslarna avgör de tio missarna. Prioritera ålder, tidigare barn och daterade förändringar. [Vektoridén](arv-och-avstand.md) är parkerad.
 
 [När en graviditet dröjer](vantans-foljder.md) Pauser och nya beslut minskar 1→2 efter åtta år i känslighetsprovet. Högre separationsrisk ger inget tydligt extra bidrag. Träffen mot svenska andrabarn försämras. Nästa steg är att pröva tid till första försöket och omstart separat. [Arv och avstånd över 100 generationer](arv-och-avstand.md) visar hur urvalsregeln ändrar spridningen.
