@@ -1,5 +1,7 @@
 # Simulation code
 
+[Decision opportunities](../docs/beslutstid.md) are captured in decision_history.py. The optional trace uses existing draws in flow_events.py. Run decision_panel.py and decision_report.py for the seven paired policies. Defaults remain unchanged.
+
 [Progression after a birth](../docs/nastaforsok.md) uses progression.py for event histories, progression_panel.py for opening scenarios, progression_times.py for the attempt clock and progression_report.py for paired controls. Only the diagnostic panel changes the opening.
 
 [Swedish opening histories](../docs/starthistorik.md) use maternal_hfd.py for the local sampling bank, maternal_opening.py for age-specific parity and family links, maternal_panel.py for the diagnostic replay and maternal_report.py for comparisons against frozen first-birth controls and HFD exposures.

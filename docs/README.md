@@ -1,5 +1,9 @@
 # Operator documentation
 
+- [Varför börjar 1 092 öppna par inte försöka?](beslutstid.md)
+
+- [Biologiska skillnader mellan parkombinationer](parfertilitet.md)
+
 - [Från första barnet till nästa försök, graviditet och födsel](nastaforsok.md)
 
 - [Vad ändras när vi känner till mammornas tidigare barn?](starthistorik.md)

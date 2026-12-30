@@ -33,7 +33,9 @@ def reconcile(row: Row) -> None:
         raise ValueError("Broken follow-up accounting")
 
 
-def verify(rows: list[Row]) -> dict[tuple[str, str], Data]:
+def verify(
+    rows: list[Row], jobs: list[tuple[int, str, str, str]] | None = None
+) -> dict[tuple[str, str], Data]:
     # @spec SPEC-065#REQ-002 @adr ADR-039#DEC-002
     groups: dict[tuple[str, str], Data] = defaultdict(dict)
     for row in rows:
@@ -44,7 +46,8 @@ def verify(rows: list[Row]) -> dict[tuple[str, str], Data]:
             raise ValueError("Repeated annual trial")
         group[key] = row
     expected = 0
-    for s, arm, mode, rule in design():
+    # @spec SPEC-066#REQ-002 @adr ADR-040#DEC-002
+    for s, arm, mode, rule in design() if jobs is None else jobs:
         opening = SIZE
         for y in range(ARMS[arm][0], 2025):
             expected += 1
@@ -150,23 +153,20 @@ def check_control(arm: str, runs: list[Paths]) -> None:
         raise ValueError("Incomplete reference")
 
 
-def main() -> None:
+def comparisons(
+    groups: dict[tuple[str, str], Data], histories: list[Row], archive: Path, rules: tuple[str, ...]
+) -> tuple[list[Row], list[Row], list[Row]]:
     # @spec SPEC-065#REQ-002 @adr ADR-039#DEC-002
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path)
-    parser.add_argument("archive", type=Path)
-    args = parser.parse_args()
-    folder = args.folder
-    groups = verify(read(folder / "panel65.csv"))
-    stock, follow = summaries(read(folder / "stock65.csv"), read(folder / "follow65.csv"))
-    histories = read(folder / "cohorts65.csv")
+    # @spec SPEC-066#REQ-002 @adr ADR-040#DEC-002
+    if not rules or rules[0] != "control":
+        raise ValueError("Expected paired reference first")
     annual = []
     scores = []
     checks: list[Row] = []
     for arm in ("reference", "restart_reference"):
         modes = ("exact", "live") if arm == "reference" else ("exact",)
         control = groups[arm, "control"]
-        for rule in RULES:
+        for rule in rules:
             data = groups[arm, rule]
             cells = [r for r in histories if r["arm"] == arm and r["rule"] == rule]
             runs = evaluate(arm, data, cells, modes)
@@ -182,7 +182,21 @@ def main() -> None:
             annual.extend(paths)
             scores.extend(results)
             if arm == "reference":
-                checks.extend(dict(rule=rule, **r) for r in rates(args.archive, control, data))
+                checks.extend(dict(rule=rule, **r) for r in rates(archive, control, data))
+    return annual, scores, checks
+
+
+def main() -> None:
+    # @spec SPEC-065#REQ-002 @adr ADR-039#DEC-002
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("archive", type=Path)
+    args = parser.parse_args()
+    folder = args.folder
+    groups = verify(read(folder / "panel65.csv"))
+    stock, follow = summaries(read(folder / "stock65.csv"), read(folder / "follow65.csv"))
+    histories = read(folder / "cohorts65.csv")
+    annual, scores, checks = comparisons(groups, histories, args.archive, RULES)
     for name, rows in [
         ("initial65", stock),
         ("stages65", follow),

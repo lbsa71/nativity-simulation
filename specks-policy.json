@@ -1,6 +1,11 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/waiting66.csv","role":"config","trace":true},
+    {"path":"docs/stages66.csv","role":"config","trace":true},
+    {"path":"docs/paths66.csv","role":"config","trace":true},
+    {"path":"docs/rates66.csv","role":"config","trace":true},
+    {"path":"docs/contrasts66.csv","role":"config","trace":true},
     {"path":"docs/contrasts65.csv","role":"config","trace":true},
     {"path":"docs/paths65.csv","role":"config","trace":true},
     {"path":"docs/rates65.csv","role":"config","trace":true},

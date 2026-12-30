@@ -1,6 +1,10 @@
 # nativity-simulation
 
-[Från första barnet till nästa försök, graviditet och födsel](docs/nastaforsok.md) Startåret förbättras när pågående försök och graviditeter fördelas efter barnantal. År två återkommer underskottet på andrabarn. Nästa prov bör skilja gemensam beredskap från väntan på ett försök när båda är öppna för barn.
+[Varför börjar 1 092 öppna par inte försöka?](docs/beslutstid.md) För 707 fanns tid när alla villkor var uppfyllda. Kortare väntan påverkar andrabarnen mer än sänkt tröskel. Pröva nu hur försöksstart varierar med tid sedan första barnet och kontrollera oplanerade graviditeter under väntan.
+
+[Biologiska skillnader mellan parkombinationer](docs/parfertilitet.md) Forskning och förslag till separat prövning av individ, par och slump efter försöksstart.
+
+[Från första barnet till nästa försök, graviditet och födsel](docs/nastaforsok.md) Startåret förbättras när pågående försök och graviditeter fördelas efter barnantal. År två återkommer underskottet på andrabarn. Beslut före försök följs upp i SPEC-066.
 
 [Vad ändras när vi känner till mammornas tidigare barn?](docs/starthistorik.md) HFD ger en bättre startfördelning. År 2024 har modellen ändå 32 % för få kvinnoår med två barn. För många tredjebarn per kvinnoår döljer felet i totalen. Uppföljningen finns i SPEC-065.
 

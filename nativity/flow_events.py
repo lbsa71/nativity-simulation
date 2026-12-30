@@ -5,6 +5,7 @@ from math import ceil, exp, inf, log1p
 from random import Random
 
 from .age_model import biological_age, father_age, risk, timing
+from .decision_history import Opportunity
 from .disturbance import adjust, exposure
 from .flow_graph import Signals, bounded
 from .flow_people import ZONES, Person, Population, Pregnancy, tick_probability
@@ -21,6 +22,15 @@ def delay(annual: float, draw: float) -> float:
 
 
 class World(Population):
+    # @spec SPEC-066#REQ-001 @adr ADR-040#DEC-001
+    decision_trace: list[Opportunity] | None = None
+    # @spec SPEC-066#REQ-002 @adr ADR-040#DEC-002
+    attempt_thresholds: dict[int, float] | None = None
+
+    def threshold(self, p: Person) -> float:
+        # @spec SPEC-066#REQ-002 @adr ADR-040#DEC-002
+        return self.attempt_thresholds.get(p.parity, 0.36) if self.attempt_thresholds else 0.36
+
     def tick(self) -> None:
         # @spec SPEC-038#REQ-002 @adr ADR-015#DEC-002
         self.index += 1
@@ -396,7 +406,23 @@ class World(Population):
         consent = p.plan == q.plan == "open" and not closed
         if not consent:
             p.trying = q.trying = False
-        p.intention = q.intention = consent and (p.trying or joint >= 0.36)
+        # @spec SPEC-066#REQ-001 @adr ADR-040#DEC-001
+        opportunity = None
+        if self.decision_trace is not None and not p.trying and p.parity in (1, 2):
+            opportunity = Opportunity(
+                p.id,
+                self.time + offset,
+                self.time + limit,
+                q.id,
+                p.plan == q.plan == "open",
+                closed,
+                a,
+                b,
+                inf,
+            )
+            self.decision_trace.append(opportunity)
+        # @spec SPEC-066#REQ-002 @adr ADR-040#DEC-002
+        p.intention = q.intention = consent and (p.trying or joint >= self.threshold(p))
         if p.intention:
             self.events["joint_intentions"] += 1
             if not p.trying:
@@ -412,7 +438,12 @@ class World(Population):
                     offset = eligible_offset(
                         self.cfg.sibling_wait_months, p.parity, p.last_birth, self.time, offset
                     )
-                offset += delay(rate, self.rng.random())
+                # @spec SPEC-066#REQ-001 @adr ADR-040#DEC-001
+                wait = delay(rate, self.rng.random())
+                if opportunity is not None:
+                    opportunity.start = self.time + offset
+                    opportunity.delay = wait
+                offset += wait
                 if offset >= limit:
                     p.protected = q.protected = True
                     return

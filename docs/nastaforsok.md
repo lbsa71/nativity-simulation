@@ -1,5 +1,7 @@
 # Från första barnet till nästa försök, graviditet och födsel
 
+[Uppföljning av de 1 092 öppna paren](beslutstid.md) · [Biologiska skillnader mellan par](parfertilitet.md)
+
 **Vi har hittat två skilda fel.** När vi beräknar pågående försök och graviditeter separat för ett- och tvåbarnsmödrar kommer första årets antal andra och tredje barn närmare Sverige. Det upprepas vid omstart 2020. Redan andra året blir det återigen ungefär hälften så många andrabarn som i Sverige. Modellen fyller alltså på med nya graviditeter för långsamt efter första barnet.
 
 Det tydligaste stället att undersöka härnäst är tiden **före första försöket**. Av 3 078 nya ettbarnsmödrar har 1 411 efter tre år varken försökt eller blivit gravida och är fortfarande kvar i simuleringen. Av dessa har 1 092 en partner och båda står som öppna för barn i senaste kvartalsmätningen. Den statusen innebär att ingen just då har valt stopp eller paus. Gemensam beredskap, åldersgränser och tid till handling prövas sedan var för sig i [beslutsregeln](../nativity/flow_events.py).
