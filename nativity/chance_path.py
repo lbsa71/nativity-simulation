@@ -28,13 +28,25 @@ def women(stock: Vector, age: int) -> float:
 
 
 def step(
-    state: State, migration: tuple[Vector, Vector], shifts: Cells, shock: Pair, draw: Draw
+    state: State,
+    migration: tuple[Vector, Vector],
+    shifts: Cells,
+    shock: Pair,
+    draw: Draw,
+    *,
+    births: Cells | None = None,
 ) -> State:
     # @spec SPEC-071#REQ-001 @adr ADR-045#DEC-001
     old = state.frame
     v = old.residents
     cells: Cells = {}
-    for key, count in state.cells.items():
+    # @spec SPEC-072#REQ-004 @adr ADR-046#DEC-004
+    if births is not None:
+        if not births or any(x < 0 or int(x) != x for x in births.values()):
+            raise ValueError("Invalid simulated births")
+        cells.update(births)
+    # @spec SPEC-071#REQ-001 @adr ADR-045#DEC-001
+    for key, count in () if births is not None else state.cells.items():
         a = key[0]
         n = round(women(v, a))
         expected = count * women(v, a) / women(state.before, a)

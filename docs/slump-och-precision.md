@@ -1,5 +1,7 @@
 # Kan slumpen förklara felen i Sveriges befolkningsmodell?
 
+[Uppföljning med syskon, dödlighet och SCB:s justeringsposter](syskon-och-dodlighet.md) redovisar vad som ändras när dessa mekanismer prövas var för sig.
+
 **Huvudmodellen förkastas i det historiska provet 2016–2024.** Ingen av 1 000 simulerade utvecklingar avvek lika mycket från modellens typiska utveckling som Sverige gjorde. Monte Carlo-värdet blir 1/1 001 ≈ 0,001. Även födda för sig och döda för sig ger samma resultat. Alla fyra modellvarianter missar det föreslagna precisionsmålet.
 
 ![Ackumulerat prognosfel](fel71.svg)

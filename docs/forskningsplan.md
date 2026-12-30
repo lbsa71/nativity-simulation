@@ -1,5 +1,7 @@
 # Forskningsplan för Nativity
 
+[Syskon, dödlighet och registerförändringar](syskon-och-dodlighet.md) Tidigare barnantal förbättrar syskonprovet. Intervallets antagna vikt ger ingen samlad vinst. Dödlighetsfelet för hela perioden sjunker till −0,71 % men kravet vid varje årsslut missas. Alla 13 modeller förkastas. Prioritera nu första barnet och fortsätt jämföra syskon med samma simulerade förstfödda.
+
 [Slump och träffsäkerhet 2016–2024](slump-och-precision.md) Huvudmodellen förkastas (p ≈ 0,001) och ger 11,07 % för många födda när den fortsätter med egna utfall. Pröva nu andrabarn, långsiktig dödlighet och registerdifferenser med samma stränga precisionsmål.
 
 [Vändpunkter i barnafödandet](vandpunkter.md) En efterhandsvariant klarar alla fyra nivåkrav under 52 av 54 år, men prickar inget av de 16 vändåren. Nästa prov bör använda månadsvisa födslar och sysselsättning före födseln och utvärderas på andra grupper. Följ både nivåer och tidpunkter.

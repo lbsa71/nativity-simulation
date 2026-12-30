@@ -1,5 +1,7 @@
 # Simulation code
 
+[Swedish controls](../docs/syskon-och-dodlighet.md) combine sibling_risk.py and mortality_trend.py in controls_panel.py. register_ledger.py checks published adjustments after scoring.
+
 [Monte Carlo comparison](../docs/slump-och-precision.md) uses chance_path.py for recursive draws, chance_score.py for whole-path ranks and chance_accuracy.py for cumulative error limits. Run chance_panel.py with the local Swedish archive.
 
 [Birth turning points](../docs/vandpunkter.md) use turning_data.py for HFD exposure, turning_signals.py for dated hypotheses and turning_dates.py for timing. Run turning_panel.py with the local Swedish archive.

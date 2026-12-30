@@ -1,5 +1,7 @@
 # Operator documentation
 
+- [Syskonfödslar, dödlighet och SCB:s justeringsposter](syskon-och-dodlighet.md)
+
 - [Statistisk förenlighet och ackumulerade fel](slump-och-precision.md)
 
 - [Vändpunkter i barnafödandet och 95-procentsmålet](vandpunkter.md)

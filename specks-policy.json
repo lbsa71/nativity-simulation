@@ -1,6 +1,14 @@
 {
   "version": 1,
   "rules": [
+    {"path":"docs/scb_adjustments72.csv","role":"config","trace":true},
+    {"path":"docs/ranks72.csv","role":"config","trace":true},
+    {"path":"docs/bands72.csv","role":"config","trace":true},
+    {"path":"docs/accuracy72.csv","role":"config","trace":true},
+    {"path":"docs/annual72.csv","role":"config","trace":true},
+    {"path":"docs/ledger72.csv","role":"config","trace":true},
+    {"path":"docs/residuals72.csv","role":"config","trace":true},
+    {"path":"docs/fit72.csv","role":"config","trace":true},
     {"path":"docs/ranks71.csv","role":"config","trace":true},
     {"path":"docs/bands71.csv","role":"config","trace":true},
     {"path":"docs/checks71.csv","role":"config","trace":true},
