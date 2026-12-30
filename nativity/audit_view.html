@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- @spec SPEC-074#REQ-006 @adr ADR-048#DEC-006 -->
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nativity · Avvikelser i Sverige</title>
+<style>
+/* @spec SPEC-074#REQ-006 @adr ADR-048#DEC-006 */
+*{box-sizing:border-box}body{margin:0 auto;max-width:1450px;padding:3vw;background:#f7f6f1;color:#18323c;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;margin:.2em 0}small{font-weight:bold;letter-spacing:.13em;color:#19635f}
+p{max-width:86ch}nav,section{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+button,select,input{font:inherit;border:1px solid #becbc8;border-radius:6px;padding:7px 12px;color:inherit;background:white}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#145c58;color:white}
+input{max-width:100%;width:320px}#total{margin-left:auto}article{max-height:62vh;overflow:auto;border:1px solid #c8d3cd;border-radius:9px;background:white}
+table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-spacing:0;text-align:right}
+th,td{padding:10px 13px;border-bottom:1px solid #dfe5e2;white-space:nowrap}th{position:sticky;top:0;background:#e1ebe7;text-align:right;cursor:pointer}
+td:first-child,th:first-child{text-align:left;font-weight:bold}tr:hover{background:#edf5f2}
+.plus{color:#943b11;background:#ffeddf}.minus{color:#105f88;background:#e4f2fb}
+td.long{white-space:normal;overflow-wrap:anywhere;min-width:190px;text-align:left}footer{margin-top:16px;font-size:14px}
+</style>
+<small>NATIVITY &nbsp; / &nbsp; SVERIGE &nbsp; / &nbsp; 74</small>
+<h1>Var avviker modellen?</h1>
+<p>Fel = modellens värde minus utfallet. <span class="plus"> Orange är för högt </span> och <span class="minus"> blått för lågt </span>. Ett streck betyder att jämförelsen saknas.</p>
+<nav id="tabs"></nav>
+<section><label id="scenario">Scenario <select id="model"></select></label>
+<input id="query" type="search" aria-label="Sök i tabellen" placeholder="Sök bland raderna"><span id="total" aria-live="polite"></span></section>
+<p id="note"></p>
+<article><table><thead id="head"></thead><tbody id="body"></tbody></table></article>
+<footer>Välj en kolumnrubrik för att sortera. Sök på flera ord med mellanslag. Förklaringar och källor finns i <a href="avvikelser.md">rapporten</a>.</footer>
+<script>
+// @spec SPEC-074#REQ-006 @adr ADR-048#DEC-006
+const data=__DATA__;
+const by=id=>document.getElementById(id);
+const pages={
+  annual:["Årsfel","Antal personer i riksmodellen. PEHD använder parandel, sysselsättning, köpkraft och uppskjutande. Årsfel kan ta ut varandra över tid."],
+  overview:["Träffsäkerhet","Åren 2016–2024. Träffar avser årsvisa 95-procentsintervall. p_0 till p_4 gäller barnantal 0 till 4+ i årskullarna 1980–1995. tv mäter pyramidens avstånd till modellens centrum. pp betyder procentenheter."],
+  births:["Barnordning","PEHD. Moderns ålder vid årets slut. Ordning 5 omfattar femte och senare barn. Gruppens storlek och födelsefrekvensens bidrag till felet bygger på två uppskattningar av antalet kvinnor vid årets början."],
+  population:["Befolkning","PEHD. Kön 1 är män och 2 kvinnor. Ålder 0 för födda gäller barnet. För dödsfall visas även hur mycket av felet som hör till gruppens storlek respektive dödsfrekvensen."],
+  individual:["Individer","Tidigare individkörningar per 5 000 startpersoner. free simulerar flytt över gränsen. given använder givna flöden. Standardfelet gäller medelvärdet över 16 körningar."],
+  economy:["Ekonomi","Separata försök med olika underlag. SEK är kronor och kSEK tusen kronor. Fel för pct mäts i procentenheter. Marginalerna avser källans osäkerhet. Proxy betyder att grupper eller definitioner skiljer sig."],
+  inventory:["Parametrar","sweden gäller den nationella modellen. Övriga grupper avser individmodellen. optional visar inställningar för tillval som kan vara avstängda. Antaganden och syntetiska mått saknar direkt validering här."]};
+const labels={year:"År",age:"Ålder",sex:"Kön",order:"Ordning",metric:"Mått",unit:"Enhet",error:"Fel",observed:"Utfall",predicted:"Modell",simulated:"Simulerat",born:"Födda",first:"Första",second:"Andra",third:"Tredje",later:"Fjärde +",deaths:"Döda",population:"Folkmängd",net:"Nettofel",bias:"Medelfel",mae:"Absolut årsfel i snitt",covered:"Träffar av 9",first_miss:"Första miss",worst_year:"Störst fel år",worst_error:"Störst fel",last_error:"Fel 2024",scope:"Underlag",margin:"Felmarginal",inside_margin:"Inom marginal",group:"Grupp",key:"Variabel",role:"Roll",source:"Källa",value:"Värde eller underlag",mode:"Migration",mc_se:"Standardfel",pool:"Antal i riskgrupp",reference:"Jämförelsegrupp",pool_effect:"Antalseffekt",frequency_effect:"Frekvenseffekt"};
+for(const [prefix,suffix] of [["prior","föregående år"],["current","samma år"]]){
+  for(const name of ["pool","reference","pool_effect","frequency_effect"]) labels[prefix+"_"+name]=labels[name]+" · "+suffix;
+}
+const names={born:"Födda",first:"Första barn",second:"Andrabarn",third:"Tredjebarn",later:"Fjärde eller senare",deaths:"Döda",population:"Folkmängd",siblings:"Syskon",immigrants:"Invandrade",emigrants:"Utvandrade",input:"Indata",forecast:"Prognos",assumption:"Antagande",estimated:"Skattat",proxy:"Indirekt mått",optional:"Tillval",setting:"Inställning",outcome:"Utfall",gap:"Lucka",synthetic:"Syntetiskt",unscored_individual:"Ej prövat här",True:"Ja",False:"Nej"};
+let page="annual",sort="",direction=1;
+const fmt=new Intl.NumberFormat("sv-SE",{maximumFractionDigits:3});
+// @spec SPEC-074#REQ-006 @adr ADR-048#DEC-006
+function display(k,v,signed){
+  if(v==null||v==="")return "–";
+  if(["year","age","sex","worst_year","first_miss","group","key","value"].includes(k))return v;
+  if(!Number.isFinite(Number(v)))return names[v]||v;
+  return (signed&&v>0?"+":"")+fmt.format(v);
+}
+// @spec SPEC-074#REQ-006 @adr ADR-048#DEC-006
+function draw(){
+  const [cols,all]=data[page],mi=cols.indexOf("model"),filter=by("query").value.toLowerCase().trim().split(/ +/);
+  by("scenario").hidden=mi<0;
+  by("note").textContent=pages[page][1];
+  const rows=all.filter(r=>(mi<0||r[mi]===by("model").value)&&filter.every(s=>r.some(v=>String(v||"").toLowerCase().includes(s)||String(names[v]||"").toLowerCase().includes(s))));
+  const si=cols.indexOf(sort);
+  if(si>=0)rows.sort((a,b)=>{let x=a[si],y=b[si];if(!x||!y)return Number(!x)-Number(!y);
+    return direction*(isFinite(x)&&isFinite(y)?x-y:String(x).localeCompare(String(y),"sv"));});
+  by("total").textContent=rows.length+" rader";
+  by("head").replaceChildren();by("body").replaceChildren();
+  const header=by("head").insertRow();
+  cols.forEach((k,i)=>{if(i===mi)return;const th=document.createElement("th");
+    th.textContent=(labels[k]||k)+(sort===k?(direction>0?" ↑":" ↓"):"");th.tabIndex=0;
+    th.onclick=()=>{direction=sort===k?-direction:1;sort=k;draw()};
+    th.onkeydown=e=>{if(e.key==="Enter")th.click()};header.append(th);});
+  for(const row of rows){
+    const tr=by("body").insertRow();
+    cols.forEach((k,i)=>{if(i===mi)return;
+      const td=tr.insertCell(),v=row[i],signed=page==="annual"&&k!=="year"||["error","net","bias","worst_error","last_error"].includes(k)||k.endsWith("_effect");
+      td.textContent=display(k,v,signed);
+      if(signed&&Number(v))td.className=v>0?"plus":"minus";
+      if(String(v).length>30)td.className="long";
+    });
+  }
+  document.querySelector("article").scrollTop=0;
+}
+// @spec SPEC-074#REQ-006 @adr ADR-048#DEC-006
+for(const name of new Set(data.annual[1].map(r=>r[0])))by("model").add(new Option(name,name));
+by("model").value="PEHD";
+by("query").oninput=by("model").onchange=draw;
+for(const [key,[title]] of Object.entries(pages)){
+ const tab=document.createElement("button");tab.textContent=title;
+ tab.onclick=()=>{page=key;sort="";by("query").value="";
+   for(const el of by("tabs").children)el.setAttribute("aria-pressed",String(tab===el));draw()};
+ by("tabs").append(tab);
+}
+by("tabs").firstChild.click();
+</script></html>

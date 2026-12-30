@@ -1,5 +1,9 @@
 # Forskningsplan för Nativity
 
+[Var avviker Nativity från Sverige?](avvikelser.md) · [Sökbar jämförelse](avvikelser.html) · [Parameterlista](inventory74.csv)
+
+Nästa prov ska skilja syskonfelet 2022 från ökningen av förstfödda 2023–2024. Upprepa 1→2 och 2→3 med givna förstfödslar och pröva 0→1 för 25–34 år med bättre uppgifter om antalet barnlösa vid årsskiftet. Kontrollera dödsrisker för män 70–79 år och jämför upplåtelseformer inom hushållstyper innan vi ändrar generella parametrar.
+
 [Första barnet och bostadsmarknaden 2016–2024](forsta-barnet.md) I huvudmodellen minskar överskottet av förstfödda från 69 415 till 15 746. Längre säljtider och färre affärer ger olika utslag. Inget av 30 scenarier klarar målen.
 
 Nästa steg är att skilja nya par från dem som redan bor ihop, mäta bådas tid i arbete och jämföra bostadsbyten efter inköpsår, lokala priser och skulder. Följ osålda objekt och senare återhämtning. Kräv förbättring över flera år i en ny kontrollperiod innan vi ändrar huvudmodellen.

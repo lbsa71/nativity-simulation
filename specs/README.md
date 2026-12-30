@@ -74,6 +74,7 @@
 - [SPEC-071 Statistical compatibility of Swedish population paths](SPEC-071.md)
 - [SPEC-072 Swedish sibling, mortality and registration controls](SPEC-072.md)
 - [SPEC-073 First births and joint conditions](SPEC-073.md)
+- [SPEC-074 Swedish discrepancy audit](SPEC-074.md)
 <!-- /specks:index -->
 
 Describe one durable capability in SPEC-NNN.md or in a numbered folder with specks.md. List a paired Spec Kit folder through its specks.md. Link to an unpaired spec.md for authoring. Use a Status line with ready, active, blocked, implemented (existing behavior, no dispatch or approval) or done in Specks records. Link each requirement to a decision. Domain guides list their immediate children.

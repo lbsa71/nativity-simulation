@@ -1,6 +1,14 @@
 {
   "version": 1,
   "rules": [
+    {"path":"nativity/audit_view.html","role":"source"},
+    {"path":"docs/avvikelser.html","role":"source"},
+    {"path":"docs/inventory74.csv","role":"config","trace":true},
+    {"path":"docs/overview74.csv","role":"config","trace":true},
+    {"path":"docs/births74.csv","role":"config","trace":true},
+    {"path":"docs/population74.csv","role":"config","trace":true},
+    {"path":"docs/economy74.csv","role":"config","trace":true},
+    {"path":"docs/individual74.csv","role":"config","trace":true},
     {"path":"docs/conditions73.csv","role":"config","trace":true},
     {"path":"docs/mortgage73.csv","role":"config","trace":true},
     {"path":"docs/sales73.csv","role":"config","trace":true},

@@ -1,0 +1,222 @@
+metric,group,year,unit,predicted,observed,error,scope,margin,inside_margin
+education,1/compulsory,2024,pct,11.696071256629592,11.372113893353406,0.32395736327618607,BAS,,
+employment_persistence,1/compulsory,2024,pct,66.183030710603,65.04914464706255,1.1338860635404586,BAS,,
+employment_exit_06,1/compulsory,2024,pct,65.36144327677636,65.04914464706255,0.3122986297138084,BAS,,
+employment_exit_12,1/compulsory,2024,pct,65.53865613385202,65.04914464706255,0.48951148678946765,BAS,,
+education,1/upper_secondary,2024,pct,46.90072792378021,46.71874135448974,0.18198656929047274,BAS,,
+employment_persistence,1/upper_secondary,2024,pct,84.05406293040258,83.31049900311504,0.7435639272875392,BAS,,
+employment_exit_06,1/upper_secondary,2024,pct,83.70509766951064,83.31049900311504,0.39459866639559493,BAS,,
+employment_exit_12,1/upper_secondary,2024,pct,83.91561494412238,83.31049900311504,0.605115941007341,BAS,,
+education,1/tertiary,2024,pct,37.091962359415604,37.58895155764061,-0.496989198225009,BAS,,
+employment_persistence,1/tertiary,2024,pct,86.85901853717154,86.55629214060558,0.30272639656595857,BAS,,
+employment_exit_06,1/tertiary,2024,pct,86.80811553247926,86.55629214060558,0.2518233918736854,BAS,,
+employment_exit_12,1/tertiary,2024,pct,86.85088528755334,86.55629214060558,0.2945931469477614,BAS,,
+education,1/unknown,2024,pct,4.311238460174596,4.3201931945162455,-0.00895473434164984,BAS,,
+employment_persistence,1/unknown,2024,pct,52.57396539666129,51.42740218107963,1.146563215581665,BAS,,
+employment_exit_06,1/unknown,2024,pct,50.00020504833276,51.42740218107963,-1.427197132746869,BAS,,
+employment_exit_12,1/unknown,2024,pct,50.37297937341205,51.42740218107963,-1.054422807667578,BAS,,
+education,2/compulsory,2024,pct,8.50336805995693,8.194760343204184,0.30860771675274634,BAS,,
+employment_persistence,2/compulsory,2024,pct,54.66338093602925,53.85924304035033,0.8041378956789202,BAS,,
+employment_exit_06,2/compulsory,2024,pct,54.79953215768182,53.85924304035033,0.9402891173314885,BAS,,
+employment_exit_12,2/compulsory,2024,pct,54.778765062050475,53.85924304035033,0.9195220217001463,BAS,,
+education,2/upper_secondary,2024,pct,38.312579460897425,37.72737448115231,0.5852049797451144,BAS,,
+employment_persistence,2/upper_secondary,2024,pct,80.26411115335232,79.46617676100612,0.7979343923461926,BAS,,
+employment_exit_06,2/upper_secondary,2024,pct,80.16900174220594,79.46617676100612,0.7028249811998108,BAS,,
+employment_exit_12,2/upper_secondary,2024,pct,80.21054666683726,79.46617676100612,0.7443699058311353,BAS,,
+education,2/tertiary,2024,pct,49.87026897417162,50.55860394298614,-0.688334968814516,BAS,,
+employment_persistence,2/tertiary,2024,pct,87.23644466793182,86.8958887922981,0.3405558756337257,BAS,,
+employment_exit_06,2/tertiary,2024,pct,87.23386556597309,86.8958887922981,0.33797677367499546,BAS,,
+employment_exit_12,2/tertiary,2024,pct,87.23615350641161,86.8958887922981,0.3402647141135162,BAS,,
+education,2/unknown,2024,pct,3.3137835049740243,3.519261232657372,-0.2054777276833475,BAS,,
+employment_persistence,2/unknown,2024,pct,34.622920230135286,35.39505885094977,-0.7721386208144878,BAS,,
+employment_exit_06,2/unknown,2024,pct,33.59391482391746,35.39505885094977,-1.801144027032315,BAS,,
+employment_exit_12,2/unknown,2024,pct,33.697894885942,35.39505885094977,-1.6971639650077748,BAS,,
+wage,1/25-34,2024,SEK/month,37200,38800,-1600,SCB full time equivalent,,
+wage,1/35-44,2024,SEK/month,43500,45200,-1700,SCB full time equivalent,,
+wage,2/25-34,2024,SEK/month,34800,36000,-1200,SCB full time equivalent,,
+wage,2/35-44,2024,SEK/month,39100,40800,-1700,SCB full time equivalent,,
+income,SBUB64,2024,kSEK/unit,471.5238410596026,477.9,-6.376158940397374,"proxy, given prices",17.4,True
+room,SBUB64,2024,kSEK/unit,320.67708333333337,357.1,-36.42291666666665,"proxy, given prices",15.8,False
+income,SBMB1,2024,kSEK/unit,377.04285714285714,360.3,16.742857142857133,"proxy, given prices",19.7,True
+room,SBMB1,2024,kSEK/unit,235.12596899224806,240.0,-4.874031007751938,"proxy, given prices",18.3,True
+income,SBMB2,2024,kSEK/unit,334.9326530612244,339.6,-4.667346938775609,"proxy, given prices",14.5,True
+room,SBMB2,2024,kSEK/unit,198.19932383040936,235.2,-37.00067616959063,"proxy, given prices",14.3,False
+income,SBMB3+,2024,kSEK/unit,284.4498257839721,275.8,8.649825783972062,"proxy, given prices",21.1,True
+room,SBMB3+,2024,kSEK/unit,159.79486111111112,182.4,-22.605138888888888,"proxy, given prices",14.8,False
+housing,SBUB64/123,2024,SEK/household,95048.0,113500.0,-18452.0,"proxy, given prices",6800.0,False
+housing,SBMB1/123,2024,SEK/household,114179.0,139200.0,-25021.0,"proxy, given prices",11100.0,False
+housing,SBMB2/123,2024,SEK/household,114179.0,155400.0,-41221.0,"proxy, given prices",7900.0,False
+housing,SBMB3+/123,2024,SEK/household,151410,150000.0,1410.0,"proxy, given prices",13400.0,True
+housing,SBUB64/1,2024,SEK/household,95048.0,107100.0,-12052.0,"proxy, given prices",7100.0,False
+housing,SBMB1/1,2024,SEK/household,114179,110400.0,3779.0,"proxy, given prices",14700.0,True
+housing,SBMB2/1,2024,SEK/household,114179.0,116400.0,-2221.0,"proxy, given prices",13000.0,True
+housing,SBMB3+/1,2024,SEK/household,151410.0,116300.0,35110.0,"proxy, given prices",11500.0,False
+housing,SBUB64/2,2024,SEK/household,,125800.0,,"proxy, given prices",13100.0,
+housing,SBMB1/2,2024,SEK/household,,146700.0,,"proxy, given prices",23600.0,
+housing,SBMB2/2,2024,SEK/household,,154100.0,,"proxy, given prices",14700.0,
+housing,SBMB3+/2,2024,SEK/household,,,,"proxy, given prices",,
+housing,SBUB64/3,2024,SEK/household,373702.0,119000.0,254702.0,"proxy, given prices",12300.0,False
+housing,SBMB1/3,2024,SEK/household,407484,160400.0,247084.0,"proxy, given prices",19900.0,False
+housing,SBMB2/3,2024,SEK/household,404059.5,168600.0,235459.5,"proxy, given prices",10400.0,False
+housing,SBMB3+/3,2024,SEK/household,413355,173300.0,240055.0,"proxy, given prices",18900.0,False
+components,00/2/50-70/110,2024,SEK/year,52664.92647058824,51305.0,1359.9264705882379,SCB,1681.0,True
+components,00/2/50-70/140,2024,SEK/year,14237.10407239819,8211.0,6026.10407239819,SCB pooled,3831.0,False
+components,00/2/70-90/110,2024,SEK/year,64872.74886877828,62171.0,2701.7488687782825,SCB,1761.0,False
+components,00/2/70-90/140,2024,SEK/year,11429.23076923077,9644.0,1785.2307692307695,SCB,4760.0,True
+components,00/2/90-110/110,2024,SEK/year,75747.0786199095,79428.0,-3680.921380090498,SCB,3076.0,False
+components,00/2/90-110/140,2024,SEK/year,14237.10407239819,,,SCB pooled,,
+components,00/2/totalt/110,2024,SEK/year,60622.62726244344,59728.0,894.6272624434423,SCB,1508.0,True
+components,00/2/totalt/140,2024,SEK/year,14237.10407239819,9865.0,4372.10407239819,SCB,2696.0,False
+components,00/3/-100/020,2024,SEK/year,6746.558257918552,7615.0,-868.441742081448,SCB,434.0,False
+components,00/3/-100/040,2024,SEK/year,23278.653846153848,26337.0,-3058.3461538461524,SCB,2173.0,False
+components,00/3/-100/050,2024,SEK/year,9686.668552036199,10624.0,-937.3314479638011,SCB,784.0,False
+components,00/3/-100/060,2024,SEK/year,30439.22511312217,17758.0,12681.225113122171,SCB pooled,5304.0,False
+components,00/3/-100/070,2024,SEK/year,3765.664592760181,3378.0,387.6645927601812,SCB,208.0,False
+components,00/3/101-120/020,2024,SEK/year,7861.303733031674,7912.0,-50.6962669683262,SCB,444.0,True
+components,00/3/101-120/040,2024,SEK/year,27102.403846153848,28638.0,-1535.5961538461524,SCB,1974.0,True
+components,00/3/101-120/050,2024,SEK/year,10717.37556561086,11554.0,-836.6244343891394,SCB,934.0,True
+components,00/3/101-120/060,2024,SEK/year,41395.12160633484,26691.0,14704.12160633484,SCB,6311.0,False
+components,00/3/101-120/070,2024,SEK/year,3920.1470588235293,3861.0,59.14705882352928,SCB,245.0,True
+components,00/3/121-140/020,2024,SEK/year,8175.212104072398,7791.0,384.2121040723978,SCB,435.0,True
+components,00/3/121-140/040,2024,SEK/year,25285.69004524887,30135.0,-4849.30995475113,SCB,2267.0,False
+components,00/3/121-140/050,2024,SEK/year,11084.425904977375,12433.0,-1348.5740950226245,SCB,727.0,False
+components,00/3/121-140/060,2024,SEK/year,27284.075226244346,21168.0,6116.075226244346,SCB,5740.0,False
+components,00/3/121-140/070,2024,SEK/year,4274.838800904978,3727.0,547.8388009049777,SCB,183.0,False
+components,00/3/141-160/020,2024,SEK/year,8073.871606334842,8366.0,-292.128393665158,SCB,406.0,True
+components,00/3/141-160/040,2024,SEK/year,28856.088800904978,32026.0,-3169.9111990950223,SCB,2350.0,False
+components,00/3/141-160/050,2024,SEK/year,11582.477375565612,11695.0,-112.52262443438849,SCB,839.0,True
+components,00/3/141-160/060,2024,SEK/year,27717.861990950227,34900.0,-7182.138009049773,SCB,8282.0,True
+components,00/3/141-160/070,2024,SEK/year,4911.306561085973,4123.0,788.306561085973,SCB,219.0,False
+components,00/3/totalt/020,2024,SEK/year,7755.01979638009,7933.0,-177.98020361990984,SCB,185.0,True
+components,00/3/totalt/040,2024,SEK/year,26690.862556561086,30652.0,-3961.1374434389145,SCB,970.0,False
+components,00/3/totalt/050,2024,SEK/year,11010.274321266968,11609.0,-598.7256787330316,SCB,360.0,False
+components,00/3/totalt/060,2024,SEK/year,30439.22511312217,25544.0,4895.225113122171,SCB,2859.0,False
+components,00/3/totalt/070,2024,SEK/year,4436.736425339366,4029.0,407.7364253393662,SCB,99.0,False
+regional,00/1/total/cost,2024,SEK/year,92936.65158371041,91200.0,1736.6515837104089,SCB,2200.0,True
+regional,00/2/total/cost,2024,SEK/year,89105.48642533936,93500.0,-4394.513574660639,SCB,4900.0,True
+regional,00/3/total/cost,2024,SEK/year,97385.74660633484,114900.0,-17514.25339366516,SCB,5500.0,False
+regional,0010/1/total/cost,2024,SEK/year,100846.15384615384,96000.0,4846.153846153844,SCB,4800.0,False
+regional,0010/2/total/cost,2024,SEK/year,98992.36425339367,116200.0,-17207.635746606335,SCB,10200.0,False
+regional,0010/3/total/cost,2024,SEK/year,126799.20814479639,147100.0,-20300.791855203614,SCB,16000.0,False
+regional,0020/1/total/cost,2024,SEK/year,100351.80995475114,96000.0,4351.809954751137,SCB,6200.0,True
+regional,0020/2/total/cost,2024,SEK/year,108014.14027149322,91300.0,16714.14027149322,SCB,14000.0,False
+regional,0020/3/total/cost,2024,SEK/year,131371.8891402715,132700.0,-1328.1108597285056,SCB,18800.0,True
+regional,0042/1/total/cost,2024,SEK/year,96767.81674208144,92200.0,4567.8167420814425,SCB,4000.0,False
+regional,0042/2/total/cost,2024,SEK/year,86757.35294117648,88700.0,-1942.6470588235243,SCB,6900.0,True
+regional,0042/3/total/cost,2024,SEK/year,98868.77828054299,122300.0,-23431.22171945701,SCB,8900.0,False
+rent,0180/1/2/cost,2024,SEK/year,95047.5,90654.0,4393.5,SCB,2792.0,False
+rent,0180/1/3/cost,2024,SEK/year,114178.60859728507,110604.0,3574.6085972850706,SCB,5162.0,True
+rent,0180/1/4/cost,2024,SEK/year,161279.69457013573,147626.0,13653.694570135733,SCB,9611.0,False
+rent,1280/1/2/cost,2024,SEK/year,96300.66176470589,92535.0,3765.6617647058883,SCB,3692.0,False
+rent,1280/1/3/cost,2024,SEK/year,117389.3721719457,118767.0,-1377.6278280543047,SCB,6713.0,True
+rent,1280/1/4/cost,2024,SEK/year,151410.11877828054,143974.0,7436.1187782805355,SCB,10430.0,True
+rent,1480/1/2/cost,2024,SEK/year,83361.21040723982,81354.0,2007.2104072398215,SCB,3003.0,True
+rent,1480/1/3/cost,2024,SEK/year,98651.2669683258,95568.0,3083.266968325799,SCB,3711.0,True
+rent,1480/1/4/cost,2024,SEK/year,131663.5520361991,121119.0,10544.552036199108,SCB,10475.0,False
+rooms,00/1/2RK/cost,2024,SEK/year,85274.32126696833,85300.0,-25.67873303167289,SCB,3400.0,True
+rooms,00/1/3RK/cost,2024,SEK/year,106160.35067873303,97200.0,8960.350678733026,SCB,3000.0,False
+rooms,00/1/4RK/cost,2024,SEK/year,127911.48190045249,118900.0,9011.48190045249,SCB,6500.0,False
+rooms,00/1/5+RK/cost,2024,SEK/year,115552.88461538461,132000.0,-16447.11538461539,SCB,15700.0,False
+rooms,00/1/TOTALT/cost,2024,SEK/year,92936.65158371041,91200.0,1736.6515837104089,SCB,2200.0,True
+rooms,00/2/2RK/cost,2024,SEK/year,77117.64705882352,77000.0,117.64705882352428,SCB,6300.0,True
+rooms,00/2/3RK/cost,2024,SEK/year,91824.3778280543,96700.0,-4875.622171945695,SCB,7400.0,True
+rooms,00/2/4RK/cost,2024,SEK/year,112463.23529411765,117800.0,-5336.7647058823495,SCB,10800.0,True
+rooms,00/2/5+RK/cost,2024,SEK/year,120001.97963800906,149800.0,-29798.020361990944,SCB,28500.0,False
+rooms,00/2/TOTALT/cost,2024,SEK/year,89105.48642533936,93500.0,-4394.513574660639,SCB,4900.0,True
+rooms,00/3/2RK/cost,2024,SEK/year,,,,SCB,,
+rooms,00/3/3RK/cost,2024,SEK/year,75387.44343891402,83800.0,-8412.556561085978,SCB,13800.0,True
+rooms,00/3/4RK/cost,2024,SEK/year,84285.6334841629,101300.0,-17014.3665158371,SCB,9300.0,False
+rooms,00/3/5+RK/cost,2024,SEK/year,107025.45248868778,127300.0,-20274.547511312223,SCB,6000.0,False
+rooms,00/3/TOTALT/cost,2024,SEK/year,97385.74660633484,114900.0,-17514.25339366516,SCB,5500.0,False
+joint_cost,0010/1/2RK,2024,SEK/year,92531.71031096563,,,no joint observation,,
+joint_cost,0020/1/2RK,2024,SEK/year,92078.1234957158,,,no joint observation,,
+joint_cost,0042/1/2RK,2024,SEK/year,88789.61908515453,,,no joint observation,,
+joint_cost,0010/1/3RK,2024,SEK/year,115195.27414075287,,,no joint observation,,
+joint_cost,0020/1/3RK,2024,SEK/year,114630.59142437663,,,no joint observation,,
+joint_cost,0042/1/3RK,2024,SEK/year,110536.64173064889,,,no joint observation,,
+joint_cost,0010/1/4RK,2024,SEK/year,138797.56546644843,,,no joint observation,,
+joint_cost,0020/1/4RK,2024,SEK/year,138117.1852435737,,,no joint observation,,
+joint_cost,0042/1/4RK,2024,SEK/year,133184.42862773177,,,no joint observation,,
+joint_cost,0010/1/5+RK,2024,SEK/year,125387.17266775777,,,no joint observation,,
+joint_cost,0020/1/5+RK,2024,SEK/year,124772.52966448445,,,no joint observation,,
+joint_cost,0042/1/5+RK,2024,SEK/year,120316.36789075287,,,no joint observation,,
+joint_cost,0010/2/2RK,2024,SEK/year,85674.39014440728,,,no joint observation,,
+joint_cost,0020/2/2RK,2024,SEK/year,93482.41821000245,,,no joint observation,,
+joint_cost,0042/2/2RK,2024,SEK/year,75085.42057599738,,,no joint observation,,
+joint_cost,0010/2/3RK,2024,SEK/year,102012.93570079264,,,no joint observation,,
+joint_cost,0020/2/3RK,2024,SEK/year,111309.99475966637,,,no joint observation,,
+joint_cost,0042/2/3RK,2024,SEK/year,89404.59533327894,,,no joint observation,,
+joint_cost,0010/2/4RK,2024,SEK/year,124941.81896059394,,,no joint observation,,
+joint_cost,0020/2/4RK,2024,SEK/year,136328.52655625358,,,no joint observation,,
+joint_cost,0042/2/4RK,2024,SEK/year,109499.57167332953,,,no joint observation,,
+joint_cost,0010/2/5+RK,2024,SEK/year,133317.0397920184,,,no joint observation,,
+joint_cost,0020/2/5+RK,2024,SEK/year,145467.0321825519,,,no joint observation,,
+joint_cost,0042/2/5+RK,2024,SEK/year,116839.65285143183,,,no joint observation,,
+joint_cost,0010/3/2RK,2024,SEK/year,,,,no joint observation,,
+joint_cost,0020/3/2RK,2024,SEK/year,,,,no joint observation,,
+joint_cost,0042/3/2RK,2024,SEK/year,,,,no joint observation,,
+joint_cost,0010/3/3RK,2024,SEK/year,98156.74742173323,,,no joint observation,,
+joint_cost,0020/3/3RK,2024,SEK/year,101696.51316696143,,,no joint observation,,
+joint_cost,0042/3/3RK,2024,SEK/year,76535.47557250156,,,no joint observation,,
+joint_cost,0010/3/4RK,2024,SEK/year,109742.4618715116,,,no joint observation,,
+joint_cost,0020/3/4RK,2024,SEK/year,113700.03603257,,,no joint observation,,
+joint_cost,0042/3/4RK,2024,SEK/year,85569.17104991157,,,no joint observation,,
+joint_cost,0010/3/5+RK,2024,SEK/year,139350.39879872292,,,no joint observation,,
+joint_cost,0020/3/5+RK,2024,SEK/year,144375.7055780141,,,no joint observation,,
+joint_cost,0042/3/5+RK,2024,SEK/year,108655.28171440384,,,no joint observation,,
+model_price,Stockholm,2020,SEK,5818352,7549000,-1730648,city small houses,,
+level_forecast,Stockholm,2020,SEK,7237000,7549000,-312000,city small houses,,
+growth_forecast,Stockholm,2020,SEK,7402551.3126313165,7549000,-146448.68736868352,city small houses,,
+model_price,Stockholm,2021,SEK,6217800,8598000,-2380200,city small houses,,
+level_forecast,Stockholm,2021,SEK,7237000,8598000,-1361000,city small houses,,
+growth_forecast,Stockholm,2021,SEK,7571889.724490759,8598000,-1026110.275509241,city small houses,,
+model_price,Stockholm,2022,SEK,6495537,8688000,-2192463,city small houses,,
+level_forecast,Stockholm,2022,SEK,7237000,8688000,-1451000,city small houses,,
+growth_forecast,Stockholm,2022,SEK,7745101.868057018,8688000,-942898.1319429819,city small houses,,
+model_price,Stockholm,2023,SEK,7106954,8285000,-1178046,city small houses,,
+level_forecast,Stockholm,2023,SEK,7237000,8285000,-1048000,city small houses,,
+growth_forecast,Stockholm,2023,SEK,7922276.357585843,8285000,-362723.6424141573,city small houses,,
+model_price,Stockholm,2024,SEK,7660401,8597000,-936599,city small houses,,
+level_forecast,Stockholm,2024,SEK,7237000,8597000,-1360000,city small houses,,
+growth_forecast,Stockholm,2024,SEK,8103503.83444454,8597000,-493496.1655554604,city small houses,,
+model_price,Stockholm,2025,SEK,8154003,8850000,-695997,city small houses,,
+level_forecast,Stockholm,2025,SEK,7237000,8850000,-1613000,city small houses,,
+growth_forecast,Stockholm,2025,SEK,8288877.013483534,8850000,-561122.9865164664,city small houses,,
+model_price,Göteborg,2020,SEK,5592346,6230000,-637654,city small houses,,
+level_forecast,Göteborg,2020,SEK,5944000,6230000,-286000,city small houses,,
+growth_forecast,Göteborg,2020,SEK,6253107.97822647,6230000,23107.97822646983,city small houses,,
+model_price,Göteborg,2021,SEK,6094706,7086000,-991294,city small houses,,
+level_forecast,Göteborg,2021,SEK,5944000,7086000,-1142000,city small houses,,
+growth_forecast,Göteborg,2021,SEK,6578290.61025564,7086000,-507709.38974436,city small houses,,
+model_price,Göteborg,2022,SEK,6448237,7491000,-1042763,city small houses,,
+level_forecast,Göteborg,2022,SEK,5944000,7491000,-1547000,city small houses,,
+growth_forecast,Göteborg,2022,SEK,6920383.83211336,7491000,-570616.16788664,city small houses,,
+model_price,Göteborg,2023,SEK,6952990,6631000,321990,city small houses,,
+level_forecast,Göteborg,2023,SEK,5944000,6631000,-687000,city small houses,,
+growth_forecast,Göteborg,2023,SEK,7280267.051308466,6631000,649267.0513084661,city small houses,,
+model_price,Göteborg,2024,SEK,7512147,6741000,771147,city small houses,,
+level_forecast,Göteborg,2024,SEK,5944000,6741000,-797000,city small houses,,
+growth_forecast,Göteborg,2024,SEK,7658865.407496006,6741000,917865.4074960062,city small houses,,
+model_price,Göteborg,2025,SEK,8023622,7154000,869622,city small houses,,
+level_forecast,Göteborg,2025,SEK,5944000,7154000,-1210000,city small houses,,
+growth_forecast,Göteborg,2025,SEK,8057152.150702558,7154000,903152.1507025585,city small houses,,
+model_price,Malmö,2020,SEK,5402370,5195000,207370,city small houses,,
+level_forecast,Malmö,2020,SEK,4950000,5195000,-245000,city small houses,,
+growth_forecast,Malmö,2020,SEK,5221179.782127779,5195000,26179.782127778977,city small houses,,
+model_price,Malmö,2021,SEK,5907924,6035000,-127076,city small houses,,
+level_forecast,Malmö,2021,SEK,4950000,6035000,-1085000,city small houses,,
+growth_forecast,Malmö,2021,SEK,5507215.821676743,6035000,-527784.1783232568,city small houses,,
+model_price,Malmö,2022,SEK,6323326,6514000,-190674,city small houses,,
+level_forecast,Malmö,2022,SEK,4950000,6514000,-1564000,city small houses,,
+growth_forecast,Malmö,2022,SEK,5808922.000798551,6514000,-705077.9992014486,city small houses,,
+model_price,Malmö,2023,SEK,6829675,5818000,1011675,city small houses,,
+level_forecast,Malmö,2023,SEK,4950000,5818000,-868000,city small houses,,
+growth_forecast,Malmö,2023,SEK,6127156.7891973015,5818000,309156.7891973015,city small houses,,
+model_price,Malmö,2024,SEK,7287660,6059000,1228660,city small houses,,
+level_forecast,Malmö,2024,SEK,4950000,6059000,-1109000,city small houses,,
+growth_forecast,Malmö,2024,SEK,6462825.686804828,6059000,403825.68680482823,city small houses,,
+model_price,Malmö,2025,SEK,7861783,6284000,1577783,city small houses,,
+level_forecast,Malmö,2025,SEK,4950000,6284000,-1334000,city small houses,,
+growth_forecast,Malmö,2025,SEK,6816883.80027504,6284000,532883.8002750399,city small houses,,
+median_mortgage_sek,three cities / SE,2024,SEK,5647113.0,1865000,3782113.0,"FI proxy, given prices, n=12",,
+mean_ltv_pct,three cities / SE,2024,pct,79.02385759848809,69.0,10.023857598488092,"FI proxy, given prices, n=12",,

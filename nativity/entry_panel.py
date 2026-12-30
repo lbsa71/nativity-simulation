@@ -86,7 +86,8 @@ def simulate(inputs: Inputs) -> tuple[list[Sample], AgeRows]:
     return samples, {k: (n / 1000, p / 1000) for k, (n, p) in summary.items()}
 
 
-def compare(job: tuple[str, Path]) -> tuple[dict[str, list[Row]], Totals]:
+def prepare(job: tuple[str, Path]) -> tuple[Inputs, list[Row]]:
+    # @spec SPEC-074#REQ-003 @adr ADR-048#DEC-003
     # @spec SPEC-073#REQ-002 @adr ADR-047#DEC-002
     scenario, path = job
     # @spec SPEC-073#REQ-007 @adr ADR-047#DEC-007
@@ -135,6 +136,16 @@ def compare(job: tuple[str, Path]) -> tuple[dict[str, list[Row]], Totals]:
             entry[year][age] = rate
             row.update(model=scenario, rate=rate, multiplier=multiplier)
     inputs = Inputs(start, shares(exposure[2015], 2015), migration, model, death, [], entry=entry)
+    return inputs, factors
+
+
+def compare(job: tuple[str, Path]) -> tuple[dict[str, list[Row]], Totals]:
+    # @spec SPEC-074#REQ-003 @adr ADR-048#DEC-003
+    scenario, path = job
+    inputs, factors = prepare(job)
+    start = inputs.initial
+    data = frames(load(DOCS / "swedish69.csv"))
+    counts, exposure = hfd(path)
     samples, age = simulate(inputs)
     # @spec SPEC-073#REQ-004 @adr ADR-047#DEC-004
     runs = samples[200:1200]
@@ -173,7 +184,7 @@ def compare(job: tuple[str, Path]) -> tuple[dict[str, list[Row]], Totals]:
         ("ledger", balance),
         ("ages", ages),
     ):
-        if name == "base" and key != "ages":
+        if scenario == "base" and key != "ages":
             with (DOCS / f"{key}72.csv").open(encoding="utf-8") as file:
                 verify(
                     [r for r in csv.DictReader(file) if r["model"] == "conditional"],

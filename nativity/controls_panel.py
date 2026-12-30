@@ -14,7 +14,7 @@ from .chance_accuracy import precision
 from .chance_panel import Migration, Record, flows, hfd, pack, shares, simulate, update
 from .chance_path import Pair, State, blocks, step, training
 from .chance_score import YEARS, Sample, assess, mean_path
-from .cohort_path import Vector, frames, learn
+from .cohort_path import Frame, Vector, frames, learn
 from .historical_bridge import DOCS, load
 from .mortality_trend import fit, project
 from .register_ledger import ledger, reconcile
@@ -65,7 +65,11 @@ def composition(families: Families, year: int) -> Vector:
 
 
 def trial(
-    inputs: Inputs, index: int, observe: Callable[[int, Cells, Families], None] | None = None
+    inputs: Inputs,
+    index: int,
+    observe: Callable[[int, Cells, Families], None] | None = None,
+    # @spec SPEC-074#REQ-003 @adr ADR-048#DEC-003
+    record: Callable[[int, Frame], None] | None = None,
 ) -> Sample:
     # @spec SPEC-072#REQ-004 @adr ADR-046#DEC-004
     initial = inputs.initial
@@ -133,6 +137,9 @@ def trial(
             current = flows(state.cells, state.before, y)
             parity = update(parity, past, current)
             past = current
+        # @spec SPEC-074#REQ-003 @adr ADR-048#DEC-003
+        if record is not None:
+            record(y, state.frame)
         results.append((state.frame, state.cells, parity))
     result = pack(results)
     # @spec SPEC-072#REQ-005 @adr ADR-046#DEC-005

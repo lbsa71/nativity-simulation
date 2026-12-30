@@ -1,0 +1,337 @@
+group,key,value,role,source
+sweden,opening_age_sex,swedish69.csv,input,ADR-047
+sweden,gross_migration,swedish69.csv,input,ADR-047
+sweden,opening_parity,SWEexposRRpac 2015 + synthetic spacing,input,ADR-047
+sweden,couple_proxy,conditions73.csv paired / eligible,input,ADR-047
+sweden,all_couples,conditions73.csv all_pairs / known,input,ADR-047
+sweden,employment,conditions73.csv employment_f and employment_m,input,ADR-047
+sweden,income,conditions73.csv income,input,ADR-047
+sweden,price_index,conditions73.csv price,input,ADR-047
+sweden,new_loans,mortgage73.csv,input,ADR-047
+sweden,outstanding,mortgage73.csv,input,ADR-047
+sweden,sales_volume,sales73.csv sales / normal,input,ADR-047
+sweden,sale_days,sales73.csv days and previous,input,ADR-047
+sweden,tenure,sales73.csv share,input,ADR-047
+sweden,price_by_vintage,sales73.csv recent and older,input,ADR-047
+sweden,entry_schedule,factors73.csv base,estimated,ADR-047
+sweden,sibling_schedule,sibling_risk.calibrate 2011-15,estimated,ADR-047
+sweden,tempo,SWEmabRRbo 2005-15,estimated,ADR-047
+sweden,death_baseline,mortality_trend.fit 2011-15,estimated,ADR-047
+sweden,mortality_trend,mortality_trend.fit 2001-05 vs 2011-15,estimated,ADR-047
+sweden,birth_sex,chance_path.step previous simulated share after 2015,estimated,ADR-047
+sweden,partner_exponent,1,assumption,ADR-047
+sweden,employment_exponent,1,assumption,ADR-047
+sweden,housing_exponent,0.5,assumption,ADR-047
+sweden,lag_years,1,assumption,ADR-047
+sweden,interval_weight,3,assumption,ADR-047
+sweden,second_preferred_years,2-4,assumption,ADR-047
+sweden,later_preferred_years,3-6,assumption,ADR-047
+sweden,death_pulse_2020,1.1,assumption,ADR-047
+sweden,mortgage_years,30,assumption,ADR-047
+sweden,sale_dependency,0.25 or 1,assumption,ADR-047
+sweden,sale_vintages,equal shares within 1-3 or 5-7 years,assumption,ADR-047
+sweden,sale_delay,change in median / 365,assumption,ADR-047
+sweden,births_by_order_age,births74.csv,outcome,ADR-047
+sweden,mortality_population_sex,population74.csv,outcome,ADR-047
+sweden,births_by_sex,population74.csv,outcome,ADR-047
+sweden,parity_composition,overview74.csv p_0 through p_4,proxy,ADR-047
+sweden,opening_pools,births74.csv prior and current,proxy,ADR-047
+sweden,union_entry,new unions among singles and relationship duration,gap,ADR-047
+sweden,stable_work,both partners and spell lengths,gap,ADR-047
+sweden,listings_sold,unique listings and withdrawn properties,gap,ADR-047
+sweden,loss_aversion,"matched purchase, equity, exit and subsequent birth",gap,ADR-047
+sweden,saving,longitudinal wealth by parity,gap,ADR-047
+sweden,permanent_childlessness,follow cohorts to completion,gap,ADR-047
+config,population,500,setting,flow_people.Config
+config,start,2024,setting,flow_people.Config
+config,years,5,setting,flow_people.Config
+config,ticks,12,setting,flow_people.Config
+config,seed,71,setting,flow_people.Config
+config,cohorts,"{""1992"": 1, ""1996"": 2, ""2000"": 1}",setting,flow_people.Config
+config,weights,{},setting,flow_people.Config
+config,fixed,{},setting,flow_people.Config
+config,motives,"{""D1"": 1.0, ""D10"": 1.0, ""D2"": 1.0, ""D3"": 1.0, ""D4"": 1.0, ""D5"": 1.0, ""D6"": 1.0, ""D7"": 1.0, ""D8"": 1.0, ""D9"": 1.0}",setting,flow_people.Config
+config,rates,"{""attempt"": 0.78, ""conceive"": 0.75, ""default"": 0.045, ""die"": 0.001, ""emergency_cs"": 0.1, ""emigrate"": 0.004, ""epidural"": 0.65, ""find_job"": 0.72, ""graduate"": 0.35, ""home"": 0.012, ""immigrate"": 0.006, ""lose_job"": 0.06, ""loss"": 0.14, ""meet"": 0.65, ""move"": 0.035, ""owner"": 0.52, ""planned_cs"": 0.1, ""split"": 0.06, ""termination"": 0.07, ""transfer"": 0.2, ""twins"": 0.015}",setting,flow_people.Config
+config,digital,0.65,setting,flow_people.Config
+config,digital_end,null,setting,flow_people.Config
+config,split_first,true,setting,flow_people.Config
+config,agreement,"""both""",setting,flow_people.Config
+config,norm_first,0.0,setting,flow_people.Config
+config,norm_next,0.0,setting,flow_people.Config
+config,family,null,setting,flow_people.Config
+config,clock,"""step""",setting,flow_people.Config
+config,opening,null,setting,flow_people.Config
+config,stopping,null,setting,flow_people.Config
+config,opening_shift,0,setting,flow_people.Config
+config,attempt_scale,1.0,setting,flow_people.Config
+config,shocks,[],setting,flow_people.Config
+config,migration,"""free""",setting,flow_people.Config
+config,ancestry,false,setting,flow_people.Config
+config,warmup,"""none""",setting,flow_people.Config
+config,warmup_limit,140,setting,flow_people.Config
+config,opening_variant,"""base""",setting,flow_people.Config
+config,age_model,null,setting,flow_people.Config
+config,parity_hazards,null,setting,flow_people.Config
+config,sibling_wait_months,null,setting,flow_people.Config
+config,fecundability,null,setting,flow_people.Config
+config,waiting_response,null,setting,flow_people.Config
+rates,meet,0.65,assumption,flow_people
+rates,split,0.06,assumption,flow_people
+rates,attempt,0.78,assumption,flow_people
+rates,conceive,0.75,assumption,flow_people
+rates,default,0.045,assumption,flow_people
+rates,die,0.001,assumption,flow_people
+rates,immigrate,0.006,assumption,flow_people
+rates,emigrate,0.004,assumption,flow_people
+rates,move,0.035,assumption,flow_people
+rates,find_job,0.72,assumption,flow_people
+rates,lose_job,0.06,assumption,flow_people
+rates,graduate,0.35,assumption,flow_people
+rates,loss,0.14,assumption,flow_people
+rates,termination,0.07,assumption,flow_people
+rates,twins,0.015,assumption,flow_people
+rates,planned_cs,0.1,assumption,flow_people
+rates,emergency_cs,0.1,assumption,flow_people
+rates,home,0.012,assumption,flow_people
+rates,transfer,0.2,assumption,flow_people
+rates,epidural,0.65,assumption,flow_people
+rates,owner,0.52,assumption,flow_people
+motives,D1,1.0,assumption,care and physical fear
+motives,D2,1.0,assumption,meaning
+motives,D3,1.0,assumption,identity
+motives,D4,1.0,assumption,relationship
+motives,D5,1.0,assumption,social belonging
+motives,D6,1.0,assumption,economy
+motives,D7,1.0,assumption,responsibility
+motives,D8,1.0,assumption,confidence
+motives,D9,1.0,assumption,experience
+motives,D10,1.0,assumption,siblings
+family,marry,0.15,optional,flow_people
+family,divorce,0.03,optional,flow_people
+family,risk_match,0.2,optional,flow_people
+family,risk_readiness,0.06,optional,flow_people
+family,shared_child,0.08,optional,flow_people
+family,solo,0.012,optional,flow_people
+family,ivf_share,0.48,optional,flow_people
+family,ivf_success,0.2,optional,flow_people
+family,iui_success,0.16,optional,flow_people
+family,shared_care,0.5,optional,flow_people
+family,maintenance,1700.0,optional,flow_people
+stopping,stop0,0.04,optional,flow_people
+stopping,stop1,0.12,optional,flow_people
+stopping,stop2,0.46,optional,flow_people
+stopping,stop3,0.64,optional,flow_people
+stopping,stop4,0.7,optional,flow_people
+stopping,pause,0.15,optional,flow_people
+stopping,reopen,0.015,optional,flow_people
+stopping,sensitivity,0.25,optional,flow_people
+edge,norm.A>B,0.6,assumption,flow_graph.EDGES
+edge,norm.B>C,0.6,assumption,flow_graph.EDGES
+edge,norm.C>D,0.5,assumption,flow_graph.EDGES
+edge,norm.D>B,0.3,assumption,flow_graph.EDGES
+edge,norm.D>R,0.5,assumption,flow_graph.EDGES
+edge,norm.R>E,0.6,assumption,flow_graph.EDGES
+edge,norm.E>F,0.5,assumption,flow_graph.EDGES
+edge,norm.C>L,-0.5,assumption,flow_graph.EDGES
+edge,norm.L>F,-0.4,assumption,flow_graph.EDGES
+edge,norm.A>G,0.6,assumption,flow_graph.EDGES
+edge,norm.G>H,0.5,assumption,flow_graph.EDGES
+edge,norm.H>F,0.4,assumption,flow_graph.EDGES
+edge,norm.H>S,0.4,assumption,flow_graph.EDGES
+edge,norm.I>H,0.4,assumption,flow_graph.EDGES
+edge,norm.I>J,0.4,assumption,flow_graph.EDGES
+edge,norm.D>J,0.3,assumption,flow_graph.EDGES
+edge,norm.J>K,0.6,assumption,flow_graph.EDGES
+edge,norm.K>F,0.5,assumption,flow_graph.EDGES
+edge,norm.K>S,0.5,assumption,flow_graph.EDGES
+edge,norm.P>F,-0.4,assumption,flow_graph.EDGES
+edge,norm.P>S,-0.4,assumption,flow_graph.EDGES
+edge,norm.T>S,-0.4,assumption,flow_graph.EDGES
+edge,place.P>O,0.6,assumption,flow_graph.EDGES
+edge,place.O>Q,0.5,assumption,flow_graph.EDGES
+edge,place.Q>U,0.4,assumption,flow_graph.EDGES
+edge,place.U>P,0.4,assumption,flow_graph.EDGES
+edge,place.P>M,0.4,assumption,flow_graph.EDGES
+edge,place.M>P,-0.4,assumption,flow_graph.EDGES
+edge,place.Q>W,0.4,assumption,flow_graph.EDGES
+edge,place.W>H,0.5,assumption,flow_graph.EDGES
+edge,place.H>K,0.6,assumption,flow_graph.EDGES
+edge,place.K>L,0.5,assumption,flow_graph.EDGES
+edge,place.L>D,0.5,assumption,flow_graph.EDGES
+edge,place.H>D,0.3,assumption,flow_graph.EDGES
+edge,place.D>W,0.4,assumption,flow_graph.EDGES
+edge,place.L>C,0.5,assumption,flow_graph.EDGES
+edge,place.C>T,0.4,assumption,flow_graph.EDGES
+edge,place.W>N,0.5,assumption,flow_graph.EDGES
+edge,place.N>J,0.5,assumption,flow_graph.EDGES
+edge,place.J>T,0.3,assumption,flow_graph.EDGES
+edge,place.N>V,0.4,assumption,flow_graph.EDGES
+edge,place.V>T,0.3,assumption,flow_graph.EDGES
+edge,place.T>G,0.5,assumption,flow_graph.EDGES
+edge,place.G>W,0.4,assumption,flow_graph.EDGES
+edge,place.G>S,0.6,assumption,flow_graph.EDGES
+edge,place.W>Y,0.6,assumption,flow_graph.EDGES
+edge,place.Y>X,0.7,assumption,flow_graph.EDGES
+edge,place.X>F,0.5,assumption,flow_graph.EDGES
+edge,place.S>F,0.4,assumption,flow_graph.EDGES
+edge,place.F>A,0.6,assumption,flow_graph.EDGES
+edge,place.F>Z,0.4,assumption,flow_graph.EDGES
+edge,place.Z>I,0.4,assumption,flow_graph.EDGES
+edge,place.A>I,0.5,assumption,flow_graph.EDGES
+edge,place.I>G,0.4,assumption,flow_graph.EDGES
+edge,place.F>R,0.7,assumption,flow_graph.EDGES
+edge,place.R>V,0.4,assumption,flow_graph.EDGES
+edge,place.H>B,0.6,assumption,flow_graph.EDGES
+edge,place.B>W,-0.4,assumption,flow_graph.EDGES
+edge,place.W>E,0.4,assumption,flow_graph.EDGES
+edge,place.E>T,-0.4,assumption,flow_graph.EDGES
+edge,wish.A>B,0.5,assumption,flow_graph.EDGES
+edge,wish.B>C,0.6,assumption,flow_graph.EDGES
+edge,wish.B>D,0.5,assumption,flow_graph.EDGES
+edge,wish.B>E,0.4,assumption,flow_graph.EDGES
+edge,wish.C>F,0.6,assumption,flow_graph.EDGES
+edge,wish.D>G,0.45,assumption,flow_graph.EDGES
+edge,wish.E>G,0.45,assumption,flow_graph.EDGES
+edge,wish.F>H,1.0,assumption,flow_graph.EDGES
+edge,wish.G>H,1.0,assumption,flow_graph.EDGES
+edge,wish.H>I,0.5,assumption,flow_graph.EDGES
+edge,wish.I>J,0.6,assumption,flow_graph.EDGES
+edge,wish.J>K,0.5,assumption,flow_graph.EDGES
+edge,wish.K>L,0.5,assumption,flow_graph.EDGES
+edge,wish.L>B,0.4,assumption,flow_graph.EDGES
+edge,wish.J>M,0.5,assumption,flow_graph.EDGES
+edge,wish.M>N,0.5,assumption,flow_graph.EDGES
+edge,wish.N>E,0.5,assumption,flow_graph.EDGES
+edge,birth.R>U,0.7,assumption,flow_graph.EDGES
+edge,birth.R>F,0.7,assumption,flow_graph.EDGES
+edge,birth.F>K,0.4,assumption,flow_graph.EDGES
+edge,birth.F>B,0.5,assumption,flow_graph.EDGES
+edge,birth.F>H,-0.25,assumption,flow_graph.EDGES
+edge,birth.H>T,0.4,assumption,flow_graph.EDGES
+edge,birth.D>T,0.5,assumption,flow_graph.EDGES
+edge,birth.K>V,0.35,assumption,flow_graph.EDGES
+edge,birth.B>V,-0.2,assumption,flow_graph.EDGES
+edge,birth.T>V,0.3,assumption,flow_graph.EDGES
+edge,birth.V>R,0.7,assumption,flow_graph.EDGES
+edge,birth.V>N,0.35,assumption,flow_graph.EDGES
+edge,birth.K>N,0.2,assumption,flow_graph.EDGES
+edge,birth.U>N,0.4,assumption,flow_graph.EDGES
+age_model,timing,1,optional,age_model.options
+age_model,partner,1,optional,age_model.options
+age_model,biology,1,optional,age_model.options
+age_model,urgency,1,optional,age_model.options
+age_model,retirement,-1,optional,age_model.options
+age_model,freeze,0,optional,age_model.options
+age_model,extra,0,optional,age_model.options
+sibling_wait_months,second,6.0,optional,spacing.eligible_offset
+sibling_wait_months,third,6.0,optional,spacing.eligible_offset
+sibling_wait_months,fourth_plus,6.0,optional,spacing.eligible_offset
+parity_hazards,0,scenario,optional,flow_people.Config
+parity_hazards,1,scenario,optional,flow_people.Config
+parity_hazards,2,scenario,optional,flow_people.Config
+parity_hazards,3+,scenario,optional,flow_people.Config
+fecundability,individual,0.0,optional,fecundability.score
+fecundability,extra_individual,0.0,optional,fecundability.score
+fecundability,pair,0.0,optional,fecundability.score
+waiting_response,pause,0.0,optional,flow_events.World
+waiting_response,split,1.0,optional,flow_events.World
+node,norm.A,local exposure to adults without children,synthetic,flow_graph.NAMES
+node,norm.B,visible examples of fulfilling lives without children,synthetic,flow_graph.NAMES
+node,norm.C,acceptance of remaining childfree,synthetic,flow_graph.NAMES
+node,norm.D,affirmative language and shared identity,synthetic,flow_graph.NAMES
+node,norm.E,appeal of choosing a childfree life,synthetic,flow_graph.NAMES
+node,norm.F,social threshold for a first child,synthetic,flow_graph.NAMES
+node,norm.G,activities without children,synthetic,flow_graph.NAMES
+node,norm.H,perceived opportunity cost of parenting,synthetic,flow_graph.NAMES
+node,norm.I,parenting expectations,synthetic,flow_graph.NAMES
+node,norm.J,pressure to justify having children,synthetic,flow_graph.NAMES
+node,norm.K,perceived need for reasons to try,synthetic,flow_graph.NAMES
+node,norm.L,pressure to justify having no children,synthetic,flow_graph.NAMES
+node,norm.P,social reward for parenthood,synthetic,flow_graph.NAMES
+node,norm.R,social reward for remaining childfree,synthetic,flow_graph.NAMES
+node,norm.S,social threshold for another child,synthetic,flow_graph.NAMES
+node,norm.T,pressure to give a child a sibling,synthetic,flow_graph.NAMES
+node,place.P,active seekers,synthetic,flow_graph.NAMES
+node,place.O,perceived alternatives,synthetic,flow_graph.NAMES
+node,place.Q,commitment delay,synthetic,flow_graph.NAMES
+node,place.U,restarts,synthetic,flow_graph.NAMES
+node,place.M,mutual matches,synthetic,flow_graph.NAMES
+node,place.W,waiting before trying,synthetic,flow_graph.NAMES
+node,place.H,dual income without children,synthetic,flow_graph.NAMES
+node,place.K,bidding capacity,synthetic,flow_graph.NAMES
+node,place.L,housing price,synthetic,flow_graph.NAMES
+node,place.D,fixed obligations,synthetic,flow_graph.NAMES
+node,place.C,commute,synthetic,flow_graph.NAMES
+node,place.T,time pressure,synthetic,flow_graph.NAMES
+node,place.N,few nearby parents,synthetic,flow_graph.NAMES
+node,place.J,late working hours,synthetic,flow_graph.NAMES
+node,place.V,lack of backup care,synthetic,flow_graph.NAMES
+node,place.G,capability gap,synthetic,flow_graph.NAMES
+node,place.S,stopping,synthetic,flow_graph.NAMES
+node,place.Y,delayed first birth,synthetic,flow_graph.NAMES
+node,place.X,short sibling window,synthetic,flow_graph.NAMES
+node,place.F,small families,synthetic,flow_graph.NAMES
+node,place.A,visible investment,synthetic,flow_graph.NAMES
+node,place.Z,affluent examples,synthetic,flow_graph.NAMES
+node,place.I,minimum standard,synthetic,flow_graph.NAMES
+node,place.R,few adult siblings,synthetic,flow_graph.NAMES
+node,place.B,liquid buffer,synthetic,flow_graph.NAMES
+node,place.E,spare childcare capacity,synthetic,flow_graph.NAMES
+node,wish.A,child welfare salience,synthetic,flow_graph.NAMES
+node,wish.B,parenting ideal,synthetic,flow_graph.NAMES
+node,wish.C,emotional investment,synthetic,flow_graph.NAMES
+node,wish.D,time and money demands,synthetic,flow_graph.NAMES
+node,wish.E,fear of failing,synthetic,flow_graph.NAMES
+node,wish.F,longing,synthetic,flow_graph.NAMES
+node,wish.G,avoidance,synthetic,flow_graph.NAMES
+node,wish.H,ambivalence,synthetic,flow_graph.NAMES
+node,wish.I,postponement,synthetic,flow_graph.NAMES
+node,wish.J,fewer children,synthetic,flow_graph.NAMES
+node,wish.K,resources per child,synthetic,flow_graph.NAMES
+node,wish.L,perceived normal standard,synthetic,flow_graph.NAMES
+node,wish.M,little exposure to large families,synthetic,flow_graph.NAMES
+node,wish.N,low confidence,synthetic,flow_graph.NAMES
+node,birth.R,preconception fear,synthetic,flow_graph.NAMES
+node,birth.U,pregnancy avoidance,synthetic,flow_graph.NAMES
+node,birth.F,antenatal fear,synthetic,flow_graph.NAMES
+node,birth.K,operative delivery pressure,synthetic,flow_graph.NAMES
+node,birth.B,pain relief demand,synthetic,flow_graph.NAMES
+node,birth.H,home preference,synthetic,flow_graph.NAMES
+node,birth.D,distance to care,synthetic,flow_graph.NAMES
+node,birth.T,transfer pressure,synthetic,flow_graph.NAMES
+node,birth.V,adverse experience,synthetic,flow_graph.NAMES
+node,birth.N,obstacles to subsequent child,synthetic,flow_graph.NAMES
+flow,born,,unscored_individual,flow.FLOWS
+flow,deaths,,unscored_individual,flow.FLOWS
+flow,immigrants,,unscored_individual,flow.FLOWS
+flow,emigrants,,unscored_individual,flow.FLOWS
+flow,attempts,,unscored_individual,flow.FLOWS
+flow,first_attempts,,unscored_individual,flow.FLOWS
+flow,later_attempts,,unscored_individual,flow.FLOWS
+flow,planned_conceptions,,unscored_individual,flow.FLOWS
+flow,default_conceptions,,unscored_individual,flow.FLOWS
+flow,planned_born,,unscored_individual,flow.FLOWS
+flow,default_born,,unscored_individual,flow.FLOWS
+flow,loss,,unscored_individual,flow.FLOWS
+flow,termination,,unscored_individual,flow.FLOWS
+flow,first,,unscored_individual,flow.FLOWS
+flow,siblings,,unscored_individual,flow.FLOWS
+flow,deliveries,,unscored_individual,flow.FLOWS
+flow,twins,,unscored_individual,flow.FLOWS
+flow,matches,,unscored_individual,flow.FLOWS
+flow,separations,,unscored_individual,flow.FLOWS
+flow,moves,,unscored_individual,flow.FLOWS
+flow,pregnancy_exit,,unscored_individual,flow.FLOWS
+flow,marriages,,unscored_individual,flow.FLOWS
+flow,divorces,,unscored_individual,flow.FLOWS
+flow,cohab_splits,,unscored_individual,flow.FLOWS
+flow,blended_matches,,unscored_individual,flow.FLOWS
+flow,first_shared_deliveries,,unscored_individual,flow.FLOWS
+flow,children_separated,,unscored_individual,flow.FLOWS
+flow,ivf_starts,,unscored_individual,flow.FLOWS
+flow,iui_starts,,unscored_individual,flow.FLOWS
+flow,ivf_conceptions,,unscored_individual,flow.FLOWS
+flow,iui_conceptions,,unscored_individual,flow.FLOWS
+flow,ivf_born,,unscored_individual,flow.FLOWS
+flow,iui_born,,unscored_individual,flow.FLOWS
+flow,unpartnered_born,,unscored_individual,flow.FLOWS

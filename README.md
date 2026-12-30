@@ -1,5 +1,9 @@
 # nativity-simulation
 
+[Var avviker Nativity från Sverige?](docs/avvikelser.md) · [Sökbar jämförelse](docs/avvikelser.html) · [Parameterlista](docs/inventory74.csv)
+
+Av 8 199 för många födda 2022 är 6 672 syskon. År 2024 dominerar i stället förstfödda. Jämför 30 riksscenarier, individkörningar och hushållsekonomi var för sig.
+
 [Första barnet och bostadsmarknaden 2016–2024](docs/forsta-barnet.md) I huvudmodellen minskar överskottet av förstfödda från 69 415 till 15 746. Längre säljtider och färre affärer ger olika utslag. Inget av 30 scenarier klarar målen.
 
 [Syskon, dödlighet och registerförändringar](docs/syskon-och-dodlighet.md) Tidigare barnantal förbättrar syskonprovet. Intervallets antagna vikt ger ingen samlad vinst. Dödlighetsfelet för hela perioden sjunker till −0,71 % men kravet vid varje årsslut missas. Alla 13 modeller förkastas. Prioritera nu första barnet och fortsätt jämföra syskon med samma simulerade förstfödda.

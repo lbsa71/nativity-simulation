@@ -1,5 +1,7 @@
 # Första barnet i Sverige 2016–2024
 
+[Granskning efter år, ålder och barnordning](avvikelser.md)
+
 **Bostädernas pris i förhållande till inkomsten och senare familjebildning minskar modellens överskott av förstfödda. Par- och sysselsättningsmåtten motverkar en del av den minskningen.** Med alla fyra villkor sjunker överskottet över nio år från 69 415 till 15 746 jämfört med oförändrade risker för barnlösa. Förbättringen är 77 % av just det modellfelet. Sverige fick 424 943 förstfödda under perioden. Vi kan inte tillskriva de fyra faktorerna en viss andel av den verkliga nedgången.
 
 ![Första barn enligt HFD och två simuleringar](forsta73.svg)
